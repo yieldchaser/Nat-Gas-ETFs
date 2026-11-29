@@ -3468,12 +3468,14 @@
 .heat-filter-secondary {
     width: 100%;
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    /* S/$ | month + year | window. The menus sit at the panel centre whenever both side
+       groups fit their half; otherwise the wider side keeps its width and the menus shift. */
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
     align-items: stretch;
     gap: 8px;
 }
-#heat-days-group { justify-self: start; }
-#heat-mode-group { justify-self: end; }
+#heat-mode-group { justify-self: start; }
+#heat-days-group { justify-self: end; }
 
 /* Year menu drawn as a tab group: same surface, border, radius and height as its neighbours */
 .heat-year-select {
@@ -3541,4 +3543,10 @@
 @media (max-width: 400px) {
     #heat-side-group .tab-btn { padding-left: 3px; padding-right: 3px; letter-spacing: 0; }
     .heat-filter-divider { margin: 0; }
+}
+
+/* Phones: the window group is much wider than S/$, so exact centring would jam the menus
+   against it. Centre them in the free space instead (equal gaps on both sides). */
+@media (max-width: 600px) {
+    .heat-filter-secondary { grid-template-columns: auto 1fr auto; }
 }
