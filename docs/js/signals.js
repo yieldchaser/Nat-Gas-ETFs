@@ -862,10 +862,21 @@ const Signals = {
     },
 
     // Dot the heat-map cells where an Active Alerts setup was true.
+    // Solid dot: the setup was already MODERATE/STRONG on data before that date (walk-forward).
+    // Hollow ring: it fired, but only earned its grade later, so the dot is hindsight.
     markHeatSetups() {
         const last = this._heatLast;
         if (!last || !last.container || typeof AlertEngine === 'undefined') return;
         if (!AlertEngine.onModel) AlertEngine.onModel = () => this.markHeatSetups();
+        const model = AlertEngine._model;
+        if (model && model.ready && !model._byDate) {
+            // The walk-forward grades take a few hundred ms; build them after the heat map paints.
+            if (!this._setupDotsPending) {
+                this._setupDotsPending = true;
+                setTimeout(() => { this._setupDotsPending = false; AlertEngine.setupsOn(''); this.markHeatSetups(); }, 30);
+            }
+            return;
+        }
         const cells = last.container.children;
         if (!cells || cells.length !== last.slice.length) return;
         for (let i = 0; i < cells.length; i++) {
@@ -877,8 +888,13 @@ const Signals = {
             if (!hits || !hits.length) continue;
             const wrap = document.createElement('span');
             wrap.className = 'heat-setup-marks';
-            if (hits.some(h => h.side === 'short')) { const d = document.createElement('span'); d.className = 'heat-setup-mark short'; wrap.appendChild(d); }
-            if (hits.some(h => h.side === 'long')) { const d = document.createElement('span'); d.className = 'heat-setup-mark long'; wrap.appendChild(d); }
+            for (const side of ['short', 'long']) {
+                const sideHits = hits.filter(h => h.side === side);
+                if (!sideHits.length) continue;
+                const d = document.createElement('span');
+                d.className = 'heat-setup-mark ' + side + (sideHits.some(h => h.provenThen !== false) ? '' : ' hollow');
+                wrap.appendChild(d);
+            }
             cell.appendChild(wrap);
         }
     },
