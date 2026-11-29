@@ -82,6 +82,23 @@ const App = {
             });
         }
 
+        // Heat Map year jump: pick the page whose middle is closest to the middle of that year
+        const yearSel = document.getElementById('heat-year');
+        if (yearSel) {
+            yearSel.addEventListener('change', () => {
+                const ser = (this.heatPercentilesFor(this.heatMode, this.heatSide) || {}).series || [];
+                if (!ser.length) return;
+                const y = yearSel.value, d = this.heatDays || 90, L = ser.length;
+                const inYear = [];
+                for (let i = 0; i < L; i++) if (ser[i].date.slice(0, 4) === y) inYear.push(i);
+                if (!inYear.length) return;
+                const target = inYear[Math.floor(inYear.length / 2)];
+                const maxOff = Math.max(0, Math.floor((L - 1) / d));
+                this.heatOffset = Math.min(maxOff, Math.max(0, Math.round((L - d / 2 - target) / d)));
+                this.renderHeatCalendarOnly();
+            });
+        }
+
         // Heat Map Days Selector
         const daysGroup = document.getElementById('heat-days-group');
         if (daysGroup) {
@@ -945,21 +962,22 @@ const App = {
     },
 
     renderHeatCalendarOnly() {
-        const globalObj = this.heatGlobalPercentiles[this.heatMode];
-        const percentiles = globalObj ? globalObj[this.heatSide] : null;
+        const percentiles = this.heatPercentilesFor(this.heatMode, this.heatSide);
         Signals.renderHeatCalendar(this.allMetrics, this.heatOffset, this.heatMode, this.heatSide, this.heatSpotlightMode, this.heatPeaksThreshold, percentiles, this.heatDays, this.heatDdOverlay);
     },
 
+    // Heat-map ranks for one view (mode x filter), built the first time that view is shown and
+    // cached until the data changes. Ranking all 18 views up front cost ~0.8 s on desktop.
+    heatPercentilesFor(mode, side) {
+        if (!this.heatGlobalPercentiles[mode]) this.heatGlobalPercentiles[mode] = {};
+        const bucket = this.heatGlobalPercentiles[mode];
+        if (!bucket[side]) bucket[side] = Signals.computeHeatGlobalPercentiles(this.allMetrics, mode, side);
+        return bucket[side];
+    },
+
     computeAllGlobalPercentiles() {
-        const filters = ['all', 'long', 'short', ...Object.keys(CONFIG.etfs)];
-        this.heatGlobalPercentiles = {
-            share: {},
-            dollar: {}
-        };
-        for (const f of filters) {
-            this.heatGlobalPercentiles.share[f]  = Signals.computeHeatGlobalPercentiles(this.allMetrics, 'share', f);
-            this.heatGlobalPercentiles.dollar[f] = Signals.computeHeatGlobalPercentiles(this.allMetrics, 'dollar', f);
-        }
+        this.heatGlobalPercentiles = { share: {}, dollar: {} };
+        this.heatPercentilesFor(this.heatMode || 'share', this.heatSide || 'all');
     },
 
     // NYSE holidays (observed full closures) for 2025, 2026, 2027 (YYYY-MM-DD in ET)

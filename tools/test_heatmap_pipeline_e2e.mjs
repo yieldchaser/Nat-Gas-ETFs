@@ -108,8 +108,20 @@ console.log('Precomputed series count for ALL (share):', window.App.heatGlobalPe
 console.log('Precomputed series count for SHORT (share):', window.App.heatGlobalPercentiles.share.short.series.length);
 console.log('Precomputed series count for LONG (share):', window.App.heatGlobalPercentiles.share.long.series.length);
 
-if (window.App.heatGlobalPercentiles.share.all.series.length !== 735) {
-    throw new Error(`Expected 735 display bars for ALL (share), got ${window.App.heatGlobalPercentiles.share.all.series.length}`);
+// Full history is displayed (no 3-year cap), but only from the first day that has a complete
+// 252-session causal baseline; London days without real volume are excluded.
+{
+    const allSeries = window.App.heatGlobalPercentiles.share.all.series;
+    if (allSeries.length <= 735) throw new Error(`Expected more than 3 years of display bars for ALL (share), got ${allSeries.length}`);
+    for (const f of filters) {
+        for (const m of ['share', 'dollar']) {
+            const ser = window.App.heatGlobalPercentiles[m][f].series;
+            const bad = ser.findIndex(r => r.causal.PEAKS.nEff !== 252 || r.causal.VALLEYS.nEff !== 252 || r.causal.PEAKS.dimReason === 'WARMUP');
+            if (bad >= 0) throw new Error(`${f}/${m}: displayed record ${bad} (${ser[bad].date}) lacks a full 252-session baseline`);
+        }
+    }
+    const lse = window.App.heatGlobalPercentiles.share['3NGL.L'].series;
+    if (!lse.length || lse[0].date < '2021-01-01') throw new Error(`3NGL.L should start after its zero-volume era, starts ${lse.length ? lse[0].date : 'empty'}`);
 }
 
 // Test interactive clicks on P90, P95, P99 across all viewports
@@ -333,23 +345,21 @@ for (const [ticker, etfData] of Object.entries(rawData.etfs)) {
     };
 }
 const fallbackGp = Signals.computeHeatGlobalPercentiles(liveFallbackMetrics, 'share', 'all');
-if (fallbackGp.series.length !== 483) {
-    throw new Error(`Expected 483 bars for 504d history-only fallback, got ${fallbackGp.series.length}`);
+if (!fallbackGp.series.length) {
+    throw new Error('Expected display bars for 504d history-only fallback');
 }
-for (let i = 0; i < 20; i++) {
+// Only days with a complete 252-session baseline are displayed (no warm-up cells).
+for (let i = 0; i < fallbackGp.series.length; i++) {
     const rec = fallbackGp.series[i];
-    if (rec.causal.PEAKS.nEff !== i + 1 || rec.causal.PEAKS.dimReason !== 'WARMUP' || rec.causal.PEAKS.visualTier !== 'NONE') {
-        throw new Error(`Warm-up mismatch at index ${i} in live fallback`);
+    if (rec.causal.PEAKS.nEff !== 252 || rec.causal.PEAKS.dimReason === 'WARMUP') {
+        throw new Error(`Displayed fallback record ${i} lacks a full 252-session baseline`);
     }
-}
-if (fallbackGp.series[20].causal.PEAKS.nEff !== 21 || fallbackGp.series[20].causal.PEAKS.dimReason === 'WARMUP') {
-    throw new Error('Expected day 21 (index 20) to exit WARMUP in live fallback');
 }
 const lastFallback = fallbackGp.series[fallbackGp.series.length - 1];
 if (!lastFallback.leadPeak || lastFallback.leadPeak.dd63Pct == null || lastFallback.leadPeak.dd252Pct == null) {
     throw new Error('Expected _computeCloseContext history fallback to populate dd63Pct/dd252Pct when heatmapData is absent');
 }
-console.log(`Passed 504d history-only fallback: ${fallbackGp.series.length} bars, warm-up=20d, close-context DD populated!`);
+console.log(`Passed 504d history-only fallback: ${fallbackGp.series.length} bars, all with a full 252d baseline, close-context DD populated!`);
 
 // Specifically inspect the user's exact case from the screenshot:
 console.log('\n--- VERIFYING USER SCENARIO (SHORT ETFs, 90 DAYS, PEAKS) ---');

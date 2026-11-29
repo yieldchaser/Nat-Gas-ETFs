@@ -323,8 +323,9 @@ const Signals = {
         const etfMetrics = {};
         const closeCtx = {};
         const indexMaps = {};
+        const validVol = {};
+        const dateSet = new Set();
         let longestDates = [];
-        let displayStartDate = null;
 
         for (const t of activeTickers) {
             const metricObj = allMetrics[t];
@@ -333,8 +334,9 @@ const Signals = {
             const lastHmDate = (hm.length > 0 && hm[hm.length - 1] && hm[hm.length - 1].date)
                 ? hm[hm.length - 1].date
                 : null;
-            const cfgHeatDays = (typeof CONFIG !== 'undefined' && CONFIG.heatmapDays) ? CONFIG.heatmapDays : 756;
-            const maxBars = Math.max(cfgHeatDays, hm.length) + W_MACRO + WINDOW_LAG;
+            // Full history: every displayed day is still ranked only against earlier days, so a
+            // longer series adds older cells without changing any newer cell's value.
+            const maxBars = Infinity;
 
             let src;
             if (rawHist.length >= hm.length && rawHist.length > 0) {
@@ -377,6 +379,18 @@ const Signals = {
             if (!src || src.length === 0) continue;
 
             sources[t] = src;
+            // Volume is usable on a day only if that day traded and at most 5% of the trailing 63
+            // sessions show zero volume. Early London history (3NGL/3NGS before ~2021) carries no
+            // volume at all; without this those days would rank as droughts or inflate the ranks
+            // of the first real days. Trailing-only, so the mask is causal too.
+            const vv = new Uint8Array(src.length);
+            let zeros = 0;
+            for (let i = 0; i < src.length; i++) {
+                if (!(src[i].volume > 0)) zeros++;
+                if (i >= 63 && !(src[i - 63].volume > 0)) zeros--;
+                vv[i] = (i >= 62 && src[i].volume > 0 && zeros <= 3) ? 1 : 0;
+            }
+            validVol[t] = vv;
             etfMetrics[t] = this.computeEtfMicrostructure(src, mode);
             closeCtx[t] = this._computeCloseContext(metricObj);
 
@@ -386,6 +400,7 @@ const Signals = {
                 if (src[i] && src[i].date) {
                     map.set(src[i].date, i);
                     dates.push(src[i].date);
+                    if (validVol[t][i]) dateSet.add(src[i].date);
                 }
             }
             indexMaps[t] = map;
@@ -393,19 +408,11 @@ const Signals = {
                 longestDates = dates;
             }
 
-            let startD = null;
-            if (hm.length > WINDOW_LAG && hm[WINDOW_LAG] && hm[WINDOW_LAG].date) {
-                startD = hm[WINDOW_LAG].date;
-            } else if (hm.length > 0 && hm[0] && hm[0].date) {
-                startD = hm[0].date;
-            } else if (src.length > WINDOW_LAG && src[WINDOW_LAG] && src[WINDOW_LAG].date) {
-                startD = src[WINDOW_LAG].date;
-            }
-            if (startD && (!displayStartDate || startD < displayStartDate)) {
-                displayStartDate = startD;
-            }
         }
 
+        // Basket calendar = union of the member ETFs' usable trading days (US, Toronto and London
+        // holidays differ); taking one ETF's calendar dropped the others' sessions.
+        longestDates = Array.from(dateSet).sort();
         const T = longestDates.length;
         const LAMBDA = 0.75;
         const fullRecords = [];
@@ -441,7 +448,7 @@ const Signals = {
                 const map = indexMaps[ticker];
                 if (!map) continue;
                 const idx = map.get(date);
-                if (idx === undefined || idx < WINDOW_LAG) continue;
+                if (idx === undefined || idx < WINDOW_LAG || !validVol[ticker][idx]) continue;
 
                 const m = etfMetrics[ticker];
                 if (!m) continue;
@@ -532,19 +539,31 @@ const Signals = {
             });
         }
 
-        const isStrictlyHigherCausal = (cand, candIdx, cur, curIdx, regime) => {
-            const cScore = regime === 'PEAKS' ? cand.peakScore : cand.valleyScore;
-            const rScore = regime === 'PEAKS' ? cur.peakScore : cur.valleyScore;
-            if (cScore > rScore + 1e-12) return true;
-            if (cScore < rScore - 1e-12) return false;
+        // Causal rank: 1 + number of EARLIER records (inside the window) that beat this one.
+        // Same ordering as before (score, then RVOL tie-break, earlier record loses a full tie),
+        // on typed arrays so the full history ranks quickly.
+        const NR = fullRecords.length;
+        const pS = new Float64Array(NR), vS = new Float64Array(NR), mxR = new Float64Array(NR), mnR = new Float64Array(NR);
+        for (let k = 0; k < NR; k++) {
+            pS[k] = fullRecords[k].peakScore; vS[k] = fullRecords[k].valleyScore;
+            mxR[k] = fullRecords[k].maxRvol; mnR[k] = fullRecords[k].minRvol;
+        }
+        const countHigher = (i, from, to, regime) => {
+            let c = 0;
             if (regime === 'PEAKS') {
-                if (cand.maxRvol > cur.maxRvol + 1e-12) return true;
-                if (cand.maxRvol < cur.maxRvol - 1e-12) return false;
+                const sc = pS[i], rv = mxR[i];
+                for (let j = from; j < to; j++) {
+                    if (pS[j] > sc + 1e-12) c++;
+                    else if (!(pS[j] < sc - 1e-12) && mxR[j] > rv + 1e-12) c++;
+                }
             } else {
-                if (cand.minRvol < cur.minRvol - 1e-12) return true;
-                if (cand.minRvol > cur.minRvol + 1e-12) return false;
+                const sc = vS[i], rv = mnR[i];
+                for (let j = from; j < to; j++) {
+                    if (vS[j] > sc + 1e-12) c++;
+                    else if (!(vS[j] < sc - 1e-12) && mnR[j] < rv - 1e-12) c++;
+                }
             }
-            return candIdx > curIdx;
+            return c;
         };
 
         const evaluateRegimeAt = (i, regime) => {
@@ -552,22 +571,13 @@ const Signals = {
             const score = regime === 'PEAKS' ? cur.peakScore : cur.valleyScore;
             const wStart = Math.max(0, i - (W_LOCAL - 1));
             const nEff = i - wStart + 1;
-            let rank = 1;
-            for (let j = wStart; j < i; j++) {
-                if (isStrictlyHigherCausal(fullRecords[j], j, cur, i, regime)) {
-                    rank++;
-                }
-            }
+            const localHigher = countHigher(i, wStart, i, regime);
+            const rank = 1 + localHigher;
 
             const mStart = Math.max(0, i - (W_MACRO - 1));
             const nMacro = i - mStart + 1;
             const macroCutoff = Math.max(1, Math.floor(MACRO_TOP_PCT * nMacro));
-            let macroRank = 1;
-            for (let j = mStart; j < i; j++) {
-                if (isStrictlyHigherCausal(fullRecords[j], j, cur, i, regime)) {
-                    macroRank++;
-                }
-            }
+            const macroRank = 1 + localHigher + countHigher(i, mStart, wStart, regime);
 
             const pctTop = Math.min(100, Math.max(1, Math.ceil((rank * 100) / nEff - 1e-9)));
 
@@ -618,7 +628,7 @@ const Signals = {
                 PEAKS: evaluateRegimeAt(i, 'PEAKS'),
                 VALLEYS: evaluateRegimeAt(i, 'VALLEYS')
             };
-            if (!displayStartDate || rec.date >= displayStartDate) {
+            if (i >= W_LOCAL - 1) {
                 displayRecords.push(rec);
             }
         }
@@ -744,8 +754,9 @@ const Signals = {
             if (arguments.length < 5) spotlightMode = window.App.heatSpotlightMode || (window.App.heatPeaksMode ? 'peaks' : 'off');
             if (arguments.length < 6) peaksThreshold = window.App.heatPeaksThreshold || 95;
             if (arguments.length < 7 || !globalPercentiles) {
-                const globalObj = window.App.heatGlobalPercentiles;
-                globalPercentiles = (globalObj && globalObj[mode]) ? globalObj[mode][side] : null;
+                globalPercentiles = typeof window.App.heatPercentilesFor === 'function'
+                    ? window.App.heatPercentilesFor(mode, side)
+                    : ((window.App.heatGlobalPercentiles && window.App.heatGlobalPercentiles[mode]) ? window.App.heatGlobalPercentiles[mode][side] : null);
             }
             if (arguments.length < 8 && window.App) days = window.App.heatDays || 90;
             if (arguments.length < 9 || ddOverlay == null) ddOverlay = Boolean(window.App.heatDdOverlay);
@@ -786,6 +797,17 @@ const Signals = {
         const startIndex = Math.max(0, series.length - (offset + 1) * days);
         const endIndex = series.length - offset * days;
         const visibleSlice = series.slice(startIndex, endIndex);
+
+        const yearSel = document.getElementById('heat-year');
+        if (yearSel) {
+            const years = Array.from(new Set(series.map(r => r.date.slice(0, 4))));
+            const key = years.join(',');
+            if (yearSel._heatYears !== key) {
+                yearSel.innerHTML = years.slice().reverse().map(y => '<option value="' + y + '">' + y + '</option>').join('');
+                yearSel._heatYears = key;
+            }
+            if (visibleSlice.length) yearSel.value = visibleSlice[Math.floor(visibleSlice.length / 2)].date.slice(0, 4);
+        }
 
         if (titleEl) {
             const startDay = offset * days + 1;
