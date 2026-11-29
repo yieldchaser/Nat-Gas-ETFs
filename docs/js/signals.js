@@ -786,16 +786,20 @@ const Signals = {
             return;
         }
 
-        // Pagination controls
-        const maxOffset = Math.max(0, Math.floor((series.length - 1) / days));
-        offset = Math.max(0, Math.min(offset, maxOffset));
+        // Position: `offset` = sessions between the window's last day and the latest session
+        // (0 = newest). Any day can end the window, so a month jump centres exactly; the arrows
+        // step one full window. The window is always full, so the grid never changes height.
+        const L = series.length;
+        const maxShift = Math.max(0, L - days);
+        offset = Math.max(0, Math.min(Math.round(offset || 0), maxShift));
+        if (window.App && window.App.heatOffset !== offset && typeof window.App.heatOffset === 'number') window.App.heatOffset = offset;
 
         const hp = document.getElementById('heat-prev');
         const hn = document.getElementById('heat-next');
         const titleEl = document.getElementById('heat-calendar-title');
 
-        const startIndex = Math.max(0, series.length - (offset + 1) * days);
-        const endIndex = series.length - offset * days;
+        const endIndex = L - offset;
+        const startIndex = Math.max(0, endIndex - days);
         const visibleSlice = series.slice(startIndex, endIndex);
 
         const yearSel = document.getElementById('heat-year');
@@ -806,63 +810,56 @@ const Signals = {
                 yearSel.innerHTML = years.slice().reverse().map(y => '<option value="' + y + '">' + y + '</option>').join('');
                 yearSel._heatYears = key;
             }
-            if (visibleSlice.length) yearSel.value = visibleSlice[Math.floor(visibleSlice.length / 2)].date.slice(0, 4);
+            const mid = visibleSlice.length ? visibleSlice[Math.floor(visibleSlice.length / 2)].date : null;
+            if (mid) yearSel.value = mid.slice(0, 4);
+            const monthSel = document.getElementById('heat-month');
+            if (monthSel && mid) {
+                const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const y = mid.slice(0, 4);
+                const months = Array.from(new Set(series.filter(r => r.date.slice(0, 4) === y).map(r => r.date.slice(5, 7)))).sort();
+                const mkey = y + ':' + months.join(',');
+                if (monthSel._heatMonths !== mkey) {
+                    monthSel.innerHTML = months.map(m => '<option value="' + m + '">' + MON[parseInt(m, 10) - 1] + '</option>').join('');
+                    monthSel._heatMonths = mkey;
+                }
+                monthSel.value = mid.slice(5, 7);
+            }
         }
 
         if (titleEl) {
-            const startDay = offset * days + 1;
-            const endDay = Math.min((offset + 1) * days, series.length);
+            const startDay = series.length - endIndex + 1;
+            const endDay = series.length - startIndex;
             const modeLabel = mode === 'dollar' ? 'DOLLAR VOL' : 'VOLUME';
             const subjectLabel = (side === 'all') ? '' : ' [' + side.replace('.TO', '').replace('.L', '') + ']';
-            let dateRangeStr = '';
-            if (visibleSlice.length > 0) {
-                const d1 = visibleSlice[0].date;
-                const d2 = visibleSlice[visibleSlice.length - 1].date;
-                const fmt1 = typeof formatDisplayDate === 'function' ? formatDisplayDate(d1) : d1;
-                const fmt2 = typeof formatDisplayDate === 'function' ? formatDisplayDate(d2) : d2;
-                dateRangeStr = ' · ' + fmt1 + ' – ' + fmt2;
-            }
-            titleEl.innerHTML = modeLabel + ' HEAT MAP' + subjectLabel + ' <span style="font-size:0.54rem; font-weight:normal; color:rgba(255,255,255,0.45); text-transform:none; margin-left:2px;">(' + startDay + '–' + endDay + 'd' + dateRangeStr + ')</span>';
+            // Compact range on its own line under the title: "27 Jul 26 – 27 Nov 26 · 1–90d"
+            const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const shortD = iso => (iso && iso.length >= 10) ? (parseInt(iso.slice(8, 10), 10) + ' ' + MON[parseInt(iso.slice(5, 7), 10) - 1] + ' ' + iso.slice(2, 4)) : (iso || '');
+            const rangeStr = visibleSlice.length
+                ? shortD(visibleSlice[0].date) + ' – ' + shortD(visibleSlice[visibleSlice.length - 1].date) + ' · ' + startDay + '–' + endDay + 'd'
+                : '';
+            titleEl.innerHTML = modeLabel + ' HEAT MAP' + subjectLabel + '<span class="heat-title-range">' + rangeStr + '</span>';
         }
 
+        const fmtRange = (sl) => sl.length
+            ? ' (' + (typeof formatDisplayDate === 'function' ? formatDisplayDate(sl[0].date) : sl[0].date) + ' – ' +
+              (typeof formatDisplayDate === 'function' ? formatDisplayDate(sl[sl.length - 1].date) : sl[sl.length - 1].date) + ')'
+            : '';
         if (hp) {
-            const isPrevDisabled = (offset >= maxOffset);
-            hp.disabled = isPrevDisabled;
-            if (isPrevDisabled) {
+            hp.disabled = offset >= maxShift;
+            if (hp.disabled) {
                 hp.setAttribute('data-tooltip', 'No older data available');
             } else {
-                const prevStart = (offset + 1) * days + 1;
-                const prevEnd = Math.min((offset + 2) * days, series.length);
-                const prevStartIdx = Math.max(0, series.length - (offset + 2) * days);
-                const prevEndIdx = series.length - (offset + 1) * days;
-                const prevSlice = series.slice(prevStartIdx, prevEndIdx);
-                let prevRange = '';
-                if (prevSlice.length > 0) {
-                    const pd1 = typeof formatDisplayDate === 'function' ? formatDisplayDate(prevSlice[0].date) : prevSlice[0].date;
-                    const pd2 = typeof formatDisplayDate === 'function' ? formatDisplayDate(prevSlice[prevSlice.length - 1].date) : prevSlice[prevSlice.length - 1].date;
-                    prevRange = ' (' + pd1 + ' – ' + pd2 + ')';
-                }
-                hp.setAttribute('data-tooltip', 'View older ' + days + ' days: Days ' + prevStart + '–' + prevEnd + prevRange);
+                const pe = L - Math.min(maxShift, offset + days);
+                hp.setAttribute('data-tooltip', 'View older ' + days + ' days' + fmtRange(series.slice(Math.max(0, pe - days), pe)));
             }
         }
         if (hn) {
-            const isNextDisabled = (offset === 0);
-            hn.disabled = isNextDisabled;
-            if (isNextDisabled) {
-                hn.setAttribute('data-tooltip', 'Currently viewing most recent ' + days + ' days (Days 1–' + days + ')');
+            hn.disabled = offset === 0;
+            if (hn.disabled) {
+                hn.setAttribute('data-tooltip', 'Currently viewing the most recent ' + days + ' days');
             } else {
-                const nextStart = (offset - 1) * days + 1;
-                const nextEnd = offset * days;
-                const nextStartIdx = Math.max(0, series.length - offset * days);
-                const nextEndIdx = series.length - (offset - 1) * days;
-                const nextSlice = series.slice(nextStartIdx, nextEndIdx);
-                let nextRange = '';
-                if (nextSlice.length > 0) {
-                    const nd1 = typeof formatDisplayDate === 'function' ? formatDisplayDate(nextSlice[0].date) : nextSlice[0].date;
-                    const nd2 = typeof formatDisplayDate === 'function' ? formatDisplayDate(nextSlice[nextSlice.length - 1].date) : nextSlice[nextSlice.length - 1].date;
-                    nextRange = ' (' + nd1 + ' – ' + nd2 + ')';
-                }
-                hn.setAttribute('data-tooltip', 'View newer ' + days + ' days: Days ' + nextStart + '–' + nextEnd + nextRange);
+                const ne = L - Math.max(0, offset - days);
+                hn.setAttribute('data-tooltip', 'View newer ' + days + ' days' + fmtRange(series.slice(Math.max(0, ne - days), ne)));
             }
         }
 

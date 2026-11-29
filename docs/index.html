@@ -14,9 +14,9 @@
         }
     </style>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='50%' cy='60%' r='50%' fx='50%' fy='65%'><stop offset='0%' style='stop-color:%230033ff;stop-opacity:0.5' /><stop offset='100%' style='stop-color:%23001a4d;stop-opacity:0' /></radialGradient></defs><circle cx='50' cy='60' r='40' fill='url(%23g)' /><path d='M50 92 C30 92 18 75 18 52 C18 30 50 5 50 5 C50 5 82 30 82 52 C82 75 70 92 50 92 Z' fill='%230066ff' /><path d='M50 80 C40 80 32 68 32 50 C32 35 50 18 50 18 C50 18 68 35 68 50 C68 68 60 80 50 80 Z' fill='white' /></svg>">
-    <link rel="stylesheet" href="css/styles.css?v=20261129c">
-    <link rel="stylesheet" href="css/cards.css?v=20261129c">
-    <link rel="stylesheet" href="css/signals.css?v=20261129c">
+    <link rel="stylesheet" href="css/styles.css?v=20261129f">
+    <link rel="stylesheet" href="css/cards.css?v=20261129f">
+    <link rel="stylesheet" href="css/signals.css?v=20261129f">
     <link rel="stylesheet" href="css/tail-risk.css?v=20261031a">
     <link rel="stylesheet" href="css/auth.css?v=20261123a">
     <script src="js/auth.js?v=20261123a"></script>
@@ -137,7 +137,10 @@
                             <button class="tab-btn" data-days="180" data-tooltip="180-Day View: 10 rows &times; 18 cols (~8.5 months). Multi-season cycle perspective.">180D</button>
                             <button class="tab-btn" data-days="252" data-tooltip="252-Day View: 14 rows &times; 18 cols (1 full annual trading year). Comprehensive 12-month commodity cycle.">252D</button>
                         </div>
-                        <select id="heat-year" class="heat-year-select" aria-label="Jump to year" data-tooltip="Jump to a year. History starts once an ETF has a full year of usable volume before it (London ETFs from about 2022, as earlier London volume is missing)."></select>
+                        <div class="heat-date-jump" data-tooltip="Jump to a month. History starts once an ETF has a full year of usable volume before it (London ETFs from about 2022, as earlier London volume is missing).">
+                            <select id="heat-month" class="heat-year-select" aria-label="Jump to month"></select>
+                            <select id="heat-year" class="heat-year-select" aria-label="Jump to year"></select>
+                        </div>
                         <div class="tab-group" id="heat-mode-group">
                             <button class="tab-btn active" data-mode="share" data-tooltip="CVI (Share Volume): 0–100 Share-Volume (CVI) / Dollar-Volume (DVCVI) microstructure pressure measured in share volume (21D trimmed-mean RVOL and 22D drawdown/spread).">S</button>
                             <button class="tab-btn" data-mode="dollar" data-tooltip="DVCVI (Dollar Volume): 0–100 Share-Volume (CVI) / Dollar-Volume (DVCVI) microstructure pressure measured in dollar turnover (Price &times; Shares, 21D trimmed-mean RVOL and 22D drawdown/spread).">$</button>

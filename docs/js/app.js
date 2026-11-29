@@ -13,7 +13,7 @@ const App = {
     liveOverlayState: 'idle', // 'idle' | 'pending' | 'live' | 'failed'
     _hasWarmCache: false,
     _warmCacheTime: null,
-    heatOffset: 0,        // Offset for volume heat map pagination
+    heatOffset: 0,        // Heat map position: sessions between the window's last day and the latest
     heatDays: 90,         // Lookback days for volume heat map (90, 126, 180, 252)
     heatMode: 'share',    // Mode for heat map: 'share' or 'dollar'
     heatSide: 'all',      // Side for heat map: 'all', 'long', or 'short'
@@ -66,8 +66,8 @@ const App = {
         
         const hp = document.getElementById('heat-prev');
         const hn = document.getElementById('heat-next');
-        if (hp) hp.addEventListener('click', () => { this.heatOffset++; this.renderHeatCalendarOnly(); });
-        if (hn) hn.addEventListener('click', () => { this.heatOffset = Math.max(0, this.heatOffset - 1); this.renderHeatCalendarOnly(); });
+        if (hp) hp.addEventListener('click', () => { this.heatOffset += (this.heatDays || 90); this.renderHeatCalendarOnly(); });
+        if (hn) hn.addEventListener('click', () => { this.heatOffset = Math.max(0, this.heatOffset - (this.heatDays || 90)); this.renderHeatCalendarOnly(); });
 
         // Heat Map Side Selector
         const sideGroup = document.getElementById('heat-side-group');
@@ -82,22 +82,32 @@ const App = {
             });
         }
 
-        // Heat Map year jump: pick the page whose middle is closest to the middle of that year
+        // Heat Map month / year jump: show the page whose middle is closest to the middle of the
+        // chosen month. Changing the year keeps the month (nearest available month if missing).
         const yearSel = document.getElementById('heat-year');
-        if (yearSel) {
-            yearSel.addEventListener('change', () => {
-                const ser = (this.heatPercentilesFor(this.heatMode, this.heatSide) || {}).series || [];
-                if (!ser.length) return;
-                const y = yearSel.value, d = this.heatDays || 90, L = ser.length;
-                const inYear = [];
-                for (let i = 0; i < L; i++) if (ser[i].date.slice(0, 4) === y) inYear.push(i);
-                if (!inYear.length) return;
-                const target = inYear[Math.floor(inYear.length / 2)];
-                const maxOff = Math.max(0, Math.floor((L - 1) / d));
-                this.heatOffset = Math.min(maxOff, Math.max(0, Math.round((L - d / 2 - target) / d)));
-                this.renderHeatCalendarOnly();
-            });
-        }
+        const monthSel = document.getElementById('heat-month');
+        const jumpTo = () => {
+            const ser = (this.heatPercentilesFor(this.heatMode, this.heatSide) || {}).series || [];
+            if (!ser.length || !yearSel) return;
+            const y = yearSel.value, d = this.heatDays || 90, L = ser.length;
+            const byMonth = {};
+            for (let i = 0; i < L; i++) {
+                if (ser[i].date.slice(0, 4) !== y) continue;
+                const mo = ser[i].date.slice(5, 7);
+                (byMonth[mo] = byMonth[mo] || []).push(i);
+            }
+            const months = Object.keys(byMonth).sort();
+            if (!months.length) return;
+            const want = monthSel && monthSel.value ? monthSel.value : months[Math.floor(months.length / 2)];
+            const mo = byMonth[want] ? want : months.reduce((best, m) => Math.abs(+m - +want) < Math.abs(+best - +want) ? m : best, months[0]);
+            const idx = byMonth[mo];
+            const target = idx[Math.floor(idx.length / 2)];
+            // End the window so the chosen month sits in its middle (clamped at both ends)
+            this.heatOffset = Math.min(Math.max(0, L - d), Math.max(0, L - 1 - (target + Math.floor(d / 2))));
+            this.renderHeatCalendarOnly();
+        };
+        if (yearSel) yearSel.addEventListener('change', jumpTo);
+        if (monthSel) monthSel.addEventListener('change', jumpTo);
 
         // Heat Map Days Selector
         const daysGroup = document.getElementById('heat-days-group');
