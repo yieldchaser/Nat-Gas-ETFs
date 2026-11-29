@@ -555,6 +555,7 @@ const AlertEngine = {
 
             let cycle = null;
             let tier = 'WATCH';
+            let wf = null;
             if (CE && startIdx >= 0) {
                 const usLegCloses = s.side === 'short' ? f.kCloses : f.bCloses;
                 const usC = usLegCloses.slice(startIdx);
@@ -571,7 +572,9 @@ const AlertEngine = {
                     const caC = caBars.map(b => b.close);
                     const caD = caBars.map(b => b.date);
                     caRec = CE.record(caC, caM, caD);
+                    wf = { usC, usM, usD, caC, caM, caD };
                 }
+                if (!wf) wf = { usC, usM, usD, caC: null, caM: null, caD: null };
                 cycle = { us: usRec, ca: caRec };
                 tier = self.tierOfCycle(usRec, caRec, s.maxTier);
             }
@@ -584,6 +587,7 @@ const AlertEngine = {
                 openTrade: openTrade, lastFired: lastFired,
                 tier: tier,
                 cycle: cycle,
+                _wf: wf,
                 stats: primary.stats, trades: primary.trades,
                 otherHold: otherHold, otherStats: byHold[otherHold] ? byHold[otherHold].stats : null,
                 unavailable: (needsOptions && !f.optLastDate) || (needsFlows && f.flowStale),
@@ -682,13 +686,54 @@ const AlertEngine = {
         return model;
     },
 
+    // Walk-forward grade: the tier a setup would have had using only sessions before `cut`
+    // (an ISO date). Same CycleEngine steps as compute(): ZigZag turning points are confirmed
+    // only by later prices and unresolved trades are skipped, so a prefix of the history uses
+    // nothing from after the cut. The 'any day' baseline is cached per price series and cut.
+    tierAsOf(s, cut, cache) {
+        const CE = typeof CycleEngine !== 'undefined' ? CycleEngine : (typeof globalThis !== 'undefined' && globalThis.CycleEngine ? globalThis.CycleEngine : null);
+        const w = s._wf;
+        if (!CE || !w || !w.usC) return 'WATCH';
+        const rec = (C, M, D, key) => {
+            if (!C || !D) return null;
+            let k = 0;
+            while (k < D.length && D[k] < cut) k++;
+            if (k < 120) return { n: 0 };
+            const ck = key + '|' + k;
+            let base = cache[ck];
+            if (!base) {
+                const c = C.slice(0, k);
+                const piv = CE.pivots(c);
+                base = cache[ck] = { c, piv, any: CE.anyDay(c, piv, 60) };
+            }
+            const rows = CE.episodes(M.slice(0, k), 10, 60).map(t => CE.entry(base.c, base.piv, t)).filter(Boolean);
+            const pct = (a, fn) => a.length ? a.filter(fn).length / a.length * 100 : null;
+            return { n: rows.length, workedPct: pct(rows, r => r.worked), nearLowPct: pct(rows, r => r.nearLow), any: base.any };
+        };
+        const us = rec(w.usC, w.usM, w.usD, s.side + '-us');
+        const ca = w.caC ? rec(w.caC, w.caM, w.caD, s.side + '-ca') : null;
+        return this.tierOfCycle(us, ca, s.maxTier);
+    },
+
     setupsOn(date) {
         const m = this._model;
         if (!m || !m.ready) return null;
         if (!m._byDate) {
             const by = {};
+            const cache = {};
             for (const s of m.setups) {
                 if (s.tier !== 'MODERATE' && s.tier !== 'STRONG') continue;
+                // Grade as it stood at the start of each quarter (data before that day only).
+                const quarterTier = {};
+                const gradeOn = (d) => {
+                    const y = d.slice(0, 4), q = Math.floor((parseInt(d.slice(5, 7), 10) - 1) / 3);
+                    const key = y + 'Q' + q;
+                    if (!(key in quarterTier)) {
+                        const cut = y + '-' + String(q * 3 + 1).padStart(2, '0') + '-01';
+                        quarterTier[key] = this.tierAsOf(s, cut, cache);
+                    }
+                    return quarterTier[key];
+                };
                 for (let i = this.CFG.minHistory; i < m.frame.n; i++) {
                     if (!s.mask[i]) continue;
                     const d = m.frame.dates[i];
@@ -698,7 +743,9 @@ const AlertEngine = {
                         const k10 = m.frame.kold10 && m.frame.kold10[i] != null ? m.frame.kold10[i].toFixed(1) : '—';
                         tip = 'SHORT-SIDE ACCUMULATION · SV ' + sv + '× · KOLD ' + k10 + '% / 10 sessions';
                     }
-                    (by[d] = by[d] || []).push({ label: s.label, side: s.side, tier: s.tier, tooltip: tip });
+                    const then = gradeOn(d);
+                    const provenThen = then === 'MODERATE' || then === 'STRONG';
+                    (by[d] = by[d] || []).push({ label: s.label, side: s.side, tier: s.tier, tierThen: then, provenThen: provenThen, tooltip: tip });
                 }
             }
             m._byDate = by;
