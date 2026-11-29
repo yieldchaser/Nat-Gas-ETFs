@@ -339,13 +339,32 @@ const Charts = {
         return prefix + formatted;
     },
 
-    getDdSeverity(dd63Pct, dd252Pct = null) {
+    // Convert a leveraged ETF's drawdown into the unlevered move that would produce it:
+    // (1 + dd)^(1/L) - 1. A 2x ETF down 44% equals an unlevered fall of 25%; a 3x ETF down 58%
+    // also equals 25%. Tiers then mean the same underlying move on every ETF, instead of
+    // leveraged ETFs sitting in "severe" most of the year purely because they are leveraged.
+    unleveredDd(ddPct, leverage = 1) {
+        if (ddPct == null || !Number.isFinite(ddPct)) return null;
+        const L = (Number.isFinite(leverage) && leverage > 0) ? leverage : 1;
+        const r = Math.max(0, 1 + ddPct / 100);
+        return (Math.pow(r, 1 / L) - 1) * 100;
+    },
+
+    leverageOf(ticker) {
+        const cfg = (typeof CONFIG !== 'undefined' && CONFIG.etfs && ticker) ? CONFIG.etfs[ticker] : null;
+        const L = cfg ? parseFloat(cfg.leverage) : NaN;
+        return Number.isFinite(L) && L > 0 ? L : 1;
+    },
+
+    getDdSeverity(dd63Pct, dd252Pct = null, leverage = 1) {
         if (dd63Pct == null || !Number.isFinite(dd63Pct)) {
             return { cls: 'dd-unknown', label: 'N/A', fillPct: 0 };
         }
-        const mag = Math.max(0, -dd63Pct);
+        const adj63 = this.unleveredDd(dd63Pct, leverage);
+        const adj252 = this.unleveredDd(dd252Pct, leverage);
+        const mag = Math.max(0, -adj63);
         if (mag < 10.0) {
-            if (dd252Pct != null && Number.isFinite(dd252Pct) && dd252Pct <= -40.0) {
+            if (adj252 != null && adj252 <= -40.0) {
                 return { cls: 'dd-bear-high', label: '63D HI \u00b7 252D BEAR', fillPct: 0 };
             }
             return { cls: 'dd-near-high', label: 'NEAR HIGH', fillPct: 0 };
@@ -404,7 +423,9 @@ const Charts = {
             const dispChg = (m.chg1dPct > -0.05 && m.chg1dPct < 0.05) ? 0.0 : m.chg1dPct;
             const sign = dispChg > 0 ? '+' : '';
             const chgCls = dispChg > 0.05 ? 'pos' : (dispChg < -0.05 ? 'neg' : 'flat');
-            chgHtml = '<span class="hm-tt-chg ' + chgCls + '">' + sign + dispChg.toFixed(1) + '%</span>';
+            const z = (m.moveZ != null && Number.isFinite(m.moveZ)) ? m.moveZ : null;
+            const zTxt = z != null ? ' <span class="hm-tt-sigma">' + (z > 0 ? '+' : '') + z.toFixed(1) + '\u03C3</span>' : '';
+            chgHtml = '<span class="hm-tt-chg ' + chgCls + '">' + sign + dispChg.toFixed(1) + '%' + zTxt + '</span>';
         }
 
         let priceRowHtml = '';
@@ -439,6 +460,9 @@ const Charts = {
             ddRowHtml = '<div class="hm-tt-dd ' + m.ddTierCls + (m.ddOverlay ? ' overlay-active' : '') + '">' +
                 '<div class="hm-tt-dd-grid">' + row63 + row252 + '</div>' +
                 '<span class="hm-tt-dd-pill ' + m.ddTierCls + '">' + this._escapeHtml(m.ddSeverityLabel) + '</span>' +
+                (m.leverage > 1
+                    ? '<span class="hm-tt-dd-adj">Tier uses unlevered equivalent: ' + fmtDd(this.unleveredDd(m.dd63Pct, m.leverage)) + ' (' + m.leverage + 'x)</span>'
+                    : '') +
                 '</div>';
         }
 
@@ -618,7 +642,8 @@ const Charts = {
             const dd252Pct = lead ? lead.dd252Pct : null;
             const ru63Pct = lead ? lead.ru63Pct : null;
             const ru252Pct = lead ? lead.ru252Pct : null;
-            const ddInfo = this.getDdSeverity(dd63Pct, dd252Pct);
+            const moveZ = lead ? lead.moveZ : null;
+            const ddInfo = this.getDdSeverity(dd63Pct, dd252Pct, this.leverageOf(leadTicker));
 
             let climaxTag = '';
             let filterTag = 'BASE';
@@ -668,6 +693,7 @@ const Charts = {
                 activeCount,
                 priceStr,
                 chg1dPct,
+                moveZ,
                 metricLabel,
                 modeWord: mode === 'dollar' ? 'Dollar Vol' : 'Share Vol',
                 scoreStr: score.toFixed(1),
@@ -686,6 +712,7 @@ const Charts = {
                 ru63Pct,
                 ru252Pct,
                 ddSeverityLabel: ddInfo.label,
+                leverage: this.leverageOf(leadTicker),
                 ddTierCls: ddInfo.cls,
                 ddOverlay: !!ddOverlay,
                 isSpotlight,
@@ -711,10 +738,14 @@ const Charts = {
                 }
                 cell.appendChild(track);
 
-                if (chg1dPct != null && Number.isFinite(chg1dPct) && chg1dPct <= -5.0) {
-                    const pip = document.createElement('span');
-                    pip.className = chg1dPct <= -10.0 ? 'heat-dd-drop severe' : 'heat-dd-drop';
-                    cell.appendChild(pip);
+                // Big-day marker, both directions: ▲ / ▼ when the close-to-close move was at
+                // least 2x the ETF's normal daily swing (63-day volatility); brighter at 3x.
+                if (moveZ != null && Number.isFinite(moveZ) && Math.abs(moveZ) >= 2.0) {
+                    const mk = document.createElement('span');
+                    const up = moveZ > 0;
+                    mk.className = 'heat-move ' + (up ? 'up' : 'down') + (Math.abs(moveZ) >= 3.0 ? ' shock' : '');
+                    mk.textContent = up ? '\u25B2' : '\u25BC';
+                    cell.appendChild(mk);
                 }
             }
 
