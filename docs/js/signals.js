@@ -224,6 +224,27 @@ const Signals = {
         const trough63 = this._rollingWindowMin(closes, 63);
         const trough252 = this._rollingWindowMin(closes, 252);
 
+        // Volatility-scaled day move: today's log return divided by the standard deviation of
+        // the previous 63 daily log returns (today excluded). A 2x/3x ETF swings 5-10% on an
+        // ordinary day, so a fixed % cut-off flags a quarter of all sessions; scaling by the
+        // ETF's own recent volatility marks only the days that were unusual for that ETF.
+        const logRet = closes.map((c, i) => (i > 0 && c != null && closes[i - 1] != null && closes[i - 1] > 0 && c > 0)
+            ? Math.log(c / closes[i - 1]) : null);
+        const moveZ = new Array(closes.length).fill(null);
+        for (let i = 1; i < closes.length; i++) {
+            if (logRet[i] == null) continue;
+            let n = 0, sum = 0, sumSq = 0;
+            for (let j = Math.max(1, i - 63); j < i; j++) {
+                const r = logRet[j];
+                if (r == null) continue;
+                n++; sum += r; sumSq += r * r;
+            }
+            if (n < 20) continue;
+            const mean = sum / n;
+            const sd = Math.sqrt(Math.max(0, sumSq / n - mean * mean));
+            if (sd > 0) moveZ[i] = logRet[i] / sd;
+        }
+
         for (let i = 0; i < source.length; i++) {
             const c = closes[i];
             const prevC = i > 0 ? closes[i - 1] : null;
@@ -250,6 +271,7 @@ const Signals = {
             map.set(source[i].date, {
                 close: c,
                 chg1dPct,
+                moveZ: moveZ[i],
                 dd63Pct,
                 dd252Pct,
                 ru63Pct,
@@ -392,6 +414,7 @@ const Signals = {
             side: c.side,
             close: c.close,
             chg1dPct: c.chg1dPct,
+            moveZ: c.moveZ,
             dd63Pct: c.dd63Pct,
             dd252Pct: c.dd252Pct,
             ru63Pct: c.ru63Pct,
@@ -443,6 +466,7 @@ const Signals = {
                     side: (typeof CONFIG !== 'undefined' && CONFIG.etfs && CONFIG.etfs[ticker]) ? CONFIG.etfs[ticker].side : null,
                     close: Number.isFinite(barClose) ? barClose : null,
                     chg1dPct: ctx ? ctx.chg1dPct : null,
+                    moveZ: ctx ? ctx.moveZ : null,
                     dd63Pct: ctx ? ctx.dd63Pct : null,
                     dd252Pct: ctx ? ctx.dd252Pct : null,
                     ru63Pct: ctx ? ctx.ru63Pct : null,

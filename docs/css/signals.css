@@ -650,26 +650,23 @@
     box-shadow: 0 0 6px rgba(255, 46, 99, 0.75);
 }
 
-.heat-dd-drop {
+.heat-move {
     position: absolute;
-    top: 2px;
+    top: 1px;
     right: 2px;
-    width: 4.5px;
-    height: 4.5px;
-    border-radius: 1px;
-    background: #ff2e63;
-    border: 1px solid rgba(5, 7, 13, 0.92);
-    box-shadow: 0 0 3px rgba(255, 46, 99, 0.75);
+    font-size: 8px;
+    line-height: 1;
     pointer-events: none;
     z-index: 3;
+    text-shadow: 0 0 2px rgba(5, 7, 13, 0.95), 0 0 1px rgba(5, 7, 13, 0.95);
 }
 
-.heat-dd-drop.severe {
-    width: 5px;
-    height: 5px;
-    background: #ff5c8a;
-    box-shadow: 0 0 5px #ff2e63;
-}
+.heat-move.up { color: #34d399; }
+.heat-move.down { color: #ff4d6d; }
+
+.heat-move.shock { font-size: 11px; }
+.heat-move.up.shock { color: #6ee7b7; text-shadow: 0 0 2px rgba(5, 7, 13, 0.95), 0 0 6px rgba(52, 211, 153, 0.9); }
+.heat-move.down.shock { color: #ff7a93; text-shadow: 0 0 2px rgba(5, 7, 13, 0.95), 0 0 6px rgba(255, 46, 99, 0.9); }
 
 .heat-dd-legend {
     display: none;
@@ -734,14 +731,23 @@
     box-shadow: 0 0 5px rgba(255, 46, 99, 0.75);
 }
 
-.heat-dd-pip-sample {
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    border-radius: 1px;
-    background: #ff2e63;
-    border: 1px solid rgba(5, 7, 13, 0.92);
-    box-shadow: 0 0 4px rgba(255, 46, 99, 0.75);
+.heat-move-sample {
+    font-size: 9px;
+    line-height: 1;
+}
+.heat-move-sample.up { color: #34d399; }
+.heat-move-sample.down { color: #ff4d6d; }
+
+.hm-tt-sigma {
+    font-size: 0.85em;
+    opacity: 0.8;
+    font-weight: 700;
+}
+
+.hm-tt-dd-adj {
+    font-size: 0.52rem;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.2px;
 }
 
 /* ---- DEDICATED HEAT MAP STRUCTURED TOOLTIP ---- */
@@ -2950,13 +2956,8 @@
     .heat-dd-track {
         height: 3.5px;
     }
-    .heat-dd-drop,
-    .heat-dd-drop.severe {
-        top: 1px;
-        right: 1px;
-        width: 3.5px;
-        height: 3.5px;
-    }
+    .heat-move { top: 0; right: 1px; font-size: 7px; }
+    .heat-move.shock { font-size: 9.5px; }
     .heat-tooltip {
         white-space: normal;
         padding: 7px 10px;
