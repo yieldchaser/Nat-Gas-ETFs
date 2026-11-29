@@ -2818,48 +2818,6 @@
     white-space: normal;
     text-align: left;
 }
-@media (min-width: 1201px) and (max-width: 1400px) {
-    .heat-filter-toolbar {
-        padding: 5px 8px;
-        gap: 4px;
-    }
-
-    .heat-filter-secondary {
-        gap: 4px;
-    }
-
-    #heat-side-group .tab-btn,
-    #heat-days-group .tab-btn,
-    #heat-mode-group .tab-btn {
-        padding: 2.5px 3.6px;
-        font-size: 0.56rem;
-        letter-spacing: 0.1px;
-    }
-
-    .heat-filter-divider {
-        margin: 0 1px;
-    }
-}
-
-@media (min-width: 1201px) and (max-width: 1270px) {
-    .heat-filter-toolbar {
-        padding: 5px 6px;
-        gap: 3px;
-    }
-
-    .heat-filter-secondary {
-        gap: 3px;
-    }
-
-    #heat-side-group .tab-btn,
-    #heat-days-group .tab-btn,
-    #heat-mode-group .tab-btn {
-        padding: 2.5px 2.8px;
-        font-size: 0.54rem;
-        letter-spacing: 0;
-    }
-}
-
 @media (max-width: 600px) {
     .vs-canvas-wrap { height: 190px; }
     .vs-controls { gap: 6px; }
@@ -3481,20 +3439,106 @@
 .hm-tt-setups .is-short { color: #e06060; }
 .hm-tt-setups .is-long { color: #4fd08c; }
 
-/* Heat map year jump */
+/* ---- Heat map layout: title + range line, two-row toolbar, matched controls ---- */
+.heat-title-range {
+    display: block;
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: none;
+    color: rgba(255, 255, 255, 0.48);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Row 1: ETF filters across the full width. Row 2: window | year | S/$ */
+.heat-filter-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+#heat-side-group {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+}
+.heat-filter-secondary {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: stretch;
+    gap: 8px;
+}
+#heat-days-group { justify-self: start; }
+#heat-mode-group { justify-self: end; }
+
+/* Year menu drawn as a tab group: same surface, border, radius and height as its neighbours */
 .heat-year-select {
     appearance: none;
     -webkit-appearance: none;
-    background: rgba(255, 255, 255, 0.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%2394a3b8'/%3E%3C/svg%3E") no-repeat right 7px center;
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-sizing: border-box;
+    width: auto;
+    margin: 0;
+    padding: 0 17px 0 8px;
+    background: rgba(20, 20, 30, 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0l3.5 4 3.5-4z' fill='%2394a3b8'/%3E%3C/svg%3E") no-repeat right 7px center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 6px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
     color: var(--text-bright, #e2e8f0);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem;
+    font-family: inherit;
+    font-size: 0.58rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
-    padding: 5px 20px 5px 9px;
+    letter-spacing: 0.6px;
+    line-height: 1;
     cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
-.heat-year-select:focus { outline: 1px solid rgba(34, 211, 238, 0.5); }
+.heat-year-select:hover { border-color: rgba(255, 255, 255, 0.18); }
+.heat-year-select:focus-visible { outline: none; border-color: rgba(34, 211, 238, 0.55); }
 .heat-year-select option { background: #12141c; color: #e2e8f0; }
+
+/* Spotlight row keeps one height whether or not the threshold group and count are shown */
+#heat-spotlight-group,
+#heat-peaks-threshold-group,
+.heat-peak-count {
+    height: 24px;
+    box-sizing: border-box;
+}
+
+/* Same inset in every mode, so PEAKS / VALLEYS only change the background, not the grid size */
+.heat-calendar {
+    padding: 3px;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* ETF row as one segmented control: buttons share the width instead of floating in gaps */
+#heat-side-group .tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+}
+
+/* Month + year menus, centred between the window buttons and S/$ */
+.heat-date-jump {
+    justify-self: center;
+    align-self: stretch;
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+}
+
+/* Setup-dot key centred under the centred colour legend */
+.heat-evidence {
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 4px;
+}
+
+/* Narrow phones: tighten the ETF row so all nine fit without scrolling */
+@media (max-width: 400px) {
+    #heat-side-group .tab-btn { padding-left: 3px; padding-right: 3px; letter-spacing: 0; }
+    .heat-filter-divider { margin: 0; }
+}

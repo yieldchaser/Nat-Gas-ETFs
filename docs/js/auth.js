@@ -290,18 +290,18 @@
 
             // Dynamically load all scripts in strict sequential order
             const scripts = [
-                'js/config.js?v=20261129c',
+                'js/config.js?v=20261129f',
                 'js/data.js?v=20261021a',
                 'js/metrics.js?v=20261116a',
-                'js/charts.js?v=20261129c',
-                'js/cards.js?v=20261129c',
+                'js/charts.js?v=20261129f',
+                'js/cards.js?v=20261129f',
                 'js/cycle-engine.js?v=20261116a',
-                'js/alert-engine.js?v=20261129c',
-                'js/signals.js?v=20261129c',
+                'js/alert-engine.js?v=20261129f',
+                'js/signals.js?v=20261129f',
                 'js/volume-studies.js?v=20261117a',
                 'js/volume-profile.js?v=20261030a',
                 'js/tail-risk.js?v=20261031a',
-                'js/app.js?v=20261129c'
+                'js/app.js?v=20261129f'
             ];
 
             function loadNextScript(idx) {
