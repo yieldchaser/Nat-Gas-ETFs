@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T17:23:03.067291+00:00",
+  "generated_at": "2026-12-02T18:31:04.085548+00:00",
   "description": "Historical Return Distribution & Tail Risk Engine",
   "instruments": {
     "BOIL": {
@@ -13,10 +13,10 @@
       "latest_date": "2026-12-02",
       "latest_bar": {
         "date": "2026-12-02",
-        "close": 17.295,
+        "close": 17.02,
         "prev_close": 17.26,
-        "return_pct": 0.2028,
-        "volume": 2994230
+        "return_pct": -1.3905,
+        "volume": 3587276
       },
       "regimes": {
         "trailing_252d": {
@@ -32,12 +32,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 251,
               "moments": {
-                "mean": -0.3077,
-                "median": -0.1037,
-                "std": 6.9946,
+                "mean": -0.314,
+                "median": -0.1474,
+                "std": 6.9948,
                 "ann_volatility": 111.04,
-                "skewness": -0.6463,
-                "excess_kurtosis": 13.2529
+                "skewness": -0.6435,
+                "excess_kurtosis": 13.2482
               },
               "risk_metrics": {
                 "var_95": -9.56,
@@ -46,7 +46,7 @@
                 "cvar_99": -27.44,
                 "max_gain": 36.66,
                 "max_drawdown": -50.53,
-                "win_rate": 49.4
+                "win_rate": 49.0
               },
               "histogram": {
                 "bin_count": 80,
@@ -439,9 +439,9 @@
                     "lower": -2.5265,
                     "upper": -1.2632,
                     "center": -1.8948,
-                    "count": 21,
-                    "density": 0.083665,
-                    "cumulative_pct": 40.6375,
+                    "count": 22,
+                    "density": 0.087649,
+                    "cumulative_pct": 41.0359,
                     "is_negative": true
                   },
                   {
@@ -451,7 +451,7 @@
                     "center": -0.6316,
                     "count": 24,
                     "density": 0.095618,
-                    "cumulative_pct": 50.1992,
+                    "cumulative_pct": 50.5976,
                     "is_negative": true
                   },
                   {
@@ -459,8 +459,8 @@
                     "lower": 0.0,
                     "upper": 1.2632,
                     "center": 0.6316,
-                    "count": 28,
-                    "density": 0.111554,
+                    "count": 27,
+                    "density": 0.10757,
                     "cumulative_pct": 61.3546,
                     "is_negative": false
                   },
@@ -863,12 +863,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 247,
               "moments": {
-                "mean": -1.9826,
+                "mean": -1.9884,
                 "median": -2.8118,
-                "std": 14.9227,
-                "ann_volatility": 105.94,
-                "skewness": 1.9327,
-                "excess_kurtosis": 10.4839
+                "std": 14.9258,
+                "ann_volatility": 105.96,
+                "skewness": 1.9324,
+                "excess_kurtosis": 10.476
               },
               "risk_metrics": {
                 "var_95": -23.04,
@@ -1240,9 +1240,9 @@
                     "lower": -11.7008,
                     "upper": -9.3606,
                     "center": -10.5307,
-                    "count": 18,
-                    "density": 0.072874,
-                    "cumulative_pct": 24.2915,
+                    "count": 19,
+                    "density": 0.076923,
+                    "cumulative_pct": 24.6964,
                     "is_negative": true
                   },
                   {
@@ -1250,8 +1250,8 @@
                     "lower": -9.3606,
                     "upper": -7.0205,
                     "center": -8.1906,
-                    "count": 28,
-                    "density": 0.11336,
+                    "count": 27,
+                    "density": 0.109312,
                     "cumulative_pct": 35.6275,
                     "is_negative": true
                   },
@@ -1694,12 +1694,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 231,
               "moments": {
-                "mean": -8.0872,
+                "mean": -8.0946,
                 "median": -7.0912,
-                "std": 17.9083,
-                "ann_volatility": 62.04,
-                "skewness": -0.2348,
-                "excess_kurtosis": 0.4739
+                "std": 17.902,
+                "ann_volatility": 62.01,
+                "skewness": -0.2347,
+                "excess_kurtosis": 0.4774
               },
               "risk_metrics": {
                 "var_95": -41.79,
@@ -2161,9 +2161,9 @@
                     "lower": 5.6846,
                     "upper": 7.1057,
                     "center": 6.3952,
-                    "count": 3,
-                    "density": 0.012987,
-                    "cumulative_pct": 80.5195,
+                    "count": 4,
+                    "density": 0.017316,
+                    "cumulative_pct": 80.9524,
                     "is_negative": false
                   },
                   {
@@ -2171,8 +2171,8 @@
                     "lower": 7.1057,
                     "upper": 8.5269,
                     "center": 7.8163,
-                    "count": 8,
-                    "density": 0.034632,
+                    "count": 7,
+                    "density": 0.030303,
                     "cumulative_pct": 83.9827,
                     "is_negative": false
                   },
@@ -2656,12 +2656,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 982,
               "moments": {
-                "mean": -0.291,
-                "median": -0.3465,
-                "std": 6.663,
+                "mean": -0.2926,
+                "median": -0.3561,
+                "std": 6.6631,
                 "ann_volatility": 105.77,
-                "skewness": -0.1088,
-                "excess_kurtosis": 4.0854
+                "skewness": -0.1081,
+                "excess_kurtosis": 4.085
               },
               "risk_metrics": {
                 "var_95": -10.74,
@@ -2670,7 +2670,7 @@
                 "cvar_99": -19.98,
                 "max_gain": 36.66,
                 "max_drawdown": -50.53,
-                "win_rate": 48.17
+                "win_rate": 48.07
               },
               "histogram": {
                 "bin_count": 80,
@@ -3063,9 +3063,9 @@
                     "lower": -2.5265,
                     "upper": -1.2632,
                     "center": -1.8948,
-                    "count": 70,
-                    "density": 0.071283,
-                    "cumulative_pct": 43.7882,
+                    "count": 71,
+                    "density": 0.072301,
+                    "cumulative_pct": 43.89,
                     "is_negative": true
                   },
                   {
@@ -3075,7 +3075,7 @@
                     "center": -0.6316,
                     "count": 76,
                     "density": 0.077393,
-                    "cumulative_pct": 51.5275,
+                    "cumulative_pct": 51.6293,
                     "is_negative": true
                   },
                   {
@@ -3083,8 +3083,8 @@
                     "lower": 0.0,
                     "upper": 1.2632,
                     "center": 0.6316,
-                    "count": 87,
-                    "density": 0.088595,
+                    "count": 86,
+                    "density": 0.087576,
                     "cumulative_pct": 60.387,
                     "is_negative": false
                   },
@@ -3487,12 +3487,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 978,
               "moments": {
-                "mean": -1.5489,
+                "mean": -1.5504,
                 "median": -2.973,
-                "std": 14.3071,
-                "ann_volatility": 101.57,
+                "std": 14.3079,
+                "ann_volatility": 101.58,
                 "skewness": 0.8817,
-                "excess_kurtosis": 3.1011
+                "excess_kurtosis": 3.1
               },
               "risk_metrics": {
                 "var_95": -22.76,
@@ -3864,9 +3864,9 @@
                     "lower": -11.7008,
                     "upper": -9.3606,
                     "center": -10.5307,
-                    "count": 76,
-                    "density": 0.07771,
-                    "cumulative_pct": 30.0613,
+                    "count": 77,
+                    "density": 0.078732,
+                    "cumulative_pct": 30.1636,
                     "is_negative": true
                   },
                   {
@@ -3874,8 +3874,8 @@
                     "lower": -9.3606,
                     "upper": -7.0205,
                     "center": -8.1906,
-                    "count": 77,
-                    "density": 0.078732,
+                    "count": 76,
+                    "density": 0.07771,
                     "cumulative_pct": 37.9346,
                     "is_negative": true
                   },
@@ -4318,12 +4318,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 962,
               "moments": {
-                "mean": -6.793,
+                "mean": -6.7948,
                 "median": -7.9376,
-                "std": 23.5923,
-                "ann_volatility": 81.73,
-                "skewness": 0.4507,
-                "excess_kurtosis": 0.6572
+                "std": 23.5913,
+                "ann_volatility": 81.72,
+                "skewness": 0.4509,
+                "excess_kurtosis": 0.6579
               },
               "risk_metrics": {
                 "var_95": -45.94,
@@ -4765,9 +4765,9 @@
                     "lower": 4.6068,
                     "upper": 6.9102,
                     "center": 5.7585,
-                    "count": 33,
-                    "density": 0.034304,
-                    "cumulative_pct": 74.8441,
+                    "count": 34,
+                    "density": 0.035343,
+                    "cumulative_pct": 74.948,
                     "is_negative": false
                   },
                   {
@@ -4775,8 +4775,8 @@
                     "lower": 6.9102,
                     "upper": 9.2137,
                     "center": 8.062,
-                    "count": 30,
-                    "density": 0.031185,
+                    "count": 29,
+                    "density": 0.030146,
                     "cumulative_pct": 77.9626,
                     "is_negative": false
                   },
@@ -5280,12 +5280,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 3810,
               "moments": {
-                "mean": -0.166,
-                "median": -0.2611,
-                "std": 5.8805,
+                "mean": -0.1664,
+                "median": -0.2643,
+                "std": 5.8806,
                 "ann_volatility": 93.35,
-                "skewness": 0.051,
-                "excess_kurtosis": 4.3204
+                "skewness": 0.0512,
+                "excess_kurtosis": 4.3203
               },
               "risk_metrics": {
                 "var_95": -9.05,
@@ -5294,7 +5294,7 @@
                 "cvar_99": -19.44,
                 "max_gain": 38.89,
                 "max_drawdown": -50.53,
-                "win_rate": 48.24
+                "win_rate": 48.22
               },
               "histogram": {
                 "bin_count": 80,
@@ -5687,9 +5687,9 @@
                     "lower": -2.5265,
                     "upper": -1.2632,
                     "center": -1.8948,
-                    "count": 380,
-                    "density": 0.099738,
-                    "cumulative_pct": 41.601,
+                    "count": 381,
+                    "density": 0.1,
+                    "cumulative_pct": 41.6273,
                     "is_negative": true
                   },
                   {
@@ -5699,7 +5699,7 @@
                     "center": -0.6316,
                     "count": 372,
                     "density": 0.097638,
-                    "cumulative_pct": 51.3648,
+                    "cumulative_pct": 51.3911,
                     "is_negative": true
                   },
                   {
@@ -5707,8 +5707,8 @@
                     "lower": 0.0,
                     "upper": 1.2632,
                     "center": 0.6316,
-                    "count": 410,
-                    "density": 0.107612,
+                    "count": 409,
+                    "density": 0.107349,
                     "cumulative_pct": 62.126,
                     "is_negative": false
                   },
@@ -6111,12 +6111,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 3806,
               "moments": {
-                "mean": -0.8538,
+                "mean": -0.8541,
                 "median": -1.1606,
-                "std": 12.9847,
+                "std": 12.9849,
                 "ann_volatility": 92.18,
                 "skewness": 0.6141,
-                "excess_kurtosis": 2.9684
+                "excess_kurtosis": 2.968
               },
               "risk_metrics": {
                 "var_95": -20.77,
@@ -6488,9 +6488,9 @@
                     "lower": -11.7008,
                     "upper": -9.3606,
                     "center": -10.5307,
-                    "count": 232,
-                    "density": 0.060956,
-                    "cumulative_pct": 23.3841,
+                    "count": 233,
+                    "density": 0.061219,
+                    "cumulative_pct": 23.4104,
                     "is_negative": true
                   },
                   {
@@ -6498,8 +6498,8 @@
                     "lower": -9.3606,
                     "upper": -7.0205,
                     "center": -8.1906,
-                    "count": 282,
-                    "density": 0.074094,
+                    "count": 281,
+                    "density": 0.073831,
                     "cumulative_pct": 30.7935,
                     "is_negative": true
                   },
@@ -6942,12 +6942,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 3790,
               "moments": {
-                "mean": -3.676,
+                "mean": -3.6765,
                 "median": -6.0448,
-                "std": 25.1365,
-                "ann_volatility": 87.08,
-                "skewness": 0.7441,
-                "excess_kurtosis": 1.7974
+                "std": 25.1363,
+                "ann_volatility": 87.07,
+                "skewness": 0.7442,
+                "excess_kurtosis": 1.7976
               },
               "risk_metrics": {
                 "var_95": -40.48,
@@ -7379,9 +7379,9 @@
                     "lower": 3.4889,
                     "upper": 6.9778,
                     "center": 5.2334,
-                    "count": 195,
-                    "density": 0.051451,
-                    "cumulative_pct": 71.715,
+                    "count": 196,
+                    "density": 0.051715,
+                    "cumulative_pct": 71.7414,
                     "is_negative": false
                   },
                   {
@@ -7389,8 +7389,8 @@
                     "lower": 6.9778,
                     "upper": 10.4668,
                     "center": 8.7223,
-                    "count": 162,
-                    "density": 0.042744,
+                    "count": 161,
+                    "density": 0.04248,
                     "cumulative_pct": 75.9894,
                     "is_negative": false
                   },
@@ -7904,10 +7904,10 @@
       "latest_date": "2026-12-02",
       "latest_bar": {
         "date": "2026-12-02",
-        "close": 29.08,
+        "close": 29.56,
         "prev_close": 29.15,
-        "return_pct": -0.2401,
-        "volume": 1292171
+        "return_pct": 1.4065,
+        "volume": 1453929
       },
       "regimes": {
         "trailing_252d": {
@@ -7923,12 +7923,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 251,
               "moments": {
-                "mean": 0.3027,
-                "median": 0.0427,
-                "std": 6.9736,
-                "ann_volatility": 110.7,
-                "skewness": 0.4378,
-                "excess_kurtosis": 12.3543
+                "mean": 0.3093,
+                "median": 0.0666,
+                "std": 6.9738,
+                "ann_volatility": 110.71,
+                "skewness": 0.435,
+                "excess_kurtosis": 12.3503
               },
               "risk_metrics": {
                 "var_95": -9.26,
@@ -7937,7 +7937,7 @@
                 "cvar_99": -27.26,
                 "max_gain": 48.53,
                 "max_drawdown": -38.35,
-                "win_rate": 50.2
+                "win_rate": 50.6
               },
               "histogram": {
                 "bin_count": 80,
@@ -8340,9 +8340,9 @@
                     "lower": -1.2132,
                     "upper": 0.0,
                     "center": -0.6066,
-                    "count": 25,
-                    "density": 0.099602,
-                    "cumulative_pct": 49.4024,
+                    "count": 24,
+                    "density": 0.095618,
+                    "cumulative_pct": 49.004,
                     "is_negative": true
                   },
                   {
@@ -8352,7 +8352,7 @@
                     "center": 0.6066,
                     "count": 25,
                     "density": 0.099602,
-                    "cumulative_pct": 59.3625,
+                    "cumulative_pct": 58.9641,
                     "is_negative": false
                   },
                   {
@@ -8360,8 +8360,8 @@
                     "lower": 1.2132,
                     "upper": 2.4264,
                     "center": 1.8198,
-                    "count": 20,
-                    "density": 0.079681,
+                    "count": 21,
+                    "density": 0.083665,
                     "cumulative_pct": 67.3307,
                     "is_negative": false
                   },
@@ -8754,12 +8754,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 247,
               "moments": {
-                "mean": 1.4764,
+                "mean": 1.4837,
                 "median": 1.6533,
-                "std": 13.4375,
-                "ann_volatility": 95.4,
-                "skewness": -0.6825,
-                "excess_kurtosis": 4.199
+                "std": 13.4417,
+                "ann_volatility": 95.43,
+                "skewness": -0.6829,
+                "excess_kurtosis": 4.1917
               },
               "risk_metrics": {
                 "var_95": -16.68,
@@ -9231,9 +9231,9 @@
                     "lower": 7.3857,
                     "upper": 8.8628,
                     "center": 8.1243,
-                    "count": 14,
-                    "density": 0.05668,
-                    "cumulative_pct": 76.9231,
+                    "count": 13,
+                    "density": 0.052632,
+                    "cumulative_pct": 76.5182,
                     "is_negative": false
                   },
                   {
@@ -9241,8 +9241,8 @@
                     "lower": 8.8628,
                     "upper": 10.34,
                     "center": 9.6014,
-                    "count": 9,
-                    "density": 0.036437,
+                    "count": 10,
+                    "density": 0.040486,
                     "cumulative_pct": 80.5668,
                     "is_negative": false
                   },
@@ -9585,12 +9585,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 231,
               "moments": {
-                "mean": 3.134,
+                "mean": 3.1402,
                 "median": 0.9091,
-                "std": 25.4228,
-                "ann_volatility": 88.07,
-                "skewness": 0.2206,
-                "excess_kurtosis": 1.5776
+                "std": 25.4189,
+                "ann_volatility": 88.05,
+                "skewness": 0.2203,
+                "excess_kurtosis": 1.58
               },
               "risk_metrics": {
                 "var_95": -46.91,
@@ -10526,8 +10526,8 @@
                 "edge": "Neutral / Mean Reverting"
               },
               "fwd_10d": {
-                "mean": -0.14,
-                "median": 0.07,
+                "mean": -0.13,
+                "median": 0.68,
                 "win_rate": 50.3,
                 "edge": "Neutral / Mean Reverting"
               }
@@ -10547,12 +10547,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 982,
               "moments": {
-                "mean": 0.2844,
-                "median": 0.3448,
-                "std": 6.6865,
+                "mean": 0.2861,
+                "median": 0.3527,
+                "std": 6.6866,
                 "ann_volatility": 106.15,
-                "skewness": 0.0379,
-                "excess_kurtosis": 3.7197
+                "skewness": 0.0372,
+                "excess_kurtosis": 3.7194
               },
               "risk_metrics": {
                 "var_95": -10.26,
@@ -10561,7 +10561,7 @@
                 "cvar_99": -21.13,
                 "max_gain": 48.53,
                 "max_drawdown": -38.35,
-                "win_rate": 51.63
+                "win_rate": 51.73
               },
               "histogram": {
                 "bin_count": 80,
@@ -10964,9 +10964,9 @@
                     "lower": -1.2132,
                     "upper": 0.0,
                     "center": -0.6066,
-                    "count": 78,
-                    "density": 0.07943,
-                    "cumulative_pct": 48.2688,
+                    "count": 77,
+                    "density": 0.078411,
+                    "cumulative_pct": 48.167,
                     "is_negative": true
                   },
                   {
@@ -10976,7 +10976,7 @@
                     "center": 0.6066,
                     "count": 71,
                     "density": 0.072301,
-                    "cumulative_pct": 55.499,
+                    "cumulative_pct": 55.3971,
                     "is_negative": false
                   },
                   {
@@ -10984,8 +10984,8 @@
                     "lower": 1.2132,
                     "upper": 2.4264,
                     "center": 1.8198,
-                    "count": 74,
-                    "density": 0.075356,
+                    "count": 75,
+                    "density": 0.076375,
                     "cumulative_pct": 63.0346,
                     "is_negative": false
                   },
@@ -11378,12 +11378,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 978,
               "moments": {
-                "mean": 1.2931,
+                "mean": 1.2949,
                 "median": 1.2694,
-                "std": 14.0455,
-                "ann_volatility": 99.71,
-                "skewness": -0.0426,
-                "excess_kurtosis": 0.7193
+                "std": 14.0466,
+                "ann_volatility": 99.72,
+                "skewness": -0.0429,
+                "excess_kurtosis": 0.7183
               },
               "risk_metrics": {
                 "var_95": -20.67,
@@ -11855,9 +11855,9 @@
                     "lower": 7.3857,
                     "upper": 8.8628,
                     "center": 8.1243,
-                    "count": 39,
-                    "density": 0.039877,
-                    "cumulative_pct": 71.5746,
+                    "count": 38,
+                    "density": 0.038855,
+                    "cumulative_pct": 71.4724,
                     "is_negative": false
                   },
                   {
@@ -11865,8 +11865,8 @@
                     "lower": 8.8628,
                     "upper": 10.34,
                     "center": 9.6014,
-                    "count": 38,
-                    "density": 0.038855,
+                    "count": 39,
+                    "density": 0.039877,
                     "cumulative_pct": 75.4601,
                     "is_negative": false
                   },
@@ -12209,12 +12209,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 962,
               "moments": {
-                "mean": 4.5228,
+                "mean": 4.5242,
                 "median": 0.1539,
-                "std": 28.8935,
+                "std": 28.8926,
                 "ann_volatility": 100.09,
                 "skewness": 0.8788,
-                "excess_kurtosis": 1.3166
+                "excess_kurtosis": 1.3169
               },
               "risk_metrics": {
                 "var_95": -37.25,
@@ -13151,7 +13151,7 @@
               },
               "fwd_10d": {
                 "mean": 1.58,
-                "median": 1.28,
+                "median": 1.32,
                 "win_rate": 52.9,
                 "edge": "Neutral / Mean Reverting"
               }
@@ -13171,12 +13171,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 3810,
               "moments": {
-                "mean": 0.127,
-                "median": 0.2345,
+                "mean": 0.1275,
+                "median": 0.2393,
                 "std": 5.8799,
                 "ann_volatility": 93.34,
-                "skewness": -0.0754,
-                "excess_kurtosis": 4.2081
+                "skewness": -0.0757,
+                "excess_kurtosis": 4.208
               },
               "risk_metrics": {
                 "var_95": -9.25,
@@ -13185,7 +13185,7 @@
                 "cvar_99": -20.44,
                 "max_gain": 48.53,
                 "max_drawdown": -38.35,
-                "win_rate": 51.42
+                "win_rate": 51.44
               },
               "histogram": {
                 "bin_count": 80,
@@ -13588,9 +13588,9 @@
                     "lower": -1.2132,
                     "upper": 0.0,
                     "center": -0.6066,
-                    "count": 364,
-                    "density": 0.095538,
-                    "cumulative_pct": 48.4252,
+                    "count": 363,
+                    "density": 0.095276,
+                    "cumulative_pct": 48.399,
                     "is_negative": true
                   },
                   {
@@ -13600,7 +13600,7 @@
                     "center": 0.6066,
                     "count": 372,
                     "density": 0.097638,
-                    "cumulative_pct": 58.189,
+                    "cumulative_pct": 58.1627,
                     "is_negative": false
                   },
                   {
@@ -13608,8 +13608,8 @@
                     "lower": 1.2132,
                     "upper": 2.4264,
                     "center": 1.8198,
-                    "count": 374,
-                    "density": 0.098163,
+                    "count": 375,
+                    "density": 0.098425,
                     "cumulative_pct": 68.0052,
                     "is_negative": false
                   },
@@ -14002,12 +14002,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 3806,
               "moments": {
-                "mean": 0.6151,
+                "mean": 0.6156,
                 "median": 0.0545,
-                "std": 13.0506,
+                "std": 13.0509,
                 "ann_volatility": 92.65,
-                "skewness": 0.2503,
-                "excess_kurtosis": 1.8154
+                "skewness": 0.2502,
+                "excess_kurtosis": 1.8149
               },
               "risk_metrics": {
                 "var_95": -20.12,
@@ -14469,9 +14469,9 @@
                     "lower": 7.2035,
                     "upper": 9.0043,
                     "center": 8.1039,
-                    "count": 179,
-                    "density": 0.047031,
-                    "cumulative_pct": 77.4304,
+                    "count": 178,
+                    "density": 0.046768,
+                    "cumulative_pct": 77.4041,
                     "is_negative": false
                   },
                   {
@@ -14479,8 +14479,8 @@
                     "lower": 9.0043,
                     "upper": 10.8052,
                     "center": 9.9048,
-                    "count": 150,
-                    "density": 0.039411,
+                    "count": 151,
+                    "density": 0.039674,
                     "cumulative_pct": 81.3715,
                     "is_negative": false
                   },
@@ -14833,12 +14833,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 3790,
               "moments": {
-                "mean": 2.6096,
+                "mean": 2.61,
                 "median": 0.5905,
-                "std": 27.7986,
+                "std": 27.7984,
                 "ann_volatility": 96.3,
                 "skewness": 0.9944,
-                "excess_kurtosis": 3.469
+                "excess_kurtosis": 3.4691
               },
               "risk_metrics": {
                 "var_95": -38.1,
@@ -15775,7 +15775,7 @@
               },
               "fwd_10d": {
                 "mean": 1.27,
-                "median": 0.24,
+                "median": 0.27,
                 "win_rate": 50.5,
                 "edge": "Neutral / Mean Reverting"
               }
@@ -15795,10 +15795,10 @@
       "latest_date": "2026-12-02",
       "latest_bar": {
         "date": "2026-12-02",
-        "close": 6.76,
+        "close": 6.66,
         "prev_close": 6.75,
-        "return_pct": 0.1481,
-        "volume": 1389723
+        "return_pct": -1.3333,
+        "volume": 1766736
       },
       "regimes": {
         "trailing_252d": {
@@ -15814,12 +15814,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 251,
               "moments": {
-                "mean": -0.2473,
-                "median": -0.0704,
-                "std": 6.9657,
+                "mean": -0.2532,
+                "median": -0.1016,
+                "std": 6.966,
                 "ann_volatility": 110.58,
-                "skewness": -1.1295,
-                "excess_kurtosis": 11.1931
+                "skewness": -1.1268,
+                "excess_kurtosis": 11.1868
               },
               "risk_metrics": {
                 "var_95": -9.65,
@@ -15828,7 +15828,7 @@
                 "cvar_99": -27.27,
                 "max_gain": 24.99,
                 "max_drawdown": -50.89,
-                "win_rate": 48.61
+                "win_rate": 48.21
               },
               "histogram": {
                 "bin_count": 80,
@@ -16221,9 +16221,9 @@
                     "lower": -2.5446,
                     "upper": -1.2723,
                     "center": -1.9085,
-                    "count": 22,
-                    "density": 0.087649,
-                    "cumulative_pct": 41.8327,
+                    "count": 23,
+                    "density": 0.091633,
+                    "cumulative_pct": 42.2311,
                     "is_negative": true
                   },
                   {
@@ -16233,7 +16233,7 @@
                     "center": -0.6362,
                     "count": 21,
                     "density": 0.083665,
-                    "cumulative_pct": 50.1992,
+                    "cumulative_pct": 50.5976,
                     "is_negative": true
                   },
                   {
@@ -16241,8 +16241,8 @@
                     "lower": 0.0,
                     "upper": 1.2723,
                     "center": 0.6362,
-                    "count": 25,
-                    "density": 0.099602,
+                    "count": 24,
+                    "density": 0.095618,
                     "cumulative_pct": 60.1594,
                     "is_negative": false
                   },
@@ -16645,12 +16645,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 247,
               "moments": {
-                "mean": -1.6656,
+                "mean": -1.6711,
                 "median": -3.2226,
-                "std": 14.8971,
-                "ann_volatility": 105.76,
+                "std": 14.9,
+                "ann_volatility": 105.78,
                 "skewness": 1.3487,
-                "excess_kurtosis": 5.9507
+                "excess_kurtosis": 5.946
               },
               "risk_metrics": {
                 "var_95": -21.81,
@@ -17012,9 +17012,9 @@
                     "lower": -10.6969,
                     "upper": -8.9141,
                     "center": -9.8055,
-                    "count": 17,
-                    "density": 0.068826,
-                    "cumulative_pct": 27.9352,
+                    "count": 18,
+                    "density": 0.072874,
+                    "cumulative_pct": 28.3401,
                     "is_negative": true
                   },
                   {
@@ -17022,8 +17022,8 @@
                     "lower": -8.9141,
                     "upper": -7.1313,
                     "center": -8.0227,
-                    "count": 16,
-                    "density": 0.064777,
+                    "count": 15,
+                    "density": 0.060729,
                     "cumulative_pct": 34.413,
                     "is_negative": true
                   },
@@ -17476,12 +17476,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 231,
               "moments": {
-                "mean": -6.7448,
+                "mean": -6.7519,
                 "median": -6.1305,
-                "std": 19.1979,
-                "ann_volatility": 66.5,
-                "skewness": 0.2024,
-                "excess_kurtosis": 1.5801
+                "std": 19.1917,
+                "ann_volatility": 66.48,
+                "skewness": 0.2029,
+                "excess_kurtosis": 1.5853
               },
               "risk_metrics": {
                 "var_95": -37.75,
@@ -17943,9 +17943,9 @@
                     "lower": 8.5645,
                     "upper": 10.7056,
                     "center": 9.6351,
-                    "count": 11,
-                    "density": 0.047619,
-                    "cumulative_pct": 83.9827,
+                    "count": 12,
+                    "density": 0.051948,
+                    "cumulative_pct": 84.4156,
                     "is_negative": false
                   },
                   {
@@ -17953,8 +17953,8 @@
                     "lower": 10.7056,
                     "upper": 12.8468,
                     "center": 11.7762,
-                    "count": 7,
-                    "density": 0.030303,
+                    "count": 6,
+                    "density": 0.025974,
                     "cumulative_pct": 87.013,
                     "is_negative": false
                   },
@@ -18393,7 +18393,7 @@
                 "edge": "Strong Bearish Edge"
               },
               "fwd_10d": {
-                "mean": -4.49,
+                "mean": -4.61,
                 "median": -8.33,
                 "win_rate": 18.2,
                 "edge": "Strong Bearish Edge"
@@ -18438,12 +18438,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 984,
               "moments": {
-                "mean": -0.2345,
-                "median": -0.204,
-                "std": 6.9724,
-                "ann_volatility": 110.68,
-                "skewness": -0.1796,
-                "excess_kurtosis": 3.0307
+                "mean": -0.236,
+                "median": -0.2313,
+                "std": 6.9725,
+                "ann_volatility": 110.69,
+                "skewness": -0.1789,
+                "excess_kurtosis": 3.0303
               },
               "risk_metrics": {
                 "var_95": -10.98,
@@ -18452,7 +18452,7 @@
                 "cvar_99": -21.02,
                 "max_gain": 28.12,
                 "max_drawdown": -50.89,
-                "win_rate": 48.27
+                "win_rate": 48.17
               },
               "histogram": {
                 "bin_count": 80,
@@ -18845,9 +18845,9 @@
                     "lower": -2.5446,
                     "upper": -1.2723,
                     "center": -1.9085,
-                    "count": 73,
-                    "density": 0.074187,
-                    "cumulative_pct": 44.2073,
+                    "count": 74,
+                    "density": 0.075203,
+                    "cumulative_pct": 44.3089,
                     "is_negative": true
                   },
                   {
@@ -18857,7 +18857,7 @@
                     "center": -0.6362,
                     "count": 66,
                     "density": 0.067073,
-                    "cumulative_pct": 50.9146,
+                    "cumulative_pct": 51.0163,
                     "is_negative": true
                   },
                   {
@@ -18865,8 +18865,8 @@
                     "lower": 0.0,
                     "upper": 1.2723,
                     "center": 0.6362,
-                    "count": 80,
-                    "density": 0.081301,
+                    "count": 79,
+                    "density": 0.080285,
                     "cumulative_pct": 59.0447,
                     "is_negative": false
                   },
@@ -19269,12 +19269,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 980,
               "moments": {
-                "mean": -1.2833,
+                "mean": -1.2847,
                 "median": -2.9799,
-                "std": 14.9485,
-                "ann_volatility": 106.12,
-                "skewness": 0.7008,
-                "excess_kurtosis": 1.5043
+                "std": 14.9493,
+                "ann_volatility": 106.13,
+                "skewness": 0.7009,
+                "excess_kurtosis": 1.5037
               },
               "risk_metrics": {
                 "var_95": -23.21,
@@ -19636,9 +19636,9 @@
                     "lower": -10.6969,
                     "upper": -8.9141,
                     "center": -9.8055,
-                    "count": 53,
-                    "density": 0.054082,
-                    "cumulative_pct": 32.551,
+                    "count": 54,
+                    "density": 0.055102,
+                    "cumulative_pct": 32.6531,
                     "is_negative": true
                   },
                   {
@@ -19646,8 +19646,8 @@
                     "lower": -8.9141,
                     "upper": -7.1313,
                     "center": -8.0227,
-                    "count": 49,
-                    "density": 0.05,
+                    "count": 48,
+                    "density": 0.04898,
                     "cumulative_pct": 37.551,
                     "is_negative": true
                   },
@@ -20100,12 +20100,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 964,
               "moments": {
-                "mean": -5.8128,
+                "mean": -5.8145,
                 "median": -7.1649,
-                "std": 25.2162,
+                "std": 25.2152,
                 "ann_volatility": 87.35,
-                "skewness": 0.5292,
-                "excess_kurtosis": 0.6026
+                "skewness": 0.5294,
+                "excess_kurtosis": 0.6033
               },
               "risk_metrics": {
                 "var_95": -46.6,
@@ -20557,9 +20557,9 @@
                     "lower": 7.1187,
                     "upper": 9.4916,
                     "center": 8.3052,
-                    "count": 35,
-                    "density": 0.036307,
-                    "cumulative_pct": 77.0747,
+                    "count": 36,
+                    "density": 0.037344,
+                    "cumulative_pct": 77.1784,
                     "is_negative": false
                   },
                   {
@@ -20567,8 +20567,8 @@
                     "lower": 9.4916,
                     "upper": 11.8645,
                     "center": 10.6781,
-                    "count": 27,
-                    "density": 0.028008,
+                    "count": 26,
+                    "density": 0.026971,
                     "cumulative_pct": 79.8755,
                     "is_negative": false
                   },
@@ -21017,7 +21017,7 @@
                 "edge": "Neutral / Mean Reverting"
               },
               "fwd_10d": {
-                "mean": -1.27,
+                "mean": -1.29,
                 "median": -5.65,
                 "win_rate": 42.2,
                 "edge": "Moderate Bearish Edge"
@@ -21062,12 +21062,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 4738,
               "moments": {
-                "mean": -0.1983,
-                "median": -0.2744,
-                "std": 6.0733,
+                "mean": -0.1987,
+                "median": -0.2755,
+                "std": 6.0734,
                 "ann_volatility": 96.41,
-                "skewness": 0.1204,
-                "excess_kurtosis": 3.489
+                "skewness": 0.1206,
+                "excess_kurtosis": 3.4889
               },
               "risk_metrics": {
                 "var_95": -9.61,
@@ -21076,7 +21076,7 @@
                 "cvar_99": -19.49,
                 "max_gain": 41.82,
                 "max_drawdown": -50.89,
-                "win_rate": 47.51
+                "win_rate": 47.49
               },
               "histogram": {
                 "bin_count": 80,
@@ -21469,9 +21469,9 @@
                     "lower": -2.5446,
                     "upper": -1.2723,
                     "center": -1.9085,
-                    "count": 470,
-                    "density": 0.099198,
-                    "cumulative_pct": 42.6973,
+                    "count": 471,
+                    "density": 0.099409,
+                    "cumulative_pct": 42.7184,
                     "is_negative": true
                   },
                   {
@@ -21481,7 +21481,7 @@
                     "center": -0.6362,
                     "count": 415,
                     "density": 0.08759,
-                    "cumulative_pct": 51.4563,
+                    "cumulative_pct": 51.4774,
                     "is_negative": true
                   },
                   {
@@ -21489,8 +21489,8 @@
                     "lower": 0.0,
                     "upper": 1.2723,
                     "center": 0.6362,
-                    "count": 494,
-                    "density": 0.104263,
+                    "count": 493,
+                    "density": 0.104052,
                     "cumulative_pct": 61.8827,
                     "is_negative": false
                   },
@@ -21893,12 +21893,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 4734,
               "moments": {
-                "mean": -1.0225,
+                "mean": -1.0227,
                 "median": -1.5216,
-                "std": 13.3116,
+                "std": 13.3117,
                 "ann_volatility": 94.5,
                 "skewness": 0.5412,
-                "excess_kurtosis": 2.044
+                "excess_kurtosis": 2.0438
               },
               "risk_metrics": {
                 "var_95": -21.39,
@@ -22724,12 +22724,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 4718,
               "moments": {
-                "mean": -4.395,
+                "mean": -4.3954,
                 "median": -6.9582,
-                "std": 25.662,
-                "ann_volatility": 88.9,
+                "std": 25.6618,
+                "ann_volatility": 88.89,
                 "skewness": 0.7462,
-                "excess_kurtosis": 1.5813
+                "excess_kurtosis": 1.5815
               },
               "risk_metrics": {
                 "var_95": -42.26,
@@ -23171,9 +23171,9 @@
                     "lower": 6.9275,
                     "upper": 10.3912,
                     "center": 8.6594,
-                    "count": 184,
-                    "density": 0.039,
-                    "cumulative_pct": 75.5829,
+                    "count": 185,
+                    "density": 0.039212,
+                    "cumulative_pct": 75.6041,
                     "is_negative": false
                   },
                   {
@@ -23181,8 +23181,8 @@
                     "lower": 10.3912,
                     "upper": 13.855,
                     "center": 12.1231,
-                    "count": 182,
-                    "density": 0.038576,
+                    "count": 181,
+                    "density": 0.038364,
                     "cumulative_pct": 79.4404,
                     "is_negative": false
                   },
@@ -23686,10 +23686,10 @@
       "latest_date": "2026-12-02",
       "latest_bar": {
         "date": "2026-12-02",
-        "close": 24.44,
+        "close": 24.8,
         "prev_close": 24.46,
-        "return_pct": -0.0818,
-        "volume": 257514
+        "return_pct": 1.39,
+        "volume": 329806
       },
       "regimes": {
         "trailing_252d": {
@@ -23705,12 +23705,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 251,
               "moments": {
-                "mean": 0.1754,
+                "mean": 0.1812,
                 "median": 0.0,
-                "std": 7.0491,
-                "ann_volatility": 111.9,
-                "skewness": 0.8782,
-                "excess_kurtosis": 9.916
+                "std": 7.0495,
+                "ann_volatility": 111.91,
+                "skewness": 0.8755,
+                "excess_kurtosis": 9.9101
               },
               "risk_metrics": {
                 "var_95": -10.75,
@@ -23719,7 +23719,7 @@
                 "cvar_99": -22.96,
                 "max_gain": 49.45,
                 "max_drawdown": -24.87,
-                "win_rate": 49.4
+                "win_rate": 49.8
               },
               "histogram": {
                 "bin_count": 80,
@@ -24122,9 +24122,9 @@
                     "lower": -1.2363,
                     "upper": 0.0,
                     "center": -0.6181,
-                    "count": 24,
-                    "density": 0.095618,
-                    "cumulative_pct": 49.4024,
+                    "count": 23,
+                    "density": 0.091633,
+                    "cumulative_pct": 49.004,
                     "is_negative": true
                   },
                   {
@@ -24134,7 +24134,7 @@
                     "center": 0.6181,
                     "count": 24,
                     "density": 0.095618,
-                    "cumulative_pct": 58.9641,
+                    "cumulative_pct": 58.5657,
                     "is_negative": false
                   },
                   {
@@ -24142,8 +24142,8 @@
                     "lower": 1.2363,
                     "upper": 2.4726,
                     "center": 1.8544,
-                    "count": 20,
-                    "density": 0.079681,
+                    "count": 21,
+                    "density": 0.083665,
                     "cumulative_pct": 66.9323,
                     "is_negative": false
                   },
@@ -24536,12 +24536,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 247,
               "moments": {
-                "mean": 0.8589,
+                "mean": 0.8654,
                 "median": 1.25,
-                "std": 13.7446,
-                "ann_volatility": 97.58,
-                "skewness": -0.4729,
-                "excess_kurtosis": 3.2303
+                "std": 13.7483,
+                "ann_volatility": 97.6,
+                "skewness": -0.4734,
+                "excess_kurtosis": 3.2248
               },
               "risk_metrics": {
                 "var_95": -19.02,
@@ -25013,9 +25013,9 @@
                     "lower": 6.8483,
                     "upper": 8.218,
                     "center": 7.5332,
-                    "count": 11,
-                    "density": 0.044534,
-                    "cumulative_pct": 74.0891,
+                    "count": 10,
+                    "density": 0.040486,
+                    "cumulative_pct": 73.6842,
                     "is_negative": false
                   },
                   {
@@ -25023,8 +25023,8 @@
                     "lower": 8.218,
                     "upper": 9.5877,
                     "center": 8.9028,
-                    "count": 13,
-                    "density": 0.052632,
+                    "count": 14,
+                    "density": 0.05668,
                     "cumulative_pct": 79.3522,
                     "is_negative": false
                   },
@@ -25367,12 +25367,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 231,
               "moments": {
-                "mean": 0.4124,
+                "mean": 0.4177,
                 "median": -1.9193,
-                "std": 24.3726,
-                "ann_volatility": 84.43,
-                "skewness": -0.1222,
-                "excess_kurtosis": 0.5843
+                "std": 24.3689,
+                "ann_volatility": 84.42,
+                "skewness": -0.1226,
+                "excess_kurtosis": 0.5863
               },
               "risk_metrics": {
                 "var_95": -49.2,
@@ -25694,9 +25694,9 @@
                     "lower": -19.2466,
                     "upper": -17.322,
                     "center": -18.2843,
-                    "count": 7,
-                    "density": 0.030303,
-                    "cumulative_pct": 15.1515,
+                    "count": 6,
+                    "density": 0.025974,
+                    "cumulative_pct": 14.7186,
                     "is_negative": true
                   },
                   {
@@ -25704,8 +25704,8 @@
                     "lower": -17.322,
                     "upper": -15.3973,
                     "center": -16.3596,
-                    "count": 8,
-                    "density": 0.034632,
+                    "count": 9,
+                    "density": 0.038961,
                     "cumulative_pct": 18.6147,
                     "is_negative": true
                   },
@@ -26212,7 +26212,7 @@
                 "edge": "Strong Bullish Edge"
               },
               "fwd_10d": {
-                "mean": 5.91,
+                "mean": 6.09,
                 "median": 5.38,
                 "win_rate": 66.7,
                 "edge": "Strong Bullish Edge"
@@ -26329,12 +26329,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 984,
               "moments": {
-                "mean": 0.1914,
-                "median": 0.2259,
-                "std": 7.0171,
+                "mean": 0.1929,
+                "median": 0.2274,
+                "std": 7.0172,
                 "ann_volatility": 111.39,
-                "skewness": 0.1017,
-                "excess_kurtosis": 2.7931
+                "skewness": 0.1011,
+                "excess_kurtosis": 2.7926
               },
               "risk_metrics": {
                 "var_95": -11.4,
@@ -26343,7 +26343,7 @@
                 "cvar_99": -21.62,
                 "max_gain": 49.45,
                 "max_drawdown": -30.12,
-                "win_rate": 51.02
+                "win_rate": 51.12
               },
               "histogram": {
                 "bin_count": 80,
@@ -26746,9 +26746,9 @@
                     "lower": -1.2363,
                     "upper": 0.0,
                     "center": -0.6181,
-                    "count": 72,
-                    "density": 0.073171,
-                    "cumulative_pct": 48.6789,
+                    "count": 71,
+                    "density": 0.072154,
+                    "cumulative_pct": 48.5772,
                     "is_negative": true
                   },
                   {
@@ -26758,7 +26758,7 @@
                     "center": 0.6181,
                     "count": 71,
                     "density": 0.072154,
-                    "cumulative_pct": 55.8943,
+                    "cumulative_pct": 55.7927,
                     "is_negative": false
                   },
                   {
@@ -26766,8 +26766,8 @@
                     "lower": 1.2363,
                     "upper": 2.4726,
                     "center": 1.8544,
-                    "count": 71,
-                    "density": 0.072154,
+                    "count": 72,
+                    "density": 0.073171,
                     "cumulative_pct": 63.1098,
                     "is_negative": false
                   },
@@ -27160,12 +27160,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 980,
               "moments": {
-                "mean": 0.8173,
+                "mean": 0.8189,
                 "median": 0.996,
-                "std": 14.7104,
-                "ann_volatility": 104.43,
-                "skewness": 0.0021,
-                "excess_kurtosis": 0.3606
+                "std": 14.7113,
+                "ann_volatility": 104.44,
+                "skewness": 0.0018,
+                "excess_kurtosis": 0.3599
               },
               "risk_metrics": {
                 "var_95": -22.03,
@@ -27637,9 +27637,9 @@
                     "lower": 6.8483,
                     "upper": 8.218,
                     "center": 7.5332,
-                    "count": 37,
-                    "density": 0.037755,
-                    "cumulative_pct": 69.3878,
+                    "count": 36,
+                    "density": 0.036735,
+                    "cumulative_pct": 69.2857,
                     "is_negative": false
                   },
                   {
@@ -27647,8 +27647,8 @@
                     "lower": 8.218,
                     "upper": 9.5877,
                     "center": 8.9028,
-                    "count": 46,
-                    "density": 0.046939,
+                    "count": 47,
+                    "density": 0.047959,
                     "cumulative_pct": 74.0816,
                     "is_negative": false
                   },
@@ -27991,12 +27991,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 964,
               "moments": {
-                "mean": 2.5088,
+                "mean": 2.5101,
                 "median": -1.7581,
-                "std": 29.7638,
+                "std": 29.7629,
                 "ann_volatility": 103.1,
                 "skewness": 0.799,
-                "excess_kurtosis": 1.016
+                "excess_kurtosis": 1.0162
               },
               "risk_metrics": {
                 "var_95": -42.14,
@@ -28348,9 +28348,9 @@
                     "lower": -19.9036,
                     "upper": -17.0602,
                     "center": -18.4819,
-                    "count": 44,
-                    "density": 0.045643,
-                    "cumulative_pct": 23.6515,
+                    "count": 43,
+                    "density": 0.044606,
+                    "cumulative_pct": 23.5477,
                     "is_negative": true
                   },
                   {
@@ -28358,8 +28358,8 @@
                     "lower": -17.0602,
                     "upper": -14.2168,
                     "center": -15.6385,
-                    "count": 42,
-                    "density": 0.043568,
+                    "count": 43,
+                    "density": 0.044606,
                     "cumulative_pct": 28.0083,
                     "is_negative": true
                   },
@@ -28836,7 +28836,7 @@
                 "edge": "Neutral / Mean Reverting"
               },
               "fwd_10d": {
-                "mean": 3.99,
+                "mean": 4.04,
                 "median": -0.95,
                 "win_rate": 48.4,
                 "edge": "Neutral / Mean Reverting"
@@ -28953,12 +28953,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 4738,
               "moments": {
-                "mean": 0.1461,
-                "median": 0.2436,
+                "mean": 0.1465,
+                "median": 0.244,
                 "std": 6.2007,
                 "ann_volatility": 98.43,
-                "skewness": -0.0386,
-                "excess_kurtosis": 6.1172
+                "skewness": -0.0387,
+                "excess_kurtosis": 6.1171
               },
               "risk_metrics": {
                 "var_95": -9.72,
@@ -28967,7 +28967,7 @@
                 "cvar_99": -21.86,
                 "max_gain": 62.55,
                 "max_drawdown": -50.07,
-                "win_rate": 51.16
+                "win_rate": 51.18
               },
               "histogram": {
                 "bin_count": 80,
@@ -29370,9 +29370,9 @@
                     "lower": -1.5639,
                     "upper": 0.0,
                     "center": -0.7819,
-                    "count": 532,
-                    "density": 0.112284,
-                    "cumulative_pct": 47.8894,
+                    "count": 531,
+                    "density": 0.112073,
+                    "cumulative_pct": 47.8683,
                     "is_negative": true
                   },
                   {
@@ -29380,8 +29380,8 @@
                     "lower": 0.0,
                     "upper": 1.5639,
                     "center": 0.7819,
-                    "count": 575,
-                    "density": 0.121359,
+                    "count": 576,
+                    "density": 0.12157,
                     "cumulative_pct": 60.0253,
                     "is_negative": false
                   },
@@ -29784,12 +29784,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 4734,
               "moments": {
-                "mean": 0.6826,
+                "mean": 0.6829,
                 "median": 0.2441,
-                "std": 13.5779,
-                "ann_volatility": 96.39,
-                "skewness": 0.2313,
-                "excess_kurtosis": 1.6444
+                "std": 13.5781,
+                "ann_volatility": 96.4,
+                "skewness": 0.2312,
+                "excess_kurtosis": 1.6441
               },
               "risk_metrics": {
                 "var_95": -20.33,
@@ -30251,9 +30251,9 @@
                     "lower": 7.3005,
                     "upper": 9.1256,
                     "center": 8.2131,
-                    "count": 239,
-                    "density": 0.050486,
-                    "cumulative_pct": 76.6582,
+                    "count": 238,
+                    "density": 0.050275,
+                    "cumulative_pct": 76.6371,
                     "is_negative": false
                   },
                   {
@@ -30261,8 +30261,8 @@
                     "lower": 9.1256,
                     "upper": 10.9508,
                     "center": 10.0382,
-                    "count": 176,
-                    "density": 0.037178,
+                    "count": 177,
+                    "density": 0.037389,
                     "cumulative_pct": 80.376,
                     "is_negative": false
                   },
@@ -30615,12 +30615,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 4718,
               "moments": {
-                "mean": 2.8562,
+                "mean": 2.8564,
                 "median": 0.4364,
-                "std": 28.7832,
+                "std": 28.783,
                 "ann_volatility": 99.71,
                 "skewness": 0.969,
-                "excess_kurtosis": 3.1028
+                "excess_kurtosis": 3.1029
               },
               "risk_metrics": {
                 "var_95": -38.75,
@@ -31460,7 +31460,7 @@
                 "edge": "Neutral / Mean Reverting"
               },
               "fwd_10d": {
-                "mean": 1.2,
+                "mean": 1.21,
                 "median": -1.68,
                 "win_rate": 45.6,
                 "edge": "Neutral / Mean Reverting"
@@ -47359,10 +47359,10 @@
       "latest_date": "2026-12-02",
       "latest_bar": {
         "date": "2026-12-02",
-        "close": 3.514,
+        "close": 3.491,
         "prev_close": 3.485,
-        "return_pct": 0.8321,
-        "volume": 90373
+        "return_pct": 0.1722,
+        "volume": 102337
       },
       "regimes": {
         "trailing_252d": {
@@ -47378,12 +47378,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 251,
               "moments": {
-                "mean": 0.0524,
-                "median": 0.3308,
-                "std": 5.6785,
+                "mean": 0.0498,
+                "median": 0.3246,
+                "std": 5.6783,
                 "ann_volatility": 90.14,
-                "skewness": -1.5395,
-                "excess_kurtosis": 25.4278
+                "skewness": -1.5383,
+                "excess_kurtosis": 25.4291
               },
               "risk_metrics": {
                 "var_95": -6.56,
@@ -48209,12 +48209,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 247,
               "moments": {
-                "mean": 0.2093,
+                "mean": 0.2065,
                 "median": -0.6474,
-                "std": 14.8744,
-                "ann_volatility": 105.6,
-                "skewness": 2.9792,
-                "excess_kurtosis": 23.386
+                "std": 14.8734,
+                "ann_volatility": 105.59,
+                "skewness": 2.9803,
+                "excess_kurtosis": 23.3953
               },
               "risk_metrics": {
                 "var_95": -15.21,
@@ -49040,12 +49040,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 231,
               "moments": {
-                "mean": -1.136,
+                "mean": -1.1395,
                 "median": -0.8182,
-                "std": 16.5076,
-                "ann_volatility": 57.18,
-                "skewness": 0.0375,
-                "excess_kurtosis": 3.7372
+                "std": 16.5025,
+                "ann_volatility": 57.17,
+                "skewness": 0.0368,
+                "excess_kurtosis": 3.7429
               },
               "risk_metrics": {
                 "var_95": -27.64,
@@ -49587,9 +49587,9 @@
                     "lower": 21.2599,
                     "upper": 23.0316,
                     "center": 22.1458,
-                    "count": 1,
-                    "density": 0.004329,
-                    "cumulative_pct": 95.2381,
+                    "count": 2,
+                    "density": 0.008658,
+                    "cumulative_pct": 95.671,
                     "is_negative": false
                   },
                   {
@@ -49597,8 +49597,8 @@
                     "lower": 23.0316,
                     "upper": 24.8033,
                     "center": 23.9174,
-                    "count": 4,
-                    "density": 0.017316,
+                    "count": 3,
+                    "density": 0.012987,
                     "cumulative_pct": 96.9697,
                     "is_negative": false
                   },
@@ -50002,12 +50002,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 985,
               "moments": {
-                "mean": 0.109,
+                "mean": 0.1083,
                 "median": 0.1203,
-                "std": 4.8598,
+                "std": 4.8597,
                 "ann_volatility": 77.15,
-                "skewness": -0.2782,
-                "excess_kurtosis": 13.386
+                "skewness": -0.2778,
+                "excess_kurtosis": 13.3866
               },
               "risk_metrics": {
                 "var_95": -6.62,
@@ -50833,12 +50833,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 981,
               "moments": {
-                "mean": 0.5078,
+                "mean": 0.5071,
                 "median": -0.2016,
-                "std": 11.0327,
+                "std": 11.0323,
                 "ann_volatility": 78.32,
-                "skewness": 1.9347,
-                "excess_kurtosis": 19.553
+                "skewness": 1.935,
+                "excess_kurtosis": 19.5561
               },
               "risk_metrics": {
                 "var_95": -14.04,
@@ -51664,12 +51664,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 965,
               "moments": {
-                "mean": 1.5141,
+                "mean": 1.5133,
                 "median": 1.3446,
-                "std": 17.6578,
+                "std": 17.6568,
                 "ann_volatility": 61.17,
                 "skewness": 0.2195,
-                "excess_kurtosis": 1.1538
+                "excess_kurtosis": 1.1544
               },
               "risk_metrics": {
                 "var_95": -26.17,
@@ -52211,9 +52211,9 @@
                     "lower": 21.2599,
                     "upper": 23.0316,
                     "center": 22.1458,
-                    "count": 8,
-                    "density": 0.00829,
-                    "cumulative_pct": 89.8446,
+                    "count": 9,
+                    "density": 0.009326,
+                    "cumulative_pct": 89.9482,
                     "is_negative": false
                   },
                   {
@@ -52221,8 +52221,8 @@
                     "lower": 23.0316,
                     "upper": 24.8033,
                     "center": 23.9174,
-                    "count": 13,
-                    "density": 0.013472,
+                    "count": 12,
+                    "density": 0.012435,
                     "cumulative_pct": 91.1917,
                     "is_negative": false
                   },
@@ -52626,12 +52626,12 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 5012,
               "moments": {
-                "mean": 0.0599,
+                "mean": 0.0598,
                 "median": 0.0,
-                "std": 3.783,
+                "std": 3.7829,
                 "ann_volatility": 60.05,
-                "skewness": 0.4961,
-                "excess_kurtosis": 14.6329
+                "skewness": 0.4962,
+                "excess_kurtosis": 14.6333
               },
               "risk_metrics": {
                 "var_95": -5.41,
@@ -53457,12 +53457,12 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 5008,
               "moments": {
-                "mean": 0.2589,
+                "mean": 0.2588,
                 "median": -0.0911,
-                "std": 8.1019,
+                "std": 8.1018,
                 "ann_volatility": 57.52,
-                "skewness": 1.2477,
-                "excess_kurtosis": 15.3474
+                "skewness": 1.2478,
+                "excess_kurtosis": 15.3483
               },
               "risk_metrics": {
                 "var_95": -11.73,
@@ -54288,12 +54288,12 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 4992,
               "moments": {
-                "mean": 0.8046,
+                "mean": 0.8044,
                 "median": -0.1839,
-                "std": 15.0249,
+                "std": 15.0247,
                 "ann_volatility": 52.05,
                 "skewness": 0.5192,
-                "excess_kurtosis": 2.0125
+                "excess_kurtosis": 2.0127
               },
               "risk_metrics": {
                 "var_95": -21.57,
@@ -54795,9 +54795,9 @@
                     "lower": 19.7689,
                     "upper": 22.2401,
                     "center": 21.0045,
-                    "count": 101,
-                    "density": 0.020232,
-                    "cumulative_pct": 92.8686,
+                    "count": 102,
+                    "density": 0.020433,
+                    "cumulative_pct": 92.8886,
                     "is_negative": false
                   },
                   {
@@ -54805,8 +54805,8 @@
                     "lower": 22.2401,
                     "upper": 24.7112,
                     "center": 23.4756,
-                    "count": 58,
-                    "density": 0.011619,
+                    "count": 57,
+                    "density": 0.011418,
                     "cumulative_pct": 94.0304,
                     "is_negative": false
                   },
