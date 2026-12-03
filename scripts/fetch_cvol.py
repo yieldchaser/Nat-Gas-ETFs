@@ -14,11 +14,13 @@ Usage:
 import os
 import re
 import json
+import html as html_lib
 import uuid
 import pandas as pd
 import requests
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urljoin
 
 # ── CONFIG ────────────────────────────────────────────────────────────────────
 QUIKSTRIKE_BASE = "https://cmegroup-tools.quikstrike.net"
@@ -102,19 +104,80 @@ def get_fresh_qsid(cme_token: str, userinfo: str) -> tuple[str, requests.Session
 
 
 # ── STEP 2: FETCH DATA PAGE ───────────────────────────────────────────────────
-def fetch_data_page(qsid: str, session: requests.Session, dsrc: str = "Settle") -> str:
+def fetch_data_page(qsid: str, session: requests.Session, dsrc: str = "Settle") -> tuple[str, str]:
     """
     Fetch the CVOL history chart page.
 
     Args:
         qsid: Active QuikStrike session ID
         session: Authenticated requests session
-        dsrc: Datasource mode parameter (QuikStrike serves rolling intraday points collapsed to 14:30 settle)
+        dsrc: Datasource mode parameter
+
+    Returns:
+        Tuple of (html_text, final_response_url)
     """
     params = {**POPUP_PARAMS, "qsid": qsid, "dsrc": dsrc}
-    print(f"  Fetching QuikStrike ViewControl (dsrc={dsrc}, rolling window collapsed at 14:30 settle)")
+    print(f"  Fetching QuikStrike ViewControl (dsrc={dsrc})")
 
     resp = session.get(POPUP_BASE, params=params, timeout=30)
+    resp.raise_for_status()
+    return resp.text, resp.url
+
+
+def _strip_json_settings_blob(html: str) -> str:
+    """Return HTML with the large JSONSettings string literal replaced by a placeholder."""
+    key = '"JSONSettings"'
+    idx = html.find(key)
+    if idx == -1:
+        return html
+    colon_idx = html.find(':', idx + len(key))
+    quote_start = html.find('"', colon_idx)
+    if quote_start == -1:
+        return html
+    i = quote_start + 1
+    html_len = len(html)
+    while i < html_len:
+        c = html[i]
+        if c == '\\':
+            i += 2
+            continue
+        if c == '"':
+            return html[:quote_start] + '""' + html[i + 1:]
+        i += 1
+    return html
+
+
+def fetch_settled_history_1y(initial_html: str, page_url: str, session: requests.Session) -> str | None:
+    """
+    Trigger the WebForms postback for the 1-Year official EOD settled chart
+    (`ctl03$ucDataPicker$lb1Y`). Unlike the initial GET (which only carries ~7 days
+    of intraday ticks), the 1Y historical postback returns official CME daily EOD
+    settlements for the trailing year plus the latest provisional day.
+    """
+    form_html = _strip_json_settings_blob(initial_html)
+    m_form = re.search(r'<form[^>]+action="([^"]+)"[^>]*>', form_html, re.I)
+    if not m_form:
+        return None
+    post_url = urljoin(page_url, html_lib.unescape(m_form.group(1)))
+
+    payload = {}
+    for inp in re.findall(r'<input\b[^>]*>', form_html, re.I):
+        nm = re.search(r'name=["\']([^"\']+)["\']', inp, re.I)
+        if not nm:
+            continue
+        tp = re.search(r'type=["\']([^"\']+)["\']', inp, re.I)
+        if tp and tp.group(1).lower() in ("submit", "button", "image"):
+            continue
+        vl = re.search(r'value=["\']([^"\']*)["\']', inp, re.I)
+        payload[nm.group(1)] = html_lib.unescape(vl.group(1)) if vl else ""
+
+    if "__VIEWSTATE" not in payload:
+        return None
+
+    payload["__EVENTTARGET"] = "ctl03$ucDataPicker$lb1Y"
+    payload["__EVENTARGUMENT"] = ""
+
+    resp = session.post(post_url, data=payload, timeout=30)
     resp.raise_for_status()
     return resp.text
 
@@ -251,6 +314,18 @@ def incremental_update(new_df: pd.DataFrame, csv_path: Path) -> tuple[pd.DataFra
         return new_df, len(new_df)
 
 
+def to_daily_settled(df: pd.DataFrame) -> pd.DataFrame:
+    """Normalize official EOD historical chart timestamps (UTC midnight) to unique weekdays."""
+    out = df.copy()
+    idx = out.index
+    idx = idx.tz_localize("UTC") if idx.tz is None else idx.tz_convert("UTC")
+    out.index = idx.normalize()
+    out = out[out.index.day_of_week < 5]
+    out = out[~out.index.duplicated(keep="last")].sort_index()
+    out.index.name = "Timestamp"
+    return out
+
+
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 def main():
     # Read secrets from environment (set via GitHub Actions secrets)
@@ -267,23 +342,41 @@ def main():
     print("[1/5] Activating QuikStrike session via CME SSO…")
     qsid, session = get_fresh_qsid(cme_token, userinfo)
 
-    # Fetch rolling recent window and collapse at 14:30 NY settlement
+    # Fetch ViewControl page and prefer the 1-Year official settled postback
     print("\n[2/5] Fetching NGVL CVOL data page…")
-    html = fetch_data_page(qsid, session, dsrc="Settle")
-    print(f"      {len(html):,} bytes received")
+    html, page_url = fetch_data_page(qsid, session, dsrc="Settle")
+    print(f"      {len(html):,} bytes received (initial view)")
 
-    print("\n[3/5] Parsing JSONSettings…")
-    parsed   = extract_json_settings(html)
-    n_series = len(parsed.get("Series", []))
-    print(f"      {n_series} series found")
+    df_new = None
+    try:
+        hist_html = fetch_settled_history_1y(html, page_url, session)
+        if hist_html and len(hist_html) >= 10_000:
+            print(f"      {len(hist_html):,} bytes received (1-Year official settled postback)")
+            print("\n[3/5] Parsing JSONSettings (1-Year settled)…")
+            parsed = extract_json_settings(hist_html)
+            print(f"      {len(parsed.get('Series', []))} series found")
+            print("\n[4/5] Building DataFrame (all series)…")
+            df_1y = build_all_series(parsed)
+            df_1y = to_daily_settled(df_1y)
+            if len(df_1y) >= 50 and "CVOL_INDEX_(NGVL)" in df_1y.columns and "UNDERLYING" in df_1y.columns:
+                df_new = df_1y
+                print(f"      Official 1Y settled rows: {len(df_new):,} ({df_new.index.min().date()} -> {df_new.index.max().date()})")
+    except Exception as exc:
+        print(f"  Warning: 1-Year settled postback failed ({exc}); falling back to intraday collapse")
 
-    print("\n[4/5] Building DataFrame (all series)…")
-    df_new = build_all_series(parsed)
+    if df_new is None:
+        print("\n[3/5] Parsing JSONSettings (intraday fallback)…")
+        parsed   = extract_json_settings(html)
+        n_series = len(parsed.get("Series", []))
+        print(f"      {n_series} series found")
 
-    # Collapse intraday points to one row per CME trade date (see to_trade_dates).
-    before = len(df_new)
-    df_new = to_trade_dates(df_new)
-    print(f"      Collapsed: {before:,} intraday -> {len(df_new):,} trade-date rows")
+        print("\n[4/5] Building DataFrame (all series)…")
+        df_new = build_all_series(parsed)
+
+        # Collapse intraday points to one row per CME trade date (see to_trade_dates).
+        before = len(df_new)
+        df_new = to_trade_dates(df_new)
+        print(f"      Collapsed: {before:,} intraday -> {len(df_new):,} trade-date rows")
 
     print("\n[5/5] Incremental CSV update…")
     df_final, new_rows = incremental_update(df_new, OUTPUT_CSV)
