@@ -28,7 +28,7 @@ POPUP_BASE      = f"{QUIKSTRIKE_BASE}/User/ControlPopup.aspx"
 # Parameters for the NGVL history popup (the page with JSONSettings data)
 POPUP_PARAMS = {
     "ControlPath": "~/UserControls/VolIndex/HistoryChart/ViewControl.ascx",
-    "insid":       "256993098",
+    "insid":       "261445091",
     "dsrc":        "Settle",
     "pcode":       "LN",
     "top":         "10",
@@ -39,7 +39,7 @@ POPUP_PARAMS = {
 # Parameters for the QuikStrike dashboard page (used to activate a qsid via SSO)
 TOOLS_PARAMS = {
     "viewitemid": "IntegratedVolIndexDashboard",
-    "insid":      "256993098",
+    "insid":      "261445091",
 }
 
 # Output path (relative to repo root — script should be run from repo root)
