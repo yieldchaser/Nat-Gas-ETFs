@@ -301,7 +301,7 @@
                 'js/volume-studies.js?v=20261117a',
                 'js/volume-profile.js?v=20261030a',
                 'js/tail-risk.js?v=20261031a',
-                'js/app.js?v=20261207a'
+                'js/app.js?v=20261207b'
             ];
 
             function loadNextScript(idx) {

@@ -348,15 +348,21 @@ const App = {
                             (currentForChange - prevClose) / prevClose * 100;
                     }
                 }
-                // Volume update: use Yahoo's live intraday quote volume directly.
-                // This bypasses "ghost" chart bars and tracks the official live feed.
-                if (marketOpen && liveETF.regularMarketVolume != null) {
+                // Volume update: use Yahoo's live intraday quote volume during regular hours,
+                // or sync final volume when a closed exchange (e.g. LSE) has a newer settled bar than m.history.
+                const histLastDate = m.history && m.history.length ? (m.history[m.history.length - 1].date ?? m.history[m.history.length - 1][0]) : '';
+                const newestBarDate = allBars.length ? allBars[allBars.length - 1].date : null;
+                const isNewerSettledVolume = !marketOpen && newestBarDate && newestBarDate > histLastDate
+                    && (typeof Cards === 'undefined' || !Cards.isBarUnsettled || !Cards.isBarUnsettled(ticker, newestBarDate));
+                if ((marketOpen || isNewerSettledVolume) && liveETF.regularMarketVolume != null) {
                     this.allMetrics[ticker].current.volume = liveETF.regularMarketVolume;
                     this.allMetrics[ticker].current.dollarVolume =
                         livePrice * liveETF.regularMarketVolume;
                     // Stamp the volume with its session date and read time so live metrics can
                     // scale a partial session to a full-day estimate (Cards.projectVolume).
-                    this.allMetrics[ticker].current.volumeDate = (typeof Cards !== 'undefined') ? Cards._sessionDate(ticker) : null;
+                    this.allMetrics[ticker].current.volumeDate = marketOpen
+                        ? ((typeof Cards !== 'undefined') ? Cards._sessionDate(ticker) : null)
+                        : newestBarDate;
                     this.allMetrics[ticker].current.volumeAt = Date.now();
                 }
 
