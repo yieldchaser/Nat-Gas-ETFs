@@ -42,13 +42,91 @@ const DataService = {
         return `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`;
     },
 
-    // Proxy fetch with 12s timeout and two-stage fallback so allorigins is never burst-flooded
+    // Proxy health state & sticky selection so every refresh sends 1 hop per ticker instead of a 3x burst
+    _proxyHealth: {},
+    _stickyProxyId: null,
+
+    _getCustomProxyBase() {
+        try {
+            if (typeof window !== 'undefined') {
+                const qp = new URLSearchParams(window.location.search).get('proxy');
+                if (qp && /^https:\/\//i.test(qp)) {
+                    if (typeof localStorage !== 'undefined') localStorage.setItem('ng_cors_proxy', qp);
+                    return qp;
+                }
+                if (window.NG_CORS_PROXY && /^https:\/\//i.test(window.NG_CORS_PROXY)) return window.NG_CORS_PROXY;
+            }
+            if (typeof localStorage !== 'undefined') {
+                const saved = localStorage.getItem('ng_cors_proxy');
+                if (saved && /^https:\/\//i.test(saved)) return saved;
+            }
+        } catch (_) {}
+        return null;
+    },
+
+    _buildProxyProviders() {
+        const list = [];
+        const custom = this._getCustomProxyBase();
+        if (custom) {
+            list.push({
+                id: 'custom',
+                host: 'query1',
+                buildUrl: (u) => custom.includes('{url}')
+                    ? custom.replace('{url}', encodeURIComponent(u))
+                    : `${custom}${custom.includes('?') || custom.endsWith('=') ? '' : '?url='}${encodeURIComponent(u)}`
+            });
+        }
+        list.push(
+            { id: 'allorigins_raw', host: 'query1', buildUrl: (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}` },
+            { id: 'cors_lol',       host: 'query1', buildUrl: (u) => `https://api.cors.lol/?url=${encodeURIComponent(u)}` },
+            { id: 'allorigins_get', host: 'query2', buildUrl: (u) => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}` },
+            { id: 'codetabs',       host: 'query2', buildUrl: (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}` }
+        );
+        return list;
+    },
+
+    _orderedProviders() {
+        const now = Date.now();
+        const all = this._buildProxyProviders();
+        const healthy = [];
+        const cooled = [];
+        for (const p of all) {
+            const st = this._proxyHealth[p.id];
+            if (st && st.failUntil > now) cooled.push(p);
+            else healthy.push(p);
+        }
+        if (this._stickyProxyId) {
+            const idx = healthy.findIndex(p => p.id === this._stickyProxyId);
+            if (idx > 0) {
+                const [sticky] = healthy.splice(idx, 1);
+                healthy.unshift(sticky);
+            }
+        }
+        return [...healthy, ...cooled];
+    },
+
+    _markProxyOutcome(id, ok, status = 0) {
+        if (ok) {
+            this._stickyProxyId = id;
+            delete this._proxyHealth[id];
+            return;
+        }
+        const cooldownMs = (status === 401 || status === 403 || status === 429) ? 120000 : 30000;
+        this._proxyHealth[id] = { failUntil: Date.now() + cooldownMs, status };
+        if (this._stickyProxyId === id) this._stickyProxyId = null;
+    },
+
+    // Proxy fetch with timeout and JSON unwrapping (supports raw and allorigins /get)
     async _fetchViaProxy(url, timeoutMs = 12000) {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
         try {
             const resp = await fetch(url, { signal: controller.signal, cache: 'no-store' });
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            if (!resp.ok) {
+                const err = new Error(`HTTP ${resp.status}`);
+                err.status = resp.status;
+                throw err;
+            }
             const text = await resp.text();
             let json = JSON.parse(text);
             if (json && typeof json.contents === 'string') {
@@ -61,34 +139,28 @@ const DataService = {
     },
 
     async fetchETF(ticker, light) {
-        const yahooQ1 = this.buildYahooUrl(ticker, light, 'query1');
-        const yahooQ2 = this.buildYahooUrl(ticker, light, 'query2');
+        const yahooUrls = {
+            query1: this.buildYahooUrl(ticker, light, 'query1'),
+            query2: this.buildYahooUrl(ticker, light, 'query2')
+        };
+        const candidates = this._orderedProviders();
 
-        // Primary race: allorigins raw (q1) + fast edge relays (cors.lol / codetabs)
-        const primaryProviders = [
-            `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooQ1)}`,
-            `https://api.cors.lol/?url=${encodeURIComponent(yahooQ1)}`,
-            `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yahooQ2)}`
-        ];
-
-        try {
-            return await Promise.any(primaryProviders.map(async (pUrl) => {
-                const json = await this._fetchViaProxy(pUrl, 12000);
-                const result = this.parseYahooResponse(ticker, json);
-                if (result && result.data) return result;
-                throw new Error('Parsed response missing data');
-            }));
-        } catch (_) {
-            // Single clean fallback via allorigins /get targeting query2
+        for (const provider of candidates) {
+            const targetUrl = provider.buildUrl(yahooUrls[provider.host] || yahooUrls.query1);
             try {
-                const json = await this._fetchViaProxy(`https://api.allorigins.win/get?url=${encodeURIComponent(yahooQ2)}`, 14000);
+                const json = await this._fetchViaProxy(targetUrl, provider.id === 'allorigins_get' ? 14000 : 12000);
                 const result = this.parseYahooResponse(ticker, json);
-                if (result && result.data) return result;
+                if (result && result.data) {
+                    this._markProxyOutcome(provider.id, true);
+                    return result;
+                }
+                this._markProxyOutcome(provider.id, false, 0);
             } catch (err) {
-                console.error(`All proxies failed for ${ticker}:`, err);
+                this._markProxyOutcome(provider.id, false, err && err.status ? err.status : 0);
             }
-            return null;
         }
+        console.warn(`All proxies failed for ${ticker}`);
+        return null;
     },
 
     // Backwards-compatible alias for proxy fallback
@@ -172,26 +244,36 @@ const DataService = {
         return 'closed';
     },
 
-    // Fetch all ETFs with 180ms stagger to prevent burst rate limits on shared proxies
+    // Probe ticker #0 first to lock _stickyProxyId before staggering the rest (prevents parallel failover storms)
     async fetchAll(light) {
         const tickers = (typeof CONFIG !== 'undefined' && CONFIG.etfs) ? Object.keys(CONFIG.etfs) : ['BOIL', 'KOLD', 'HNU.TO', 'HND.TO', '3NGL.L', '3NGS.L'];
-        const promises = tickers.map((ticker, idx) => {
-            const yahooTicker = (typeof CONFIG !== 'undefined' && CONFIG.etfs && CONFIG.etfs[ticker] && CONFIG.etfs[ticker].yahoo)
-                ? CONFIG.etfs[ticker].yahoo
-                : ticker;
-            return new Promise(resolve => {
+        const getYahooTicker = (t) => (typeof CONFIG !== 'undefined' && CONFIG.etfs && CONFIG.etfs[t] && CONFIG.etfs[t].yahoo)
+            ? CONFIG.etfs[t].yahoo
+            : t;
+
+        const results = [];
+        if (tickers.length > 0) {
+            try {
+                const firstVal = await this.fetchETF(getYahooTicker(tickers[0]), !!light);
+                results.push({ ticker: tickers[0], val: firstVal });
+            } catch (_) {
+                results.push({ ticker: tickers[0], val: null });
+            }
+        }
+
+        if (tickers.length > 1) {
+            const rest = tickers.slice(1).map((ticker, idx) => new Promise(resolve => {
                 setTimeout(async () => {
                     try {
-                        const val = await this.fetchETF(yahooTicker, !!light);
+                        const val = await this.fetchETF(getYahooTicker(ticker), !!light);
                         resolve({ ticker, val });
-                    } catch (e) {
+                    } catch (_) {
                         resolve({ ticker, val: null });
                     }
-                }, idx * 180);
-            });
-        });
-
-        const results = await Promise.all(promises);
+                }, idx * 220);
+            }));
+            results.push(...(await Promise.all(rest)));
+        }
 
         const output = {};
         let marketState = 'closed';
@@ -240,7 +322,7 @@ const DataService = {
             if (typeof localStorage === 'undefined') return;
 
             const now = Date.now();
-            const dateStr = session?.dateStr || (typeof App !== 'undefined' && App.getMarketSessionInfo ? App.getMarketSessionInfo().dateStr : new Date().toISOString().slice(0, 10));
+            const dateStr = session?.tradeDateStr || session?.dateStr || (typeof App !== 'undefined' && App.getMarketSessionInfo ? (App.getMarketSessionInfo().tradeDateStr || App.getMarketSessionInfo().dateStr) : new Date().toISOString().slice(0, 10));
             const sessionStatus = session?.status || (typeof App !== 'undefined' && App.getMarketSessionInfo ? App.getMarketSessionInfo().status : 'open');
             const etTimeStr = session?.etTimeStr || '';
 
@@ -288,10 +370,11 @@ const DataService = {
             const sess = session || (typeof App !== 'undefined' && App.getMarketSessionInfo ? App.getMarketSessionInfo() : null);
             const now = Date.now();
 
-            if (sess && sess.dateStr) {
-                // If market is active, cached date must match today's ET market date
+            const activeDateStr = sess ? (sess.tradeDateStr || sess.dateStr) : null;
+            if (sess && activeDateStr) {
+                // If market is active, cached date must match today's active trade date
                 if (sess.isMarketActive) {
-                    if (cached.dateStr !== sess.dateStr) {
+                    if (cached.dateStr !== activeDateStr && cached.dateStr !== sess.dateStr) {
                         return null;
                     }
                     // Max age during active market: 4 hours
@@ -299,10 +382,10 @@ const DataService = {
                         return null;
                     }
                 } else {
-                    // When market is closed / weekend / holiday:
-                    // Check if cached date matches today or the prior completed trading day
+                    // When market is closed / weekend / holiday / 23-5 extended hours:
+                    // Check if cached date matches today's session date or the prior completed trading day
                     const priorDate = sess.priorClose?.dateStr;
-                    const isMatchingDate = (cached.dateStr === sess.dateStr) || (priorDate && cached.dateStr === priorDate);
+                    const isMatchingDate = (cached.dateStr === activeDateStr) || (cached.dateStr === sess.dateStr) || (priorDate && cached.dateStr === priorDate);
                     if (!isMatchingDate) {
                         return null;
                     }

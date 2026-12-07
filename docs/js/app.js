@@ -262,7 +262,7 @@ const App = {
     // onto already-rendered cards. Returns Promise that resolves true or false.
     async _overlayLivePrices(retryCount = 0, isManual = false) {
         const session = this.getMarketSessionInfo();
-        const today = session.dateStr;
+        const today = session.tradeDateStr || session.dateStr;
 
         if (session.isMarketActive && this.liveOverlayState !== 'live' && !this._hasWarmCache) {
             this.liveOverlayState = 'pending';
@@ -319,7 +319,9 @@ const App = {
                     let prevClose, currentForChange;
 
                     const lastBar = allBars[allBars.length - 1];
-                    const lastBarIsToday = lastBar.date === today;
+                    const lastBarIsToday = (typeof Cards !== 'undefined' && Cards.isBarUnsettled)
+                        ? Cards.isBarUnsettled(ticker, lastBar.date)
+                        : (lastBar.date === today);
 
                     if (marketOpen) {
                         // Market is open: current is live intraday price.
@@ -488,8 +490,8 @@ const App = {
             return false;
         } catch (err) {
             console.warn('[MONITOR] Live price overlay failed (non-fatal):', err);
-            if (session.isMarketActive && retryCount < 2) {
-                const backoff = (retryCount + 1) * 1200;
+            if (session.isMarketActive && retryCount < 1) {
+                const backoff = 1500;
                 console.log(`[MONITOR] Retrying live overlay in ${backoff}ms...`);
                 await new Promise(r => setTimeout(r, backoff));
                 return await this._overlayLivePrices(retryCount + 1, isManual);

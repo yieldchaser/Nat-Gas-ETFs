@@ -11,15 +11,14 @@ on:
   workflow_dispatch:
     # Allows manual trigger from the Actions tab at any time
 
-# All data workflows commit to main; run them one at a time so overlapping
-# scheduled runs queue instead of failing on rebase conflicts.
 concurrency:
-  group: data-commit-main
-  cancel-in-progress: false
+  group: cvol-commit-main
+  cancel-in-progress: true
 
 jobs:
   fetch-cvol:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -52,8 +51,11 @@ jobs:
           git add docs/data/cvol/ngvl_cvol_history.csv
           git add data/cvol/ng_tradeable.csv docs/data/cvol/ng_tradeable.csv
           # Only commit if something actually changed
-          git diff --staged --quiet || \
+          if ! git diff --staged --quiet; then
             git commit -m "chore: update CVOL data $(date -u '+%Y-%m-%d')"
-          # Pull-rebase before push so a concurrent data workflow doesn't cause rejection.
-          git pull --rebase origin main
-          git push
+            for attempt in 1 2 3 4; do
+              git pull --rebase --autostash origin main && git push && break
+              if [ "$attempt" -eq 4 ]; then exit 1; fi
+              sleep $((attempt * 2))
+            done
+          fi

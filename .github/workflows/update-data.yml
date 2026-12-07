@@ -26,15 +26,15 @@ on:
 permissions:
   contents: write
 
-# All data workflows commit to main; run them one at a time so overlapping
-# scheduled runs queue instead of failing on rebase conflicts.
+# Isolate dashboard refresh concurrency so orphaned runs in other workflows cannot deadlock 15m updates.
 concurrency:
-  group: data-commit-main
-  cancel-in-progress: false
+  group: data-update-main
+  cancel-in-progress: true
 
 jobs:
   update-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -92,7 +92,9 @@ jobs:
             echo "No data changes to commit"
           else
             git commit -m "Update dashboard data $(date -u +'%Y-%m-%d %H:%M UTC')"
-            # Pull-rebase before push so concurrent runs don't cause rejection.
-            git pull --rebase origin main
-            git push
+            for attempt in 1 2 3 4; do
+              git pull --rebase --autostash origin main && git push && break
+              if [ "$attempt" -eq 4 ]; then exit 1; fi
+              sleep $((attempt * 2))
+            done
           fi
