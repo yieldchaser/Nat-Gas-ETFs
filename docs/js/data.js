@@ -21,13 +21,14 @@ const DataService = {
     },
 
     // Build standard Yahoo Finance URL for 2-year chart or 5-day quote
-    buildYahooUrl(ticker, light = false) {
+    buildYahooUrl(ticker, light = false, host = 'query1') {
+        const base = `https://${host}.finance.yahoo.com/v8/finance/chart/`;
         if (light) {
-            return `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?range=5d&interval=1d&includePrePost=false&_t=${Date.now()}`;
+            return `${base}${encodeURIComponent(ticker)}?range=5d&interval=1d&includePrePost=false&_t=${Date.now()}`;
         }
         const period2 = Math.floor(Date.now() / 1000);
         const period1 = period2 - (2 * 365 * 86400); // 2 years back
-        return `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?period1=${period1}&period2=${period2}&interval=1d&includePrePost=false&_t=${Date.now()}`;
+        return `${base}${encodeURIComponent(ticker)}?period1=${period1}&period2=${period2}&interval=1d&includePrePost=false&_t=${Date.now()}`;
     },
 
     // Legacy helper endpoints
@@ -41,57 +42,51 @@ const DataService = {
         return `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`;
     },
 
-    // Structured parallel proxy racing with AbortController and fast failover
-    async fetchETF(ticker, light) {
-        const yahooUrl = this.buildYahooUrl(ticker, light);
-
-        const providers = [
-            {
-                name: 'allorigins_get',
-                url: `https://api.allorigins.win/get?url=${encodeURIComponent(yahooUrl)}`
-            },
-            {
-                name: 'corsproxy.io',
-                url: `https://corsproxy.io/?url=${encodeURIComponent(yahooUrl)}`
-            },
-            {
-                name: 'codetabs',
-                url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yahooUrl)}`
-            },
-            {
-                name: 'allorigins_raw',
-                url: `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`
+    // Proxy fetch with 12s timeout and two-stage fallback so allorigins is never burst-flooded
+    async _fetchViaProxy(url, timeoutMs = 12000) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const resp = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const text = await resp.text();
+            let json = JSON.parse(text);
+            if (json && typeof json.contents === 'string') {
+                try { json = JSON.parse(json.contents); } catch (_) {}
             }
+            return json;
+        } finally {
+            clearTimeout(timeoutId);
+        }
+    },
+
+    async fetchETF(ticker, light) {
+        const yahooQ1 = this.buildYahooUrl(ticker, light, 'query1');
+        const yahooQ2 = this.buildYahooUrl(ticker, light, 'query2');
+
+        // Primary race: allorigins raw (q1) + fast edge relays (cors.lol / codetabs)
+        const primaryProviders = [
+            `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooQ1)}`,
+            `https://api.cors.lol/?url=${encodeURIComponent(yahooQ1)}`,
+            `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yahooQ2)}`
         ];
 
-        const racePromises = providers.map(async (provider) => {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 4500);
-            try {
-                const resp = await fetch(provider.url, {
-                    signal: controller.signal,
-                    cache: 'no-store'
-                });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const text = await resp.text();
-                let json = JSON.parse(text);
-                if (json && typeof json.contents === 'string') {
-                    try { json = JSON.parse(json.contents); } catch (_) {}
-                }
-                const result = this.parseYahooResponse(ticker, json);
-                if (result && result.data) {
-                    return result;
-                }
-                throw new Error('Parsed response missing data');
-            } finally {
-                clearTimeout(timeoutId);
-            }
-        });
-
         try {
-            return await Promise.any(racePromises);
-        } catch (err) {
-            console.error(`All proxies failed for ${ticker}:`, err);
+            return await Promise.any(primaryProviders.map(async (pUrl) => {
+                const json = await this._fetchViaProxy(pUrl, 12000);
+                const result = this.parseYahooResponse(ticker, json);
+                if (result && result.data) return result;
+                throw new Error('Parsed response missing data');
+            }));
+        } catch (_) {
+            // Single clean fallback via allorigins /get targeting query2
+            try {
+                const json = await this._fetchViaProxy(`https://api.allorigins.win/get?url=${encodeURIComponent(yahooQ2)}`, 14000);
+                const result = this.parseYahooResponse(ticker, json);
+                if (result && result.data) return result;
+            } catch (err) {
+                console.error(`All proxies failed for ${ticker}:`, err);
+            }
             return null;
         }
     },
@@ -177,7 +172,7 @@ const DataService = {
         return 'closed';
     },
 
-    // Fetch all ETFs with 40ms stagger to prevent burst rate limits
+    // Fetch all ETFs with 180ms stagger to prevent burst rate limits on shared proxies
     async fetchAll(light) {
         const tickers = (typeof CONFIG !== 'undefined' && CONFIG.etfs) ? Object.keys(CONFIG.etfs) : ['BOIL', 'KOLD', 'HNU.TO', 'HND.TO', '3NGL.L', '3NGS.L'];
         const promises = tickers.map((ticker, idx) => {
@@ -192,7 +187,7 @@ const DataService = {
                     } catch (e) {
                         resolve({ ticker, val: null });
                     }
-                }, idx * 40); // 40ms stagger
+                }, idx * 180);
             });
         });
 

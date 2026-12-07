@@ -1572,9 +1572,8 @@ const YF_BASE  = sym => `https://query1.finance.yahoo.com/v8/finance/chart/${enc
 const YF_BASE2 = sym => `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?period1=${START_TS}&period2=${END_TS()}&interval=1d&includePrePost=false`;
 const PROXIES  = yf => [
     `https://api.allorigins.win/raw?url=${encodeURIComponent(yf)}`,
-    `https://corsproxy.io/?${encodeURIComponent(yf)}`,
+    `https://api.cors.lol/?url=${encodeURIComponent(yf)}`,
     `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yf)}`,
-    `https://thingproxy.freeboard.io/fetch/${yf}`,
 ];
 
 // ── State ─────────────────────────────────────────────────────────────────────
