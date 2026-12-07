@@ -1085,11 +1085,13 @@ const AlertEngine = {
     mount(allMetrics) {
         const el = document.getElementById('alert-feed');
         if (!el) return;
-        // Setups are end-of-day rules: score only settled sessions. If the newest bar is today's
-        // and that exchange is still trading, it is a partial day and is left out until the close.
+        // Setups are end-of-day rules: score only settled sessions. Any bar from an
+        // in-progress regular, pre-market, or 23/5 overnight session is left out until close.
         const settled = function(t) {
             const h = allMetrics && allMetrics[t] ? allMetrics[t].history : null;
-            if (!h || !h.length || typeof Cards === 'undefined' || !Cards.sessionPace || !Cards._sessionDate) return h;
+            if (!h || !h.length || typeof Cards === 'undefined') return h;
+            if (Cards.settledHistory) return Cards.settledHistory(t, h);
+            if (!Cards.sessionPace || !Cards._sessionDate) return h;
             const last = h[h.length - 1];
             return (last && last.date === Cards._sessionDate(t) && Cards.sessionPace(t) != null) ? h.slice(0, -1) : h;
         };

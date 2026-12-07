@@ -157,8 +157,9 @@ const CONFIG = {
     proxyUrl: 'https://query1.finance.yahoo.com/v8/finance/chart/',
 
     // Refresh interval (milliseconds)
-    refreshInterval: 60000, // 1 minute when market open
+    refreshInterval: 60000, // 1 minute when regular market open
     refreshIntervalPrePost: 300000, // 5 minutes during pre-market and after-hours
+    refreshIntervalOvernight: 300000, // 5 minutes during 23/5 overnight session
     refreshIntervalClosed: 1800000, // 30 minutes when closed, weekend, or holiday
 
     // History length for charts

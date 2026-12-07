@@ -91,7 +91,32 @@ const Cards = {
         if (marketState === 'open' || (!isWeekend && !isNyseHoliday && etMinutes >= 570 && etMinutes < 960)) {
             return { text: 'LIVE', cls: 'session-open session-live', tooltip: `${ex} regular session is LIVE (09:30 – 16:00 ET)` };
         }
-        return { text: 'SETTLED', cls: 'session-settled', tooltip: `${ex} regular session is CLOSED (09:30 – 16:00 ET)` };
+        const extActive = (ex === 'NYSE' || ex === 'PCX') && typeof App !== 'undefined' && App.getMarketSessionInfo
+            && ['overnight', 'pre_market', 'after_hours'].includes(App.getMarketSessionInfo(d).status);
+        const settledTip = extActive
+            ? `${ex} regular session is CLOSED (09:30 – 16:00 ET); 23/5 extended session active`
+            : `${ex} regular session is CLOSED (09:30 – 16:00 ET)`;
+        return { text: 'SETTLED', cls: 'session-settled', tooltip: settledTip };
+    },
+
+    _formatExtendedQuote(c) {
+        if (!c || c.extendedPrice == null || !isFinite(c.extendedPrice)) {
+            return { visible: false, cls: '', html: '', tooltip: '' };
+        }
+        const sess = c.extendedSession || 'overnight';
+        const tag = sess === 'pre_market' ? 'PRE' : (sess === 'after_hours' ? 'AH' : '23/5');
+        const chg = (c.extendedChangePct != null && isFinite(c.extendedChangePct)) ? c.extendedChangePct : null;
+        const cls = chg != null ? (chg >= 0 ? 'positive' : 'negative') : '';
+        const chgStr = chg != null ? ` <span class="ext-chg">(${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%)</span>` : '';
+        const sessName = sess === 'pre_market' ? 'Pre-Market (04:00 – 09:30 ET)'
+            : sess === 'after_hours' ? 'After-Hours (16:00 – 20:00 ET)'
+            : 'NYSE Arca 23/5 Overnight (21:00 – 04:00 ET)';
+        return {
+            visible: true,
+            cls,
+            html: `<span class="ext-tag">${tag}</span>$${this.formatPrice(c.extendedPrice)}${chgStr}`,
+            tooltip: `${sessName}: live extended quote vs last regular 16:00 ET close. Volume & statistical baselines remain regular-session settled.`
+        };
     },
 
     renderCard(ticker, metrics, config) {
@@ -320,6 +345,7 @@ const Cards = {
                         <div class="card-price-group">
                             <span class="card-price" data-live="price">${this.formatPrice(c.price)}</span>
                             <span class="card-change ${changeClass}" data-live="change" data-tooltip="Click to inspect Tail Risk & Empirical Distribution for ${ticker}" onclick="Cards.openTail('${ticker}', event)" style="cursor:pointer">${changeSign}${c.changePct.toFixed(2)}%</span>
+                            ${(() => { const ext = this._formatExtendedQuote(c); return `<span class="card-ext-quote ${ext.cls}" data-live="extended" data-tooltip="${ext.tooltip}" style="${ext.visible ? '' : 'display:none'}">${ext.html}</span>`; })()}
                         </div>
                     </div>
                 </div>
@@ -516,6 +542,15 @@ const Cards = {
                 if (chgEl && c.changePct != null) {
                     chgEl.className = 'card-change ' + (c.changePct >= 0 ? 'positive' : 'negative');
                     chgEl.textContent = (c.changePct >= 0 ? '+' : '') + c.changePct.toFixed(2) + '%';
+                }
+
+                const extEl = card.querySelector('[data-live="extended"]');
+                if (extEl) {
+                    const ext = this._formatExtendedQuote(c);
+                    extEl.className = 'card-ext-quote' + (ext.cls ? ' ' + ext.cls : '');
+                    extEl.innerHTML = ext.html;
+                    extEl.style.display = ext.visible ? '' : 'none';
+                    if (ext.tooltip) extEl.setAttribute('data-tooltip', ext.tooltip);
                 }
 
                 if (typeof TailRiskDrawer !== 'undefined' && TailRiskDrawer.state && TailRiskDrawer.state.isOpen && TailRiskDrawer.state.ticker === ticker) {
@@ -957,13 +992,48 @@ const Cards = {
         return vol / Math.max(pace, 0.10);
     },
 
+    // Returns true if a bar dated `barDate` represents a session whose regular close
+    // has not settled yet (covers open, pre-market, and 23/5 overnight sessions).
+    isBarUnsettled(ticker, barDate, now) {
+        if (!barDate) return false;
+        const d = now ? new Date(now) : new Date();
+        const isLse = ticker && ticker.endsWith('.L');
+        try {
+            if (isLse) {
+                const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'Europe/London', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+                }).formatToParts(d).map(p => [p.type, p.value]));
+                const ldnDate = `${parts.year}-${parts.month}-${parts.day}`;
+                const ldnMin = parseInt(parts.hour, 10) * 60 + parseInt(parts.minute, 10);
+                if (barDate > ldnDate) return true;
+                return barDate === ldnDate && parts.weekday !== 'Sat' && parts.weekday !== 'Sun' && ldnMin < 990;
+            }
+            const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/New_York', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+            }).formatToParts(d).map(p => [p.type, p.value]));
+            let etDate = `${parts.year}-${parts.month}-${parts.day}`;
+            const etMin = parseInt(parts.hour, 10) * 60 + parseInt(parts.minute, 10);
+            if (etMin >= 1260) {
+                // 21:00+ ET: 23/5 overnight belongs to the next calendar day's trade date
+                const [yy, mm, dd] = etDate.split('-').map(Number);
+                etDate = new Date(Date.UTC(yy, mm - 1, dd + 1)).toISOString().slice(0, 10);
+                return barDate >= etDate;
+            }
+            if (barDate > etDate) return true;
+            return barDate === etDate && parts.weekday !== 'Sat' && parts.weekday !== 'Sun' && etMin < 960;
+        } catch (e) {
+            const sessDate = Cards._sessionDate(ticker, now);
+            return Boolean(sessDate && barDate === sessDate && Cards.sessionPace(ticker, now) != null);
+        }
+    },
+
     // History without a bar for the session still trading (the data pipeline can store today's
-    // partial bar when it runs during market hours). Live metrics compare against full days only.
-    settledHistory(ticker, hist) {
+    // partial bar when it runs during market/extended hours). Live metrics compare against full days only.
+    settledHistory(ticker, hist, now) {
         if (!hist || !hist.length) return hist || [];
         const last = hist[hist.length - 1];
         const d = last && (last.date || last[0]);
-        if (d && d === Cards._sessionDate(ticker) && Cards.sessionPace(ticker) != null) return hist.slice(0, -1);
+        if (d && Cards.isBarUnsettled(ticker, d, now)) return hist.slice(0, -1);
         return hist;
     },
 

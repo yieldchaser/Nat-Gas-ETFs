@@ -16,7 +16,7 @@ import math
 import ssl
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -706,28 +706,49 @@ def _fetch_ng_price_context() -> dict:
     }
 
 
-def _market_status() -> str:
-    """Return a simple NYSE market-status string based on current ET time."""
+_NYSE_HOLIDAYS = {
+    # 2025
+    "2025-01-01", "2025-01-20", "2025-02-17", "2025-04-18", "2025-05-26",
+    "2025-06-19", "2025-07-04", "2025-09-01", "2025-11-27", "2025-12-25",
+    # 2026
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25",
+    "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
+    # 2027
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
+    "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
+}
+
+
+def _market_status(now_et: Optional[datetime] = None) -> str:
+    """Return NYSE / NYSE Arca 23/5 market-status string based on Eastern Time."""
     try:
         from zoneinfo import ZoneInfo
     except ImportError:
         from backports.zoneinfo import ZoneInfo  # type: ignore[no-redef]
 
-    now_et = datetime.now(ZoneInfo("America/New_York"))
+    if now_et is None:
+        now_et = datetime.now(ZoneInfo("America/New_York"))
+    t = now_et.hour * 60 + now_et.minute
     weekday = now_et.weekday()  # 0=Mon .. 6=Sun
-    if weekday >= 5:
+
+    # NYSE Arca 23/5 runs Sun 21:00 ET through Fri 20:00 ET with a 20:00-21:00 ET pause.
+    # Trades from 21:00-24:00 ET carry the next calendar day's trade date.
+    if (weekday == 4 and t >= 20 * 60) or weekday == 5 or (weekday == 6 and t < 21 * 60):
         return "closed"
-    hour, minute = now_et.hour, now_et.minute
-    t = hour * 60 + minute
-    if t < 4 * 60:
+
+    trade_date = (now_et + timedelta(days=1)).date() if t >= 21 * 60 else now_et.date()
+    if trade_date.weekday() >= 5 or trade_date.isoformat() in _NYSE_HOLIDAYS:
         return "closed"
+
+    if 20 * 60 <= t < 21 * 60:
+        return "closed"
+    if t >= 21 * 60 or t < 4 * 60:
+        return "overnight"
     if t < 9 * 60 + 30:
         return "pre_market"
     if t < 16 * 60:
         return "open"
-    if t < 20 * 60:
-        return "after_hours"
-    return "closed"
+    return "after_hours"
 
 
 # ---------------------------------------------------------------------------
@@ -782,11 +803,9 @@ def _yahoo_fetch_one(
             df["volume"] = df["volume"].astype(float)
             df.sort_index(inplace=True)
 
-            # Yahoo sometimes returns two rows for the same calendar date (e.g. the
-            # official session bar + an updated intraday snapshot with revised volume).
-            # Both have the same date string and close, causing hist[-1] == hist[-2]
-            # which makes processPrecomputed() compute 0% daily change.
-            # Keep only the last (most up-to-date) row per calendar date.
+            # Keep only weekday bars (guards against any Sunday-stamped bars under 23/5)
+            # and keep the last (most up-to-date) row per calendar date.
+            df = df[df.index.dayofweek < 5]
             df = df.groupby(df.index.date).last()
             df.index = pd.DatetimeIndex(df.index)
 
@@ -829,11 +848,37 @@ def _yahoo_fetch_one(
                     change_pct = round(float(reg_chg_pct), 4)
                 elif prev_close and prev_close > 0:
                     change_pct = round((live_price - prev_close) / prev_close * 100, 4)
+
+                # Capture NYSE Arca 23/5 extended/overnight price via meta.fulldayPrice outside regular hours.
+                # Always compute change vs regularMarketPrice (last official close), not Yahoo's T-2 fulldayChangePercent.
+                mkt_status = _market_status()
+                fullday_price = meta.get("fulldayPrice")
+                ext_price = None
+                ext_chg_pct = None
+                ext_session = None
+                if (
+                    mkt_status in ("overnight", "pre_market", "after_hours")
+                    and meta.get("hasPrePostMarketData")
+                    and fullday_price is not None
+                    and live_price > 0
+                ):
+                    try:
+                        fp = float(fullday_price)
+                        if not math.isnan(fp) and fp > 0:
+                            ext_price = round(fp, 4)
+                            ext_chg_pct = round((fp - float(live_price)) / float(live_price) * 100, 4)
+                            ext_session = mkt_status
+                    except (TypeError, ValueError):
+                        pass
+
                 live_snapshot = {
-                    "price":      round(float(live_price), 4),
-                    "volume":     int(live_vol) if live_vol is not None else None,
-                    "prev_close": round(float(prev_close), 4) if prev_close else None,
-                    "change_pct": change_pct,
+                    "price":               round(float(live_price), 4),
+                    "volume":              int(live_vol) if live_vol is not None else None,
+                    "prev_close":          round(float(prev_close), 4) if prev_close else None,
+                    "change_pct":          change_pct,
+                    "extended_price":      ext_price,
+                    "extended_change_pct": ext_chg_pct,
+                    "extended_session":    ext_session,
                 }
                 logger.info("  → Live snapshot %s: price=%.4f chg=%.2f%%",
                             ticker, live_price, change_pct or 0.0)
@@ -2401,6 +2446,9 @@ def run_pipeline() -> None:
             cur["change_pct"] = snap["change_pct"]
         if snap.get("price") is not None and snap.get("volume") is not None:
             cur["dollar_volume"] = round(snap["price"] * snap["volume"], 4)
+        cur["extended_price"] = snap.get("extended_price")
+        cur["extended_change_pct"] = snap.get("extended_change_pct")
+        cur["extended_session"] = snap.get("extended_session")
 
     # ---- 3. Cross-instrument metrics ----
     pairs_data = compute_pairs(all_metrics)

@@ -119,8 +119,11 @@ const DataService = {
                 const high = quote.high ? quote.high[i] : null;
                 const low = quote.low ? quote.low[i] : null;
                 if (close == null || volume == null) continue;
+                const dUtc = new Date(timestamps[i] * 1000);
+                const dow = dUtc.getUTCDay();
+                if (dow === 0 || dow === 6) continue;
                 data.push({
-                    date: new Date(timestamps[i] * 1000).toISOString().split('T')[0],
+                    date: dUtc.toISOString().split('T')[0],
                     timestamp: timestamps[i],
                     open: open,
                     high: high,
@@ -134,8 +137,10 @@ const DataService = {
                 ticker: ticker,
                 currency: meta.currency,
                 exchangeName: meta.exchangeName,
+                hasPrePostMarketData: Boolean(meta.hasPrePostMarketData),
                 regularMarketPrice: meta.regularMarketPrice,
                 regularMarketVolume: meta.regularMarketVolume != null ? meta.regularMarketVolume : null,
+                fulldayPrice: meta.fulldayPrice != null ? meta.fulldayPrice : null,
                 previousClose: meta.previousClose || null,
                 regularMarketTime: meta.regularMarketTime,
                 marketState: meta.currentTradingPeriod ? this.getMarketState(meta.currentTradingPeriod) : 'unknown',
@@ -163,6 +168,11 @@ const DataService = {
             const start = tradingPeriod.post.start;
             const end = tradingPeriod.post.end;
             if (now >= start && now <= end) return 'after_hours';
+        }
+        if (tradingPeriod.overnight) {
+            const start = tradingPeriod.overnight.start;
+            const end = tradingPeriod.overnight.end;
+            if (now >= start && now <= end) return 'overnight';
         }
         return 'closed';
     },
@@ -255,6 +265,9 @@ const DataService = {
                     volume: q.volume != null ? Number(q.volume) : null,
                     dollarVolume: q.dollarVolume != null ? Number(q.dollarVolume) : ((q.price != null && q.volume != null) ? Number(q.price) * Number(q.volume) : null),
                     changePct: q.changePct != null ? Number(q.changePct) : null,
+                    extendedPrice: q.extendedPrice != null ? Number(q.extendedPrice) : null,
+                    extendedChangePct: q.extendedChangePct != null ? Number(q.extendedChangePct) : null,
+                    extendedSession: q.extendedSession || null,
                     regularMarketTime: q.regularMarketTime || null,
                     marketState: q.marketState || 'open',
                     etTimeStr: q.etTimeStr || etTimeStr,

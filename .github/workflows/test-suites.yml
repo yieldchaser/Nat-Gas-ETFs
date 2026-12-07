@@ -46,5 +46,8 @@ jobs:
       - name: Run Trough-Peak Drawdown tests
         run: node tools/test_trough_peak_drawdown.mjs
 
+      - name: Run NYSE 23/5 Schedule & Extended Quote tests
+        run: node tools/test_nyse_23_5.mjs
+
       - name: Run Cycle acceptance test
         run: node tools/test_cycle_acceptance.mjs

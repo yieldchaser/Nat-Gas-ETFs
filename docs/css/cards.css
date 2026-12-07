@@ -180,6 +180,24 @@
 .card-change.positive { color: var(--green); }
 .card-change.negative { color: var(--red); }
 
+/* 23/5 extended / overnight live quote pill */
+.card-ext-quote {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 1px;
+    white-space: nowrap;
+}
+.card-ext-quote .ext-tag {
+    color: var(--cyan, #38bdf8);
+    font-weight: 700;
+    margin-right: 3px;
+}
+.card-ext-quote.positive .ext-chg { color: var(--green); }
+.card-ext-quote.negative .ext-chg { color: var(--red); }
+
 /* Card header right cluster (price + action controls) */
 .card-header-right {
     display: flex;

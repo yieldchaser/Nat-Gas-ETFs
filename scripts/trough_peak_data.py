@@ -249,7 +249,10 @@ def fetch_ticker_data(ticker: str, known_splits: Dict[str, List[Tuple[str, float
                 # Volume can be None or 0, we treat it as 0
                 vol_val = int(v) if v is not None else 0
                 
-                date_str = datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
+                dt_utc = datetime.fromtimestamp(ts, timezone.utc)
+                if dt_utc.weekday() >= 5:
+                    continue
+                date_str = dt_utc.strftime("%Y-%m-%d")
                 # Deduplicate: Yahoo sometimes returns two records for the same date
                 # (intraday estimate + official close). Keep the last (most up-to-date).
                 if dates and dates[-1] == date_str:

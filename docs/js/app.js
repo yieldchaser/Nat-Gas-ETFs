@@ -57,8 +57,9 @@ const App = {
                 const session = this.getMarketSessionInfo();
                 const now = Date.now();
                 const lastFetchTime = this.lastLiveFetchTime || 0;
-                if (session.isMarketActive && (now - lastFetchTime > 60000)) {
-                    console.log('[MONITOR] Tab became visible and market is active — triggering refresh');
+                const isExt = session.status === 'overnight' || session.status === 'pre_market' || session.status === 'after_hours';
+                if ((session.isMarketActive && (now - lastFetchTime > 60000)) || (isExt && (now - lastFetchTime > 300000))) {
+                    console.log('[MONITOR] Tab became visible during active/23-5 session — triggering refresh');
                     this.refresh(false);
                 }
             }
@@ -359,6 +360,23 @@ const App = {
                     this.allMetrics[ticker].current.volumeAt = Date.now();
                 }
 
+                // 23/5 extended/overnight live quote overlay (NYSE Arca tickers with hasPrePostMarketData)
+                // Always measure extended change vs livePrice (last regular close), never Yahoo's T-2 fulldayChangePercent.
+                const extActive = !marketOpen
+                    && ['overnight', 'pre_market', 'after_hours'].includes(session.status)
+                    && liveETF.hasPrePostMarketData
+                    && liveETF.fulldayPrice != null;
+                if (extActive && livePrice > 0) {
+                    this.allMetrics[ticker].current.extendedPrice = liveETF.fulldayPrice;
+                    this.allMetrics[ticker].current.extendedChangePct =
+                        ((liveETF.fulldayPrice - livePrice) / livePrice) * 100;
+                    this.allMetrics[ticker].current.extendedSession = session.status;
+                } else {
+                    this.allMetrics[ticker].current.extendedPrice = null;
+                    this.allMetrics[ticker].current.extendedChangePct = null;
+                    this.allMetrics[ticker].current.extendedSession = null;
+                }
+
                 // Client-side incremental live recalculations of RVOL, Z-score, and percentiles
                 const m = this.allMetrics[ticker];
                 const hist = (typeof Cards !== 'undefined' && Cards.settledHistory) ? Cards.settledHistory(ticker, m.history || []) : (m.history || []);
@@ -396,26 +414,31 @@ const App = {
                     }
                 }
 
-                // Synchronize sparkData with live price and volume
+                // Synchronize sparkData with live price and volume (only during active regular session
+                // or when live regularMarketPrice reflects a newer completed session not yet in sparkData).
                 if (!m.sparkData) {
                     m.sparkData = [];
                 }
                 const lastBar = m.sparkData.length > 0 ? m.sparkData[m.sparkData.length - 1] : null;
-                if (lastBar && lastBar.date === today) {
-                    lastBar.close = livePrice;
-                    lastBar.volume = m.current.volume;
-                    lastBar.dollarVolume = m.current.dollarVolume;
-                } else {
-                    const prevBarClose = lastBar ? lastBar.close : (m.current.prevClose ?? null);
-                    m.sparkData.push({
-                        date: today,
-                        close: livePrice,
-                        volume: m.current.volume,
-                        dollarVolume: m.current.dollarVolume,
-                        prevClose: prevBarClose
-                    });
-                    if (m.sparkData.length > CONFIG.sparklineDays) {
-                        m.sparkData = m.sparkData.slice(-CONFIG.sparklineDays);
+                const priceMatchesSpark = lastBar && lastBar.close != null && Math.abs(livePrice - lastBar.close) / Math.max(lastBar.close, 1e-6) < 1e-3;
+                if (marketOpen || !lastBar || !priceMatchesSpark) {
+                    const barDate = marketOpen ? today : (session.priorClose?.dateStr || today);
+                    if (lastBar && lastBar.date === barDate) {
+                        lastBar.close = livePrice;
+                        lastBar.volume = m.current.volume;
+                        lastBar.dollarVolume = m.current.dollarVolume;
+                    } else if (!lastBar || barDate > lastBar.date) {
+                        const prevBarClose = lastBar ? lastBar.close : (m.current.prevClose ?? null);
+                        m.sparkData.push({
+                            date: barDate,
+                            close: livePrice,
+                            volume: m.current.volume,
+                            dollarVolume: m.current.dollarVolume,
+                            prevClose: prevBarClose
+                        });
+                        if (m.sparkData.length > CONFIG.sparklineDays) {
+                            m.sparkData = m.sparkData.slice(-CONFIG.sparklineDays);
+                        }
                     }
                 }
 
@@ -424,6 +447,9 @@ const App = {
                     volume: m.current.volume,
                     dollarVolume: m.current.dollarVolume,
                     changePct: m.current.changePct,
+                    extendedPrice: m.current.extendedPrice ?? null,
+                    extendedChangePct: m.current.extendedChangePct ?? null,
+                    extendedSession: m.current.extendedSession ?? null,
                     regularMarketTime: m.current.regularMarketTime,
                     marketState: m.current.marketState,
                     etTimeStr: session.etTimeStr,
@@ -538,11 +564,14 @@ const App = {
             // stores null. Fall back to the last confirmed history bar in that case.
             const lastBar = hist.length > 0 ? hist[hist.length - 1] : null;
             const current = {
-                price:        raw.price       ?? lastBar?.close  ?? lastBar?.[1] ?? null,
-                volume:       raw.volume      ?? lastBar?.volume ?? lastBar?.[2] ?? 0,
-                changePct:    changePctFromHistory,
-                dollarVolume: raw.dollar_volume ?? raw.dollarVolume ?? 0,
-                prevClose:    prevCloseForCurrent
+                price:             raw.price       ?? lastBar?.close  ?? lastBar?.[1] ?? null,
+                volume:            raw.volume      ?? lastBar?.volume ?? lastBar?.[2] ?? 0,
+                changePct:         changePctFromHistory,
+                dollarVolume:      raw.dollar_volume ?? raw.dollarVolume ?? 0,
+                prevClose:         prevCloseForCurrent,
+                extendedPrice:     raw.extended_price ?? raw.extendedPrice ?? null,
+                extendedChangePct: raw.extended_change_pct ?? raw.extendedChangePct ?? null,
+                extendedSession:   raw.extended_session ?? raw.extendedSession ?? null
             };
 
             // Warm hydration: restore fresh live price, volume, changePct if cached for today
@@ -556,8 +585,16 @@ const App = {
                 }
                 if (wq.dollarVolume != null) current.dollarVolume = wq.dollarVolume;
                 if (wq.changePct != null) current.changePct = wq.changePct;
+                if (wq.extendedPrice !== undefined) current.extendedPrice = wq.extendedPrice;
+                if (wq.extendedChangePct !== undefined) current.extendedChangePct = wq.extendedChangePct;
+                if (wq.extendedSession !== undefined) current.extendedSession = wq.extendedSession;
                 if (wq.regularMarketTime != null) current.regularMarketTime = wq.regularMarketTime;
                 if (wq.marketState != null) current.marketState = wq.marketState;
+            }
+            if (session.isMarketActive) {
+                current.extendedPrice = null;
+                current.extendedChangePct = null;
+                current.extendedSession = null;
             }
 
             // Always declare sparkData locally — avoids implicit global that would bleed
@@ -579,13 +616,15 @@ const App = {
                 };
             };
             // Slicing heatmapData:
-            // When market is open or in pre-market, today's bar in hist is incomplete/partial.
-            // Using a partial session in the Heat Map causes an artificial 0th-percentile volume drop (black box).
-            // Therefore, if the market is open and the last bar represents today, slice up to yesterday's confirmed close.
-            const isMarketOpen = (this.getMarketStatusNow() === 'open' || this.getMarketStatusNow() === 'pre_market' || data.market_status === 'open');
-            const todayET = session.dateStr;
+            // Strip any bar belonging to a session whose regular 16:00 ET (or 16:30 London) close
+            // has not yet settled (including 23/5 overnight and pre-market bars) so incomplete volume
+            // never renders as a false 0th-percentile cell.
             const lastBarDate = (hist && hist.length > 0) ? (hist[hist.length - 1].date || hist[hist.length - 1][0]) : null;
-            const isTodayIncomplete = isMarketOpen && (lastBarDate === todayET || lastBarDate === new Date().toISOString().slice(0, 10));
+            const isMarketOpen = (this.getMarketStatusNow() === 'open' || this.getMarketStatusNow() === 'pre_market' || this.getMarketStatusNow() === 'overnight' || data.market_status === 'open');
+            const todayET = session.tradeDateStr || session.dateStr;
+            const isTodayIncomplete = (typeof Cards !== 'undefined' && Cards.isBarUnsettled)
+                ? Cards.isBarUnsettled(ticker, lastBarDate)
+                : (isMarketOpen && (lastBarDate === todayET || lastBarDate === session.dateStr || lastBarDate === new Date().toISOString().slice(0, 10)));
 
             const confirmedHist = isTodayIncomplete ? hist.slice(0, -1) : hist;
 
@@ -1029,30 +1068,45 @@ const App = {
         };
     },
 
-    // Walks backwards to find the most recent completed regular trading day
+    _addCalendarDays(dateStr, delta) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(Date.UTC(y, m - 1, d + delta)).toISOString().slice(0, 10);
+    },
+
+    _weekdayOfDateStr(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        return days[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    },
+
+    // Walks backwards to find the most recent completed regular trading day (16:00 ET close).
     getPriorTradingDay(date) {
         const d = date ? (date instanceof Date ? date : new Date(date)) : new Date();
-        let check = new Date(d.getTime() - 24 * 3600 * 1000);
+        const et = this._getETParts(d);
+        const etMinutes = et.hour * 60 + et.minute;
+        const startOffset = (etMinutes >= 960 && et.weekday !== 'Sat' && et.weekday !== 'Sun' && !this.nyseHolidays.has(et.dateStr)) ? 0 : -1;
         for (let i = 0; i < 10; i++) {
-            const p = this._getETParts(check);
-            if (p.weekday !== 'Sat' && p.weekday !== 'Sun' && !this.nyseHolidays.has(p.dateStr)) {
+            const candidate = this._addCalendarDays(et.dateStr, startOffset - i);
+            const wd = this._weekdayOfDateStr(candidate);
+            if (wd !== 'Sat' && wd !== 'Sun' && !this.nyseHolidays.has(candidate)) {
+                const [cy, cm, cd] = candidate.split('-').map(Number);
+                const middayUtc = new Date(Date.UTC(cy, cm - 1, cd, 17, 0, 0));
                 const monthDayFmt = new Intl.DateTimeFormat('en-US', {
                     timeZone: 'America/New_York',
                     month: 'short',
                     day: 'numeric'
                 });
                 return {
-                    dateStr: p.dateStr,
-                    weekday: p.weekday,
-                    label: monthDayFmt.format(check)
+                    dateStr: candidate,
+                    weekday: wd,
+                    label: monthDayFmt.format(middayUtc)
                 };
             }
-            check = new Date(check.getTime() - 24 * 3600 * 1000);
         }
         return null;
     },
 
-    // Returns comprehensive NYSE session metadata based on Eastern Time (ET).
+    // Returns comprehensive NYSE / NYSE Arca 23/5 session metadata based on Eastern Time (ET).
     // Automatically handles US DST transitions via Intl.DateTimeFormat.
     getMarketSessionInfo(date) {
         const d = date ? (date instanceof Date ? date : new Date(date)) : new Date();
@@ -1070,21 +1124,38 @@ const App = {
         });
         const etTimeStr = timeFmt.format(d) + ' ET';
 
-        const isWeekend = (weekday === 'Sat' || weekday === 'Sun');
-        const isHoliday = this.nyseHolidays.has(dateStr);
+        // Under NYSE Arca 23/5 trading, trades from 21:00–24:00 ET (Sun–Thu) carry the next day's trade date.
+        // Daily 1h pause is 20:00–21:00 ET (Mon–Thu); weekend closed runs Fri 20:00 ET through Sun 21:00 ET.
+        const isAfter21 = etMinutes >= 1260;
+        const isPauseHour = etMinutes >= 1200 && etMinutes < 1260;
+        const tradeDateStr = isAfter21 ? this._addCalendarDays(dateStr, 1) : dateStr;
+        const tradeWeekday = isAfter21 ? this._weekdayOfDateStr(tradeDateStr) : weekday;
+
+        const isTradeWeekend = (tradeWeekday === 'Sat' || tradeWeekday === 'Sun') || (weekday === 'Fri' && etMinutes >= 1200);
+        const isTradeHoliday = this.nyseHolidays.has(tradeDateStr);
 
         let status = 'closed';
         let isMarketActive = false;
         let label = 'MARKET CLOSED';
 
-        if (isWeekend) {
+        if (isTradeWeekend) {
             status = 'weekend';
             isMarketActive = false;
             label = 'WEEKEND';
-        } else if (isHoliday) {
+        } else if (isTradeHoliday) {
             status = 'holiday';
             isMarketActive = false;
             label = 'HOLIDAY CLOSED';
+        } else if (isPauseHour) {
+            // 20:00 – 21:00 ET daily maintenance pause (Mon–Thu)
+            status = 'closed';
+            isMarketActive = false;
+            label = 'DAILY PAUSE';
+        } else if (isAfter21 || etMinutes < 240) {
+            // 21:00 – 04:00 ET (Sun night through Fri 04:00 ET): NYSE Arca 23/5 Overnight Session
+            status = 'overnight';
+            isMarketActive = false;
+            label = '23/5 OVERNIGHT';
         } else if (etMinutes >= 570 && etMinutes < 960) {
             // 09:30 – 16:00 ET
             status = 'open';
@@ -1095,16 +1166,11 @@ const App = {
             status = 'pre_market';
             isMarketActive = false;
             label = 'PRE-MARKET';
-        } else if (etMinutes >= 960 && etMinutes < 1200) {
+        } else {
             // 16:00 – 20:00 ET
             status = 'after_hours';
             isMarketActive = false;
             label = 'AFTER-HOURS';
-        } else {
-            // 20:00 – 04:00 ET
-            status = 'closed';
-            isMarketActive = false;
-            label = 'MARKET CLOSED';
         }
 
         const minutesSinceOpen = isMarketActive ? (etMinutes - 570) : -1;
@@ -1123,6 +1189,7 @@ const App = {
             minute,
             second,
             dateStr,
+            tradeDateStr,
             etTimeStr,
             minutesSinceOpen,
             marketOpenTimeMs,
@@ -1147,6 +1214,10 @@ const App = {
                 el.classList.add('open');
                 if (text) text.textContent = 'MARKET OPEN';
                 break;
+            case 'overnight':
+                el.classList.add('overnight');
+                if (text) text.textContent = '23/5 OVERNIGHT';
+                break;
             case 'pre_market':
                 el.classList.add('pre');
                 if (text) text.textContent = 'PRE-MARKET';
@@ -1166,7 +1237,7 @@ const App = {
             case 'closed':
             default:
                 el.classList.add('closed');
-                if (text) text.textContent = 'MARKET CLOSED';
+                if (text) text.textContent = 'DAILY PAUSE';
                 break;
         }
     },
@@ -1198,7 +1269,7 @@ const App = {
             return;
         }
 
-        // Market is closed, weekend, holiday, after-hours, or pre-market
+        // Market is closed, weekend, holiday, overnight, after-hours, or pre-market
         const refreshSuffix = isManual ? ` (Refreshed ${session.etTimeStr})` : '';
         const prior = session.priorClose;
         const dayLabel = (prior && prior.weekday) ? prior.weekday : 'Fri';
@@ -1208,13 +1279,15 @@ const App = {
             el.textContent = `Settled Close: ${dayLabel} ${dateLabel}, 16:00 ET${refreshSuffix}`;
         } else if (session.status === 'holiday') {
             el.textContent = `Settled Close: ${dayLabel} ${dateLabel}, 16:00 ET${refreshSuffix}`;
+        } else if (session.status === 'overnight') {
+            el.textContent = `23/5 Overnight \u2022 Close: ${dayLabel} ${dateLabel}, 16:00 ET${refreshSuffix}`;
         } else if (session.status === 'after_hours') {
             el.textContent = `Session Closed: 16:00 ET${refreshSuffix}`;
         } else if (session.status === 'pre_market') {
             el.textContent = `Pre-Market (Opens 09:30 ET)${refreshSuffix}`;
         } else {
-            // Overnight closed
-            el.textContent = `Settled Close: ${dayLabel} ${dateLabel}, 16:00 ET${refreshSuffix}`;
+            // Daily 20:00–21:00 ET pause
+            el.textContent = `Pause (Opens 21:00 ET) \u2022 Close: ${dayLabel} ${dateLabel}, 16:00 ET${refreshSuffix}`;
         }
         el.classList.remove('stale');
     },
@@ -1235,6 +1308,8 @@ const App = {
         let interval = 1800000; // 30 min default outside market hours
         if (state === 'open') {
             interval = (CONFIG && CONFIG.refreshInterval) || 60000; // 60 s
+        } else if (state === 'overnight') {
+            interval = (CONFIG && CONFIG.refreshIntervalOvernight) || (CONFIG && CONFIG.refreshIntervalPrePost) || 300000; // 5 min
         } else if (state === 'pre_market' || state === 'after_hours') {
             interval = (CONFIG && CONFIG.refreshIntervalPrePost) || 300000; // 5 min
         } else {
