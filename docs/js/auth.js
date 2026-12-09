@@ -78,7 +78,7 @@
 
     const CONFIG_SALT = 'BM_SALT_2026_NATGAS';
     const VALID_CREDENTIALS = [
-        { user: '72771910b672cbb59e18801fc35b913306f211f97097b046bb5b3915bbc02342', pass: '4df1278b2e4885e3bed078e82b65357e76e93637865ebc5a8f56f5ecbfd202ca' },
+        { user: '8ac39fdb6c621d5627e6783639cec0add66653560ec5ab5df495dae9c86aa236', pass: '6288693f98627409ddcd93bdbd1e541187e562566c096d8081a7fa0303f5d2c2' },
     ];
     const VALID_SESSION_TOKEN = 'af21d79acf118ac80504ff29df8efbafa1f69dd299196e0e79d549ee22e0355b';
     const SESSION_KEY = 'bm_session_token';
