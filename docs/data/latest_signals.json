@@ -1,60 +1,89 @@
 {
-  "last_updated": "2026-12-09T14:53:14.354270+00:00",
+  "last_updated": "2026-12-09T19:28:55.782018+00:00",
   "market_status": "open",
-  "signals": [],
+  "signals": [
+    {
+      "type": "vcvi_warning",
+      "side": "long",
+      "message": "VCVI (126d) = 56.1 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-09T19:28:52.464010+00:00",
+      "ticker": "HNU.TO"
+    },
+    {
+      "type": "vcvi_warning",
+      "side": "long",
+      "message": "VCVI (252d) = 62.8 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-09T19:28:52.464010+00:00",
+      "ticker": "HNU.TO"
+    },
+    {
+      "type": "cvi_warning",
+      "side": "long",
+      "message": "CVI (126d) = 74.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-09T19:28:52.464010+00:00",
+      "ticker": "HNU.TO"
+    },
+    {
+      "type": "cvi_critical",
+      "side": "long",
+      "message": "CVI (252d) = 83.2 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-09T19:28:52.464010+00:00",
+      "ticker": "HNU.TO"
+    }
+  ],
   "pair_status": {
-    "BOIL_KOLD": "quiet",
+    "BOIL_KOLD": "elevated",
     "HNU.TO_HND.TO": "quiet",
-    "3NGL.L_3NGS.L": "quiet"
+    "3NGL.L_3NGS.L": "elevated"
   },
   "etf_summary": {
     "BOIL": {
-      "price": 18.455,
-      "change_pct": 2.528,
-      "vps": 4.860558,
+      "price": 18.48,
+      "change_pct": 2.667,
+      "vps": 8.14781,
       "mwca": false,
       "vol_regime_pct": 75.697211,
-      "hv_term_structure": 1.149446
+      "hv_term_structure": 1.150489
     },
     "HNU.TO": {
-      "price": 7.24,
-      "change_pct": 2.841,
-      "vps": 5.099602,
+      "price": 7.22,
+      "change_pct": 2.557,
+      "vps": 48.196162,
       "mwca": false,
       "vol_regime_pct": 74.501992,
-      "hv_term_structure": 1.023936
+      "hv_term_structure": 1.021588
     },
     "3NGL.L": {
-      "price": 0.4735,
-      "change_pct": 3.8605,
-      "vps": 10.511671,
+      "price": 0.4665,
+      "change_pct": 2.336,
+      "vps": 14.955919,
       "mwca": false,
-      "vol_regime_pct": 66.932271,
-      "hv_term_structure": 1.094976
+      "vol_regime_pct": 66.135458,
+      "hv_term_structure": 1.085447
     },
     "KOLD": {
-      "price": 26.86,
-      "change_pct": -2.326,
-      "vps": 5.250138,
+      "price": 26.845,
+      "change_pct": -2.382,
+      "vps": 25.617177,
       "mwca": false,
       "vol_regime_pct": 76.494024,
-      "hv_term_structure": 1.134504
+      "hv_term_structure": 1.134862
     },
     "HND.TO": {
-      "price": 22.46,
-      "change_pct": -2.894,
-      "vps": 5.999956,
+      "price": 22.54,
+      "change_pct": -2.551,
+      "vps": 34.594547,
       "mwca": false,
       "vol_regime_pct": 75.298805,
-      "hv_term_structure": 1.024765
+      "hv_term_structure": 1.022103
     },
     "3NGS.L": {
-      "price": 18.2,
-      "change_pct": -7.261,
-      "vps": 12.235487,
+      "price": 18.94,
+      "change_pct": -3.49,
+      "vps": 39.203228,
       "mwca": false,
-      "vol_regime_pct": 67.729084,
-      "hv_term_structure": 1.192016
+      "vol_regime_pct": 66.533865,
+      "hv_term_structure": 1.157952
     }
   }
 }
