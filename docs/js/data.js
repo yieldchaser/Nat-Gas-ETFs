@@ -111,14 +111,29 @@ const DataService = {
             delete this._proxyHealth[id];
             return;
         }
-        const cooldownMs = (status === 401 || status === 403 || status === 429) ? 120000 : 30000;
+        let cooldownMs = 60000;
+        if (status === 401 || status === 403) cooldownMs = 900000;
+        else if (status === 429) cooldownMs = 120000;
         this._proxyHealth[id] = { failUntil: Date.now() + cooldownMs, status };
         if (this._stickyProxyId === id) this._stickyProxyId = null;
     },
 
-    // Proxy fetch with timeout and JSON unwrapping (supports raw and allorigins /get)
-    async _fetchViaProxy(url, timeoutMs = 12000) {
+    _healthyProviders() {
+        const now = Date.now();
+        return this._orderedProviders().filter(p => {
+            const st = this._proxyHealth[p.id];
+            return !st || st.failUntil <= now;
+        });
+    },
+
+    // Proxy fetch with fast timeout, external abort support, and JSON unwrapping
+    async _fetchViaProxy(url, timeoutMs = 6500, externalSignal = null) {
         const controller = new AbortController();
+        const onExtAbort = () => controller.abort();
+        if (externalSignal) {
+            if (externalSignal.aborted) controller.abort();
+            else externalSignal.addEventListener('abort', onExtAbort, { once: true });
+        }
         const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
         try {
             const resp = await fetch(url, { signal: controller.signal, cache: 'no-store' });
@@ -135,6 +150,54 @@ const DataService = {
             return json;
         } finally {
             clearTimeout(timeoutId);
+            if (externalSignal) externalSignal.removeEventListener('abort', onExtAbort);
+        }
+    },
+
+    async _tryProvider(provider, ticker, yahooUrls, timeoutMs, signal = null) {
+        const targetUrl = provider.buildUrl(yahooUrls[provider.host] || yahooUrls.query1);
+        try {
+            const json = await this._fetchViaProxy(targetUrl, timeoutMs, signal);
+            const result = this.parseYahooResponse(ticker, json);
+            if (result && result.data) {
+                this._markProxyOutcome(provider.id, true);
+                return result;
+            }
+            this._markProxyOutcome(provider.id, false, 0);
+            throw new Error('Parsed response missing data');
+        } catch (err) {
+            if (!(err && err.name === 'AbortError' && signal && signal.aborted)) {
+                this._markProxyOutcome(provider.id, false, err && err.status ? err.status : 0);
+            }
+            throw err;
+        }
+    },
+
+    async _probeFirstETF(ticker, light) {
+        const yahooUrls = {
+            query1: this.buildYahooUrl(ticker, light, 'query1'),
+            query2: this.buildYahooUrl(ticker, light, 'query2')
+        };
+        const ordered = this._orderedProviders();
+        const sticky = this._stickyProxyId ? ordered.find(p => p.id === this._stickyProxyId) : null;
+        if (sticky) {
+            try {
+                return await this._tryProvider(sticky, ticker, yahooUrls, sticky.id === 'custom' ? 8000 : 6500);
+            } catch (_) {}
+        }
+
+        const healthy = this._healthyProviders();
+        const pool = healthy.length > 0 ? healthy : ordered.slice(0, 2);
+        const raceAbort = new AbortController();
+        try {
+            const winner = await Promise.any(pool.map(p =>
+                this._tryProvider(p, ticker, yahooUrls, p.id === 'custom' ? 8000 : 6500, raceAbort.signal)
+            ));
+            raceAbort.abort();
+            return winner;
+        } catch (_) {
+            raceAbort.abort();
+            return null;
         }
     },
 
@@ -143,23 +206,15 @@ const DataService = {
             query1: this.buildYahooUrl(ticker, light, 'query1'),
             query2: this.buildYahooUrl(ticker, light, 'query2')
         };
-        const candidates = this._orderedProviders();
+        const healthy = this._healthyProviders();
+        const candidates = healthy.length > 0 ? healthy : this._orderedProviders().slice(0, 1);
 
         for (const provider of candidates) {
-            const targetUrl = provider.buildUrl(yahooUrls[provider.host] || yahooUrls.query1);
             try {
-                const json = await this._fetchViaProxy(targetUrl, provider.id === 'allorigins_get' ? 14000 : 12000);
-                const result = this.parseYahooResponse(ticker, json);
-                if (result && result.data) {
-                    this._markProxyOutcome(provider.id, true);
-                    return result;
-                }
-                this._markProxyOutcome(provider.id, false, 0);
-            } catch (err) {
-                this._markProxyOutcome(provider.id, false, err && err.status ? err.status : 0);
-            }
+                return await this._tryProvider(provider, ticker, yahooUrls, provider.id === 'custom' ? 8000 : 6500);
+            } catch (_) {}
         }
-        console.warn(`All proxies failed for ${ticker}`);
+        console.warn(`All healthy proxies failed for ${ticker}`);
         return null;
     },
 
@@ -254,14 +309,15 @@ const DataService = {
         const results = [];
         if (tickers.length > 0) {
             try {
-                const firstVal = await this.fetchETF(getYahooTicker(tickers[0]), !!light);
+                const firstVal = await this._probeFirstETF(getYahooTicker(tickers[0]), !!light);
                 results.push({ ticker: tickers[0], val: firstVal });
             } catch (_) {
                 results.push({ ticker: tickers[0], val: null });
             }
         }
 
-        if (tickers.length > 1) {
+        const hasLiveRoute = Boolean(this._stickyProxyId || this._healthyProviders().length > 0);
+        if (tickers.length > 1 && (results[0]?.val || hasLiveRoute)) {
             const rest = tickers.slice(1).map((ticker, idx) => new Promise(resolve => {
                 setTimeout(async () => {
                     try {
@@ -270,7 +326,7 @@ const DataService = {
                     } catch (_) {
                         resolve({ ticker, val: null });
                     }
-                }, idx * 220);
+                }, idx * 100);
             }));
             results.push(...(await Promise.all(rest)));
         }

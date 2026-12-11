@@ -228,6 +228,16 @@ const App = {
 
             if (precomputed && precomputed.etfs) {
                 const stamp = precomputed.last_updated || null;
+                if (stamp) {
+                    try {
+                        this._dataStampTime = new Intl.DateTimeFormat('en-US', {
+                            timeZone: 'America/New_York',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: true
+                        }).format(new Date(stamp)) + ' ET';
+                    } catch (_) {}
+                }
                 if (stamp !== this._dataStamp || isManual) {
                     console.log('[MONITOR] Using pre-computed data');
                     this.processPrecomputed(precomputed, isManual);
@@ -490,13 +500,6 @@ const App = {
             return false;
         } catch (err) {
             console.warn('[MONITOR] Live price overlay failed (non-fatal):', err);
-            if (session.isMarketActive && retryCount < 1) {
-                const backoff = 1500;
-                console.log(`[MONITOR] Retrying live overlay in ${backoff}ms...`);
-                await new Promise(r => setTimeout(r, backoff));
-                return await this._overlayLivePrices(retryCount + 1, isManual);
-            }
-
             this._consecutiveLiveFailures = (this._consecutiveLiveFailures || 0) + 1;
             this.liveOverlayState = 'failed';
             this.updateTimestamp(null, isManual);
@@ -1263,14 +1266,17 @@ const App = {
                 el.textContent = `Prices: LIVE ${this.lastLiveTimeStr || session.etTimeStr}`;
                 el.classList.remove('stale');
             } else if (this._hasWarmCache && (!this.lastLiveFetchTime || (Date.now() - this.lastLiveFetchTime) < 600000)) {
-                // Keep recent warm cached live data active and resilient during temporary proxy blips
-                el.textContent = `Prices: LIVE ${this._warmCacheTime || session.etTimeStr} (Cached) \u2022 Updating...`;
+                el.textContent = this.liveOverlayState === 'failed'
+                    ? `Prices: LIVE ${this._warmCacheTime || session.etTimeStr} (Cached)`
+                    : `Prices: LIVE ${this._warmCacheTime || session.etTimeStr} (Cached) \u2022 Updating...`;
                 el.classList.remove('stale');
-            } else if (this.liveOverlayState === 'failed' && (this._consecutiveLiveFailures || 0) >= 3) {
-                el.textContent = 'Data: Prior Close \u2022 Live feed paused';
+            } else if (this.liveOverlayState === 'failed') {
+                el.textContent = this._dataStampTime
+                    ? `Sync: ${this._dataStampTime} \u2022 Live relay busy`
+                    : 'Data: Prior Close \u2022 Live relay busy';
                 el.classList.add('stale');
             } else {
-                // Cold cache on boot / transient proxy retry
+                // Active initial probe (bounded by <=6.5s proxy race)
                 el.textContent = 'Prices: Updating live feed...';
                 el.classList.remove('stale');
             }
