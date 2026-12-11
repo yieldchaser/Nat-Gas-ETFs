@@ -47,6 +47,7 @@ function parseCvolCsv(text) {
         // trading days: counting them stretches every rolling window and forward horizon.
         const dow = dObj.getUTCDay();
         if (dow === 0 || dow === 6) continue;
+        const rawUnd = parseFloat(cols[8]);
         rows.push({
             date,
             ngvl:      parseFloat(cols[1]),
@@ -56,7 +57,7 @@ function parseCvolCsv(text) {
             skewRatio: parseFloat(cols[5]),
             atm:       parseFloat(cols[6]),
             convexity: parseFloat(cols[7]),
-            underlying:parseFloat(cols[8]),
+            underlying: (isFinite(rawUnd) && rawUnd > 0) ? rawUnd : null,
         });
     }
     return rows;
@@ -95,6 +96,9 @@ function attachTradeable(data, map) {
         const t = map ? map[data[i].date] : null;
         data[i].tpx = t && t.idx != null ? t.idx : null;
         data[i].fmpx = t && t.fm != null ? t.fm : null;
+        if ((data[i].underlying == null || data[i].underlying <= 0) && data[i].fmpx != null) {
+            data[i].underlying = data[i].fmpx;
+        }
         data[i].cpPe = t && t.cp != null ? t.cp : null;
         if (data[i].tpx != null) hits++;
     }

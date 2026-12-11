@@ -202,34 +202,45 @@ def main():
 
     out_rows = []
     fm_level = None
-    prev = None  # (und, idx, ngf)
-    for d, und in cvol:
+    prev = None  # (und_pos, idx, ngf)
+    clean_cvol = []
+    for d, raw_und in cvol:
+        nf_exact = ngf.get(d)
+        und = raw_und if (raw_und is not None and raw_und > 0) else (nf_exact if (nf_exact and nf_exact > 0) else None)
+        clean_cvol.append((d, und))
+
         idx = idx_at(d)
         nf = ngf_at(d)
         cp_val = cp_at(d)
         if fm_level is None:
-            fm_level = und
+            fm_level = und if und is not None else (nf if (nf and nf > 0) else 1.0)
         elif prev is not None:
             p_und, p_idx, p_ngf = prev
-            r_und = und / p_und - 1.0 if p_und else None
-            r_idx = idx / p_idx - 1.0 if (idx and p_idx) else None
-            r_ngf = nf / p_ngf - 1.0 if (nf and p_ngf) else None
+            r_und = (und / p_und - 1.0) if (und and p_und and und > 0 and p_und > 0) else None
+            r_idx = (idx / p_idx - 1.0) if (idx and p_idx) else None
+            r_ngf = (nf / p_ngf - 1.0) if (nf and p_ngf) else None
             if r_und is not None and r_idx is not None and r_ngf is not None:
                 r = median3(r_und, r_ngf, FRONT_BETA * r_idx)
             elif r_und is not None and r_idx is not None:
                 r = r_und if abs(r_und - FRONT_BETA * r_idx) < ROLL_TOLERANCE else FRONT_BETA * r_idx
+            elif r_ngf is not None and r_idx is not None:
+                r = r_ngf if abs(r_ngf - FRONT_BETA * r_idx) < ROLL_TOLERANCE else FRONT_BETA * r_idx
             elif r_und is not None:
                 r = r_und
+            elif r_ngf is not None:
+                r = r_ngf
             else:
                 r = 0.0
             fm_level *= 1.0 + r
         out_rows.append((d, idx, fm_level, cp_val))
         prev = (und, idx, nf)
 
-    # Re-anchor the roll-free front-month level so its last value equals the last raw underlying.
-    if out_rows and cvol:
-        scale = cvol[-1][1] / out_rows[-1][2] if out_rows[-1][2] else 1.0
-        out_rows = [(d, idx, fm * scale, cp) for d, idx, fm, cp in out_rows]
+    # Re-anchor the roll-free front-month level to the last strictly positive anchor (never 0.0).
+    if out_rows and clean_cvol:
+        anchor_idx = next((k for k in range(len(clean_cvol) - 1, -1, -1) if clean_cvol[k][1] and clean_cvol[k][1] > 0 and out_rows[k][2] > 0), None)
+        if anchor_idx is not None:
+            scale = clean_cvol[anchor_idx][1] / out_rows[anchor_idx][2]
+            out_rows = [(d, idx, fm * scale, cp) for d, idx, fm, cp in out_rows]
 
     for path in OUT_PATHS:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -247,16 +258,17 @@ def main():
     have_idx = [r for r in out_rows if r[1] is not None]
     print(f"build_cvol_tradeable: {len(out_rows)} rows ({len(have_idx)} with index level), "
           f"{out_rows[0][0]} -> {out_rows[-1][0]}")
-    if len(have_idx) > 1:
+    pos_unds = [u for _, u in clean_cvol if u is not None and u > 0]
+    if len(have_idx) > 1 and len(pos_unds) > 1:
         tot_idx = have_idx[-1][1] / have_idx[0][1] - 1.0
-        tot_raw = cvol[-1][1] / cvol[0][1] - 1.0
+        tot_raw = pos_unds[-1] / pos_unds[0] - 1.0
         print(f"  raw underlying total return {tot_raw:+.1%} | tradeable index {tot_idx:+.1%}")
 
-    # Settle sanity check: compare latest UNDERLYING with latest ng_history.json close
-    if cvol and ngf:
-        latest_cvol_date, latest_und = cvol[-1]
+    # Settle sanity check: compare latest positive UNDERLYING with latest ng_history.json close
+    if clean_cvol and ngf:
+        latest_cvol_date, latest_und = clean_cvol[-1]
         latest_ngf_close = ngf.get(latest_cvol_date)
-        if latest_ngf_close:
+        if latest_ngf_close and latest_und and latest_und > 0:
             try:
                 day_num = int(latest_cvol_date.split("-")[2])
             except Exception:

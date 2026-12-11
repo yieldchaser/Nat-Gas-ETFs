@@ -281,6 +281,49 @@ def to_trade_dates(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def _load_ng_history_closes() -> dict:
+    """Load NG=F daily settlement closes from data/ng_history.json as YYYY-MM-DD -> float."""
+    ng_path = Path(__file__).parent.parent / "data" / "ng_history.json"
+    if not ng_path.exists():
+        return {}
+    try:
+        bars = json.loads(ng_path.read_text(encoding="utf-8"))
+        return {
+            b["date"]: float(b["close"])
+            for b in bars
+            if b and b.get("date") and b.get("close") is not None and float(b["close"]) > 0
+        }
+    except Exception:
+        return {}
+
+
+def _sanitize_underlying(combined: pd.DataFrame, existing: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Replace missing or <= 0 UNDERLYING values with prior valid disk values or NG=F history closes."""
+    if "UNDERLYING" not in combined.columns:
+        return combined
+    bad_mask = combined["UNDERLYING"].isna() | (combined["UNDERLYING"] <= 0)
+    if not bad_mask.any():
+        return combined
+
+    ng_closes = _load_ng_history_closes()
+    fixed = combined.copy()
+    for ts in fixed.index[bad_mask]:
+        val = None
+        if existing is not None and ts in existing.index and "UNDERLYING" in existing.columns:
+            old_v = existing.loc[ts, "UNDERLYING"]
+            if pd.notna(old_v) and float(old_v) > 0:
+                val = float(old_v)
+        if val is None:
+            iso = ts.strftime("%Y-%m-%d")
+            if iso in ng_closes:
+                val = ng_closes[iso]
+        fixed.loc[ts, "UNDERLYING"] = val if val is not None else float("nan")
+
+    # Forward-fill any residual gap only as a last resort so UNDERLYING never hits 0.0
+    fixed["UNDERLYING"] = fixed["UNDERLYING"].ffill()
+    return fixed
+
+
 # ── STEP 5: INCREMENTAL UPDATE ────────────────────────────────────────────────
 def incremental_update(new_df: pd.DataFrame, csv_path: Path) -> tuple[pd.DataFrame, int]:
     """
@@ -308,10 +351,11 @@ def incremental_update(new_df: pd.DataFrame, csv_path: Path) -> tuple[pd.DataFra
         combined  = combined[~combined.index.duplicated(keep="last")]
         # Purge weekend rows written by the old UTC-date grouping.
         combined  = combined[combined.index.day_of_week < 5]
+        combined  = _sanitize_underlying(combined, existing)
         return combined, n_new
     else:
         csv_path.parent.mkdir(parents=True, exist_ok=True)
-        return new_df, len(new_df)
+        return _sanitize_underlying(new_df, None), len(new_df)
 
 
 def to_daily_settled(df: pd.DataFrame) -> pd.DataFrame:

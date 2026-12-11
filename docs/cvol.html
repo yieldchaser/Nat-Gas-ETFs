@@ -984,7 +984,7 @@ table.event-table { width: 100%; border-collapse: separate; border-spacing: 0; f
 <script src="js/config.js"></script>
 <script src="js/metrics.js"></script>
 <script src="js/vol-regime.js"></script>
-<script src="js/cvol.js?v=20261116b"></script>
+<script src="js/cvol.js?v=20261211d"></script>
 <script src="js/cvol-render.js?v=20261116b"></script>
 <script src="js/cvol-ui.js?v=20261116b"></script>
 <script>
@@ -1005,9 +1005,9 @@ table.event-table { width: 100%; border-collapse: separate; border-spacing: 0; f
                 function tryInjectNg(attempts) {
                     if (typeof CvolState !== 'undefined' && CvolState.data && CvolState.data.length >= 22) {
                         // Extract NG=F closes + dates from the CVOL underlying series
-                        const closes = CvolState.data.map(r => r.underlying).filter(v => v != null && !isNaN(v));
+                        const closes = CvolState.data.map(r => r.underlying).filter(v => v != null && !isNaN(v) && v > 0);
                         const dates  = CvolState.data
-                            .filter(r => r.underlying != null && !isNaN(r.underlying))
+                            .filter(r => r.underlying != null && !isNaN(r.underlying) && r.underlying > 0)
                             .map(r => r.date);
                         if (closes.length >= 22) {
                             const ngM = VolRegime.buildMetricsFromLive('NG=F', { closes, dates });
