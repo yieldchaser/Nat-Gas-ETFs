@@ -289,7 +289,8 @@ const App = {
             const quotesToCache = {};
 
             for (const [ticker, liveETF] of Object.entries(liveData.etfs)) {
-                if (!liveETF || !this.allMetrics[ticker]) continue;
+                const m = this.allMetrics[ticker];
+                if (!liveETF || !m) continue;
                 const livePrice = liveETF.regularMarketPrice;
                 if (livePrice == null) continue;
 
@@ -355,10 +356,15 @@ const App = {
                     }
 
                     if (prevClose && prevClose > 0) {
-                        this.allMetrics[ticker].current.prevClose = prevClose;
-                        this.allMetrics[ticker].current.changePct =
+                        m.current.prevClose = prevClose;
+                        m.current.changePct =
                             (currentForChange - prevClose) / prevClose * 100;
                     }
+                } else if (liveETF.previousClose != null && liveETF.previousClose > 0) {
+                    m.current.prevClose = liveETF.previousClose;
+                    m.current.changePct = (livePrice - liveETF.previousClose) / liveETF.previousClose * 100;
+                } else if (liveETF.changePct != null && isFinite(liveETF.changePct)) {
+                    m.current.changePct = liveETF.changePct;
                 }
                 // Volume update: use Yahoo's live intraday quote volume during regular hours,
                 // or sync final volume when a closed exchange (e.g. LSE) has a newer settled bar than m.history.
@@ -396,7 +402,6 @@ const App = {
                 }
 
                 // Client-side incremental live recalculations of RVOL, Z-score, and percentiles
-                const m = this.allMetrics[ticker];
                 const hist = (typeof Cards !== 'undefined' && Cards.settledHistory) ? Cards.settledHistory(ticker, m.history || []) : (m.history || []);
                 const liveVol = (typeof Cards !== 'undefined' && Cards.projectVolume) ? Cards.projectVolume(ticker, m.current.volume, m.current.volumeDate, m.current.volumeAt) : m.current.volume;
                 const liveDVol = (typeof Cards !== 'undefined' && Cards.projectVolume) ? Cards.projectVolume(ticker, m.current.dollarVolume, m.current.volumeDate, m.current.volumeAt) : m.current.dollarVolume;

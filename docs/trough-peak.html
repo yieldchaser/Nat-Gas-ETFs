@@ -14,7 +14,7 @@ html, body {
 }
 </style>
 <link rel="stylesheet" href="css/auth.css?v=20261123a">
-<script src="js/auth.js?v=20261211b"></script>
+<script src="js/auth.js?v=20261211d"></script>
 <script>if (typeof Auth !== 'undefined' && !Auth.requireAuth()) { document.documentElement.style.display = 'none'; throw new Error('Auth required'); }</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='50%' cy='60%' r='50%' fx='50%' fy='65%'><stop offset='0%' style='stop-color:%230033ff;stop-opacity:0.5' /><stop offset='100%' style='stop-color:%23001a4d;stop-opacity:0' /></radialGradient></defs><circle cx='50' cy='60' r='40' fill='url(%23g)' /><path d='M50 92 C30 92 18 75 18 52 C18 30 50 5 50 5 C50 5 82 30 82 52 C82 75 70 92 50 92 Z' fill='%230066ff' /><path d='M50 80 C40 80 32 68 32 50 C32 35 50 18 50 18 C50 18 68 35 68 50 C68 68 60 80 50 80 Z' fill='white' /></svg>">
 <link rel="stylesheet" href="css/styles.css?v=20261129g">
@@ -1627,11 +1627,11 @@ async function loadStaticData() {
 }
 
 // ── Live proxy fetch fallback ─────────────────────────────────────────────────
-async function fetchWithTimeout(url, ms = 12000) {
+async function fetchWithTimeout(url, ms = 12000, opts = {}) {
     const ctrl = new AbortController();
     const tid = setTimeout(() => ctrl.abort(), ms);
     try {
-        const r = await fetch(url, { signal: ctrl.signal });
+        const r = await fetch(url, { ...opts, signal: ctrl.signal });
         clearTimeout(tid);
         return r;
     } catch (e) { clearTimeout(tid); throw e; }
@@ -1648,6 +1648,19 @@ async function fetchProxyJson(url, ms = 12000) {
 }
 
 async function fetchUSDINRLive() {
+    try {
+        const tv = await fetchWithTimeout('https://scanner.tradingview.com/global/scan', 4500, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ symbols: { tickers: ['FX_IDC:USDINR'] }, columns: ['close'] })
+        });
+        if (tv.ok) {
+            const tvj = await tv.json();
+            const px = tvj?.data?.[0]?.d?.[0];
+            if (px != null && px > 0) return Number(px);
+        }
+    } catch (_) {}
+
     const sym = 'USDINR=X';
     const start = Math.floor(Date.now() / 1000) - 86400 * 10;
     const end = Math.floor(Date.now() / 1000);
@@ -1658,7 +1671,7 @@ async function fetchUSDINRLive() {
     for (const base of getUrls(sym)) {
         for (const proxy of PROXIES(base)) {
             try {
-                const j = await fetchProxyJson(proxy, 10000);
+                const j = await fetchProxyJson(proxy, 5000);
                 const res = j.chart.result[0];
                 const closes = res.indicators.adjclose?.[0]?.adjclose ?? res.indicators.quote[0].close;
                 if (closes && closes.length > 0) {

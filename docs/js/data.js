@@ -182,16 +182,16 @@ const DataService = {
         const sticky = this._stickyProxyId ? ordered.find(p => p.id === this._stickyProxyId) : null;
         if (sticky) {
             try {
-                return await this._tryProvider(sticky, ticker, yahooUrls, sticky.id === 'custom' ? 8000 : 6500);
+                return await this._tryProvider(sticky, ticker, yahooUrls, sticky.id === 'custom' ? 7000 : 4500);
             } catch (_) {}
         }
 
         const healthy = this._healthyProviders();
-        const pool = healthy.length > 0 ? healthy : ordered.slice(0, 2);
+        if (healthy.length === 0) return null;
         const raceAbort = new AbortController();
         try {
-            const winner = await Promise.any(pool.map(p =>
-                this._tryProvider(p, ticker, yahooUrls, p.id === 'custom' ? 8000 : 6500, raceAbort.signal)
+            const winner = await Promise.any(healthy.map(p =>
+                this._tryProvider(p, ticker, yahooUrls, p.id === 'custom' ? 7000 : 4500, raceAbort.signal)
             ));
             raceAbort.abort();
             return winner;
@@ -354,21 +354,174 @@ const DataService = {
         return { etfs: output, marketState: marketState };
     },
 
-    // Light overlay fetch: 5-day bars per ETF instead of 2 years (same response shape)
-    async fetchQuotesLight() {
-        return this.fetchAll(true);
+    // TradingView scanner ticker map (supports native browser CORS via Content-Type: text/plain)
+    TRADINGVIEW_TICKERS: {
+        'BOIL': 'AMEX:BOIL',
+        'KOLD': 'AMEX:KOLD',
+        'HNU.TO': 'TSX:HNU',
+        'HND.TO': 'TSX:HND',
+        '3NGL.L': 'LSE:3NGL',
+        '3NGS.L': 'LSE:3NGS',
+        'NG=F': 'NYMEX:NG1!'
     },
 
-    // Try to load pre-computed data from GitHub Actions pipeline
-    async fetchPrecomputed() {
+    _exchangeSessionMarketState(ticker) {
         try {
-            const url = (typeof CONFIG !== 'undefined' && CONFIG.dataUrl) ? CONFIG.dataUrl : 'data/pipeline_output.json';
-            const resp = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
+            const cfg = (typeof CONFIG !== 'undefined' && CONFIG.etfs && CONFIG.etfs[ticker]) || {};
+            if (typeof Cards !== 'undefined' && Cards.getExchangeSession) {
+                const sess = Cards.getExchangeSession(cfg.exchange, ticker);
+                if (sess && /open/.test(sess.cls)) return 'open';
+            }
+            if (typeof App !== 'undefined' && App.getMarketSessionInfo) {
+                const info = App.getMarketSessionInfo();
+                if (!ticker.endsWith('.L') && !ticker.endsWith('.TO')) {
+                    if (['open', 'pre_market', 'after_hours', 'overnight'].includes(info.status)) return info.status;
+                }
+            }
+        } catch (_) {}
+        return 'closed';
+    },
+
+    _formatExchangeDate(epochSec, ticker) {
+        const tz = (ticker && ticker.endsWith('.L')) ? 'Europe/London' : 'America/New_York';
+        try {
+            return new Intl.DateTimeFormat('en-CA', {
+                timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit'
+            }).format(new Date(epochSec * 1000));
+        } catch (_) {
+            return new Date(epochSec * 1000).toISOString().split('T')[0];
+        }
+    },
+
+    async fetchFromTradingView(tickers = null) {
+        const list = tickers || ((typeof CONFIG !== 'undefined' && CONFIG.etfs)
+            ? Object.keys(CONFIG.etfs)
+            : ['BOIL', 'KOLD', 'HNU.TO', 'HND.TO', '3NGL.L', '3NGS.L']);
+        const reverseMap = {};
+        const tvSymbols = [];
+        for (const t of list) {
+            const tvSym = this.TRADINGVIEW_TICKERS[t];
+            if (tvSym) {
+                tvSymbols.push(tvSym);
+                reverseMap[tvSym] = t;
+            }
+        }
+        if (tvSymbols.length === 0) return null;
+
+        try {
+            const resp = await this.fetchWithTimeout('https://scanner.tradingview.com/global/scan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify({
+                    symbols: { tickers: tvSymbols },
+                    columns: ['name', 'close', 'change', 'change_abs', 'volume', 'open', 'high', 'low', 'premarket_close', 'postmarket_close', 'time']
+                })
+            }, 5000);
             if (!resp.ok) return null;
-            return await resp.json();
-        } catch {
+            const json = await resp.json();
+            const rows = (json && Array.isArray(json.data)) ? json.data : [];
+            if (rows.length === 0) return null;
+
+            const output = {};
+            let marketState = 'closed';
+            const appStatus = (typeof App !== 'undefined' && App.getMarketSessionInfo) ? App.getMarketSessionInfo().status : 'closed';
+
+            for (const row of rows) {
+                const ticker = reverseMap[row.s];
+                const d = Array.isArray(row.d) ? row.d : null;
+                if (!ticker || !d || d[1] == null) continue;
+
+                const close = Number(d[1]);
+                const changePct = d[2] != null ? Number(d[2]) : null;
+                const changeAbs = d[3] != null ? Number(d[3]) : null;
+                const volume = d[4] != null ? Number(d[4]) : null;
+                const open = d[5] != null ? Number(d[5]) : close;
+                const high = d[6] != null ? Number(d[6]) : close;
+                const low = d[7] != null ? Number(d[7]) : close;
+                const preClose = d[8] != null ? Number(d[8]) : null;
+                const postClose = d[9] != null ? Number(d[9]) : null;
+                const barTime = d[10] != null ? Number(d[10]) : Math.floor(Date.now() / 1000);
+                const prevClose = (changeAbs != null && isFinite(close - changeAbs))
+                    ? (close - changeAbs)
+                    : ((changePct != null && (100 + changePct) !== 0) ? close / (1 + changePct / 100) : null);
+
+                const etfState = this._exchangeSessionMarketState(ticker);
+                if (etfState === 'open') marketState = 'open';
+                else if (etfState === 'pre_market' && marketState !== 'open') marketState = 'pre_market';
+                else if (etfState === 'after_hours' && marketState === 'closed') marketState = 'after_hours';
+
+                const isNyseArca = (ticker === 'BOIL' || ticker === 'KOLD');
+                let extPrice = null;
+                if (isNyseArca) {
+                    if (appStatus === 'pre_market') extPrice = preClose;
+                    else if (appStatus === 'after_hours') extPrice = postClose;
+                    else if (appStatus === 'overnight') extPrice = preClose != null ? preClose : postClose;
+                }
+
+                output[ticker] = {
+                    ticker: ticker,
+                    hasPrePostMarketData: isNyseArca,
+                    regularMarketPrice: close,
+                    regularMarketVolume: volume,
+                    fulldayPrice: extPrice,
+                    previousClose: prevClose,
+                    changePct: changePct,
+                    regularMarketTime: Math.floor(Date.now() / 1000),
+                    marketState: etfState,
+                    data: [{
+                        date: this._formatExchangeDate(barTime, ticker),
+                        timestamp: barTime,
+                        open: open,
+                        high: high,
+                        low: low,
+                        close: close,
+                        volume: volume
+                    }]
+                };
+            }
+
+            if (Object.keys(output).length === 0) return null;
+            return { etfs: output, marketState: marketState, source: 'tradingview' };
+        } catch (err) {
+            console.warn('TradingView direct quote feed failed:', err);
             return null;
         }
+    },
+
+    // Light overlay fetch: tries Yahoo proxy if healthy (<=4.5s), then fails over to zero-proxy TradingView CORS feed
+    async fetchQuotesLight() {
+        const hasCustom = Boolean(this._getCustomProxyBase());
+        if (hasCustom || this._stickyProxyId || this._healthyProviders().length > 0) {
+            const yahooRes = await this.fetchAll(true);
+            const hasAny = yahooRes && yahooRes.etfs && Object.values(yahooRes.etfs).some(Boolean);
+            if (hasAny) {
+                yahooRes.source = 'yahoo';
+                return yahooRes;
+            }
+        }
+
+        const tvRes = await this.fetchFromTradingView();
+        if (tvRes) {
+            this.cache = tvRes.etfs;
+            this.lastFetch = new Date();
+            return tvRes;
+        }
+        return { etfs: {}, marketState: 'closed', source: 'none' };
+    },
+
+    // Try pre-computed data from GitHub Pages, falling back to raw.githubusercontent.com if Pages lags
+    async fetchPrecomputed() {
+        const url = (typeof CONFIG !== 'undefined' && CONFIG.dataUrl) ? CONFIG.dataUrl : 'data/pipeline_output.json';
+        try {
+            const resp = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
+            if (resp.ok) return await resp.json();
+        } catch (_) {}
+        try {
+            const rawUrl = `https://raw.githubusercontent.com/yieldchaser/Nat-Gas-ETFs/main/docs/${url}?t=${Date.now()}`;
+            const rawResp = await fetch(rawUrl, { cache: 'no-store' });
+            if (rawResp.ok) return await rawResp.json();
+        } catch (_) {}
+        return null;
     },
 
     // Client-side cache persistence for resilient reloads

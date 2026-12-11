@@ -291,7 +291,7 @@
             // Dynamically load all scripts in strict sequential order
             const scripts = [
                 'js/config.js?v=20261207a',
-                'js/data.js?v=20261211a',
+                'js/data.js?v=20261211d',
                 'js/metrics.js?v=20261116a',
                 'js/charts.js?v=20261129g',
                 'js/cards.js?v=20261207a',
@@ -301,7 +301,7 @@
                 'js/volume-studies.js?v=20261117a',
                 'js/volume-profile.js?v=20261030a',
                 'js/tail-risk.js?v=20261031a',
-                'js/app.js?v=20261211a'
+                'js/app.js?v=20261211d'
             ];
 
             function loadNextScript(idx) {
