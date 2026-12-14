@@ -298,7 +298,7 @@ def _load_ng_history_closes() -> dict:
 
 
 def _sanitize_underlying(combined: pd.DataFrame, existing: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Replace missing or <= 0 UNDERLYING values with prior valid disk values or NG=F history closes."""
+    """Replace missing or <= 0 UNDERLYING values with NG=F closes first, then prior disk values."""
     if "UNDERLYING" not in combined.columns:
         return combined
     bad_mask = combined["UNDERLYING"].isna() | (combined["UNDERLYING"] <= 0)
@@ -308,15 +308,12 @@ def _sanitize_underlying(combined: pd.DataFrame, existing: pd.DataFrame | None =
     ng_closes = _load_ng_history_closes()
     fixed = combined.copy()
     for ts in fixed.index[bad_mask]:
-        val = None
-        if existing is not None and ts in existing.index and "UNDERLYING" in existing.columns:
+        iso = ts.strftime("%Y-%m-%d")
+        val = ng_closes.get(iso)
+        if val is None and existing is not None and ts in existing.index and "UNDERLYING" in existing.columns:
             old_v = existing.loc[ts, "UNDERLYING"]
             if pd.notna(old_v) and float(old_v) > 0:
                 val = float(old_v)
-        if val is None:
-            iso = ts.strftime("%Y-%m-%d")
-            if iso in ng_closes:
-                val = ng_closes[iso]
         fixed.loc[ts, "UNDERLYING"] = val if val is not None else float("nan")
 
     # Forward-fill any residual gap only as a last resort so UNDERLYING never hits 0.0
