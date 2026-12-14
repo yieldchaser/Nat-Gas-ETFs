@@ -301,17 +301,19 @@ def _sanitize_underlying(combined: pd.DataFrame, existing: pd.DataFrame | None =
     """Replace missing or <= 0 UNDERLYING values with NG=F closes first, then prior disk values."""
     if "UNDERLYING" not in combined.columns:
         return combined
-    bad_mask = combined["UNDERLYING"].isna() | (combined["UNDERLYING"] <= 0)
+    fixed = combined.copy()
+    fixed["UNDERLYING"] = pd.to_numeric(fixed["UNDERLYING"], errors="coerce").astype(float)
+    bad_mask = fixed["UNDERLYING"].isna() | (fixed["UNDERLYING"] <= 0)
     if not bad_mask.any():
-        return combined
+        return fixed
 
     ng_closes = _load_ng_history_closes()
-    fixed = combined.copy()
+    ex_dedup = existing[~existing.index.duplicated(keep="last")] if (existing is not None and not existing.empty) else None
     for ts in fixed.index[bad_mask]:
         iso = ts.strftime("%Y-%m-%d")
         val = ng_closes.get(iso)
-        if val is None and existing is not None and ts in existing.index and "UNDERLYING" in existing.columns:
-            old_v = existing.loc[ts, "UNDERLYING"]
+        if val is None and ex_dedup is not None and ts in ex_dedup.index and "UNDERLYING" in ex_dedup.columns:
+            old_v = ex_dedup.loc[ts, "UNDERLYING"]
             if pd.notna(old_v) and float(old_v) > 0:
                 val = float(old_v)
         fixed.loc[ts, "UNDERLYING"] = val if val is not None else float("nan")
