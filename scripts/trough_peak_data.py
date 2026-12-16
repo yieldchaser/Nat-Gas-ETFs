@@ -224,23 +224,44 @@ def fetch_ticker_data(ticker: str, known_splits: Dict[str, List[Tuple[str, float
                 return None
                 
             result = raw["chart"]["result"][0]
+            meta = result.get("meta", {})
             timestamps = result.get("timestamp", [])
             indicators = result.get("indicators", {})
             quote = indicators.get("quote", [{}])[0]
             
-            # Prefer adjclose (adjusted for splits/dividends)
+            # Prefer adjclose (adjusted for splits/dividends), falling back to raw close or meta.regularMarketPrice
             adj_indicators = indicators.get("adjclose", [{}])[0]
             adj_closes = adj_indicators.get("adjclose", [])
-            
-            # Fallback to standard close if adjclose is empty or missing
-            closes = adj_closes if adj_closes else quote.get("close", [])
+            raw_closes = quote.get("close", [])
             volumes = quote.get("volume", [])
+
+            reg_px = meta.get("regularMarketPrice")
+            reg_ts = meta.get("regularMarketTime")
+            reg_date_str = None
+            if reg_px is not None and float(reg_px) > 0 and reg_ts:
+                try:
+                    from zoneinfo import ZoneInfo
+                    ex_tz = ZoneInfo("Europe/London" if ticker.endswith(".L") else "America/New_York")
+                    reg_date_str = datetime.fromtimestamp(float(reg_ts), tz=timezone.utc).astimezone(ex_tz).strftime("%Y-%m-%d")
+                except Exception:
+                    reg_date_str = datetime.fromtimestamp(float(reg_ts), tz=timezone.utc).strftime("%Y-%m-%d")
 
             dates, prices, vols = [], [], []
             for i in range(len(timestamps)):
-                c = closes[i] if i < len(closes) else None
+                c = adj_closes[i] if i < len(adj_closes) else None
+                if (c is None or c <= 0) and i < len(raw_closes):
+                    c = raw_closes[i]
                 v = volumes[i] if i < len(volumes) else None
                 ts = timestamps[i]
+                if (c is None or c <= 0) and reg_date_str and v is not None and v > 0:
+                    try:
+                        from zoneinfo import ZoneInfo
+                        ex_tz = ZoneInfo("Europe/London" if ticker.endswith(".L") else "America/New_York")
+                        b_date = datetime.fromtimestamp(float(ts), tz=timezone.utc).astimezone(ex_tz).strftime("%Y-%m-%d")
+                    except Exception:
+                        b_date = datetime.fromtimestamp(float(ts), tz=timezone.utc).strftime("%Y-%m-%d")
+                    if b_date == reg_date_str:
+                        c = float(reg_px)
                 
                 # Cleaning/Forward-fill logic: if c is None, skip row
                 if c is None or c <= 0:

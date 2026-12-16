@@ -233,17 +233,27 @@ const DataService = {
             const quote = (result.indicators && result.indicators.quote && result.indicators.quote[0]) || {};
             const meta = result.meta || {};
 
+            const adjClose = (result.indicators && result.indicators.adjclose && result.indicators.adjclose[0] && result.indicators.adjclose[0].adjclose) || null;
+            const regDate = (meta.regularMarketTime && meta.regularMarketPrice != null)
+                ? this._formatExchangeDate(meta.regularMarketTime, ticker)
+                : null;
+
             const data = [];
             for (let i = 0; i < timestamps.length; i++) {
-                const close = quote.close ? quote.close[i] : null;
+                let close = quote.close ? quote.close[i] : null;
+                if (close == null && adjClose && adjClose[i] != null) close = adjClose[i];
                 const volume = quote.volume ? quote.volume[i] : null;
                 const open = quote.open ? quote.open[i] : null;
                 const high = quote.high ? quote.high[i] : null;
                 const low = quote.low ? quote.low[i] : null;
-                if (close == null || volume == null) continue;
                 const dUtc = new Date(timestamps[i] * 1000);
                 const dow = dUtc.getUTCDay();
                 if (dow === 0 || dow === 6) continue;
+                const barDate = this._formatExchangeDate(timestamps[i], ticker);
+                if (close == null && volume != null && volume > 0 && regDate && barDate === regDate) {
+                    close = meta.regularMarketPrice;
+                }
+                if (close == null || volume == null) continue;
                 data.push({
                     date: dUtc.toISOString().split('T')[0],
                     timestamp: timestamps[i],

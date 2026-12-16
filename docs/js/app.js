@@ -445,7 +445,8 @@ const App = {
                 const lastBar = m.sparkData.length > 0 ? m.sparkData[m.sparkData.length - 1] : null;
                 const priceMatchesSpark = lastBar && lastBar.close != null && Math.abs(livePrice - lastBar.close) / Math.max(lastBar.close, 1e-6) < 1e-3;
                 if (marketOpen || !lastBar || !priceMatchesSpark) {
-                    const barDate = marketOpen ? today : (session.priorClose?.dateStr || today);
+                    const newestSourceDate = allBars.length > 0 ? allBars[allBars.length - 1].date : null;
+                    const barDate = marketOpen ? today : (newestSourceDate || session.priorClose?.dateStr || today);
                     if (lastBar && lastBar.date === barDate) {
                         lastBar.close = livePrice;
                         lastBar.volume = m.current.volume;
@@ -652,13 +653,18 @@ const App = {
                 })
                 : [];
 
-            // If current snapshot is a newer session not yet in hist (e.g. 3NGL.L / 3NGS.L), append it to sparkData
+            // If current snapshot is a newer session not yet in hist (e.g. LSE open or Yahoo bar lag), append using the ticker's session date rather than raw UTC timestamp
             if (isSnapshotNewerSession && current.price != null && current.volume != null) {
-                const snapDate = (data.last_updated && typeof data.last_updated === 'string' && data.last_updated.length >= 10)
-                    ? data.last_updated.slice(0, 10)
-                    : (session.priorClose?.dateStr || session.dateStr);
+                const cfgEx = (typeof CONFIG !== 'undefined' && CONFIG.etfs && CONFIG.etfs[ticker]) ? CONFIG.etfs[ticker].exchange : null;
+                const exSess = (typeof Cards !== 'undefined' && Cards.getExchangeSession) ? Cards.getExchangeSession(cfgEx, ticker) : null;
+                const exOpen = Boolean(exSess && /open/.test(exSess.cls));
+                const snapDate = exOpen
+                    ? ((typeof Cards !== 'undefined' && Cards._sessionDate) ? Cards._sessionDate(ticker) : session.dateStr)
+                    : (ticker.endsWith('.L')
+                        ? ((data.last_updated && typeof data.last_updated === 'string' && data.last_updated.length >= 10) ? data.last_updated.slice(0, 10) : session.dateStr)
+                        : (session.priorClose?.dateStr || session.dateStr));
                 const lastSpark = sparkData.length > 0 ? sparkData[sparkData.length - 1] : null;
-                if (!lastSpark || lastSpark.date < snapDate) {
+                if (snapDate && (!lastSpark || lastSpark.date < snapDate)) {
                     sparkData.push({
                         date: snapDate,
                         open: current.price,
@@ -677,15 +683,16 @@ const App = {
 
             if (hasWarmCache && warmCache.quotes[ticker]) {
                 const wq = warmCache.quotes[ticker];
-                if (wq.price != null && wq.volume != null) {
+                const wDate = warmCache.dateStr || session.priorClose?.dateStr || session.dateStr;
+                if (wq.price != null && wq.volume != null && wDate) {
                     const lastBar = sparkData.length > 0 ? sparkData[sparkData.length - 1] : null;
-                    if (lastBar && lastBar.date === session.dateStr) {
+                    if (lastBar && lastBar.date === wDate && session.isMarketActive) {
                         lastBar.close = wq.price;
                         lastBar.volume = wq.volume;
                         lastBar.dollarVolume = wq.dollarVolume || (wq.price * wq.volume);
-                    } else if (!lastBar || lastBar.date < session.dateStr) {
+                    } else if (!lastBar || lastBar.date < wDate) {
                         sparkData.push({
-                            date: session.dateStr,
+                            date: wDate,
                             close: wq.price,
                             volume: wq.volume,
                             dollarVolume: wq.dollarVolume || (wq.price * wq.volume)

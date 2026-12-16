@@ -788,6 +788,7 @@ def _yahoo_fetch_one(
             meta = result.get("meta", {})
             timestamps = result["timestamp"]
             quote = result["indicators"]["quote"][0]
+            adj_list = (result["indicators"].get("adjclose") or [{}])[0].get("adjclose")
 
             dates = [datetime.fromtimestamp(ts, timezone.utc).replace(tzinfo=None) for ts in timestamps]
             df = pd.DataFrame({
@@ -795,8 +796,33 @@ def _yahoo_fetch_one(
                 "high": quote.get("high"),
                 "low": quote.get("low"),
                 "close": quote.get("close"),
+                "adjclose": adj_list if adj_list is not None else [None] * len(timestamps),
                 "volume": quote.get("volume"),
             }, index=pd.DatetimeIndex(dates))
+
+            # Fill close from adjclose if Yahoo omitted close on a valid bar
+            miss_close = df["close"].isna() & df["adjclose"].notna()
+            if miss_close.any():
+                df.loc[miss_close, "close"] = df.loc[miss_close, "adjclose"]
+
+            # Yahoo occasionally omits close/adjclose on the latest settled bar while
+            # meta.regularMarketPrice and meta.regularMarketTime hold that exact close.
+            reg_px = meta.get("regularMarketPrice")
+            reg_ts = meta.get("regularMarketTime")
+            if reg_px is not None and float(reg_px) > 0 and reg_ts:
+                try:
+                    from zoneinfo import ZoneInfo
+                    ex_tz = ZoneInfo("Europe/London" if ticker.endswith(".L") else "America/New_York")
+                    reg_date = datetime.fromtimestamp(float(reg_ts), timezone.utc).astimezone(ex_tz).date()
+                    bar_dates = df.index.tz_localize("UTC").tz_convert(ex_tz).date
+                except Exception:
+                    reg_date = datetime.fromtimestamp(float(reg_ts), timezone.utc).date()
+                    bar_dates = df.index.date
+                recover = df["close"].isna() & df["volume"].notna() & (df["volume"].astype(float) > 0) & (bar_dates == reg_date)
+                if recover.any():
+                    df.loc[recover, "close"] = float(reg_px)
+
+            df = df.drop(columns=["adjclose"])
 
             # Drop rows with missing close or volume
             df = df.dropna(subset=["close", "volume"])
