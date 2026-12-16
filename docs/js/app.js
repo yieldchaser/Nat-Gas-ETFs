@@ -444,9 +444,9 @@ const App = {
                 }
                 const lastBar = m.sparkData.length > 0 ? m.sparkData[m.sparkData.length - 1] : null;
                 const priceMatchesSpark = lastBar && lastBar.close != null && Math.abs(livePrice - lastBar.close) / Math.max(lastBar.close, 1e-6) < 1e-3;
+                const newestSourceDate = allBars.length > 0 ? allBars[allBars.length - 1].date : null;
+                const barDate = marketOpen ? today : (newestSourceDate || session.priorClose?.dateStr || today);
                 if (marketOpen || !lastBar || !priceMatchesSpark) {
-                    const newestSourceDate = allBars.length > 0 ? allBars[allBars.length - 1].date : null;
-                    const barDate = marketOpen ? today : (newestSourceDate || session.priorClose?.dateStr || today);
                     if (lastBar && lastBar.date === barDate) {
                         lastBar.close = livePrice;
                         lastBar.volume = m.current.volume;
@@ -474,6 +474,7 @@ const App = {
                     extendedPrice: m.current.extendedPrice ?? null,
                     extendedChangePct: m.current.extendedChangePct ?? null,
                     extendedSession: m.current.extendedSession ?? null,
+                    barDate: barDate,
                     regularMarketTime: m.current.regularMarketTime,
                     marketState: m.current.marketState,
                     etTimeStr: session.etTimeStr,
@@ -683,7 +684,7 @@ const App = {
 
             if (hasWarmCache && warmCache.quotes[ticker]) {
                 const wq = warmCache.quotes[ticker];
-                const wDate = warmCache.dateStr || session.priorClose?.dateStr || session.dateStr;
+                const wDate = wq.barDate || (session.isMarketActive ? (warmCache.dateStr || session.dateStr) : (session.priorClose?.dateStr || session.dateStr));
                 if (wq.price != null && wq.volume != null && wDate) {
                     const lastBar = sparkData.length > 0 ? sparkData[sparkData.length - 1] : null;
                     if (lastBar && lastBar.date === wDate && session.isMarketActive) {

@@ -564,6 +564,7 @@ const DataService = {
                     extendedPrice: q.extendedPrice != null ? Number(q.extendedPrice) : null,
                     extendedChangePct: q.extendedChangePct != null ? Number(q.extendedChangePct) : null,
                     extendedSession: q.extendedSession || null,
+                    barDate: q.barDate || null,
                     regularMarketTime: q.regularMarketTime || null,
                     marketState: q.marketState || 'open',
                     etTimeStr: q.etTimeStr || etTimeStr,

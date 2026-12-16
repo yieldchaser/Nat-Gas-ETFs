@@ -822,6 +822,21 @@ def _yahoo_fetch_one(
                 if recover.any():
                     df.loc[recover, "close"] = float(reg_px)
 
+            # Fallback to prior settled dashboard_data.json close if Yahoo omits close on an older bar
+            if df["close"].isna().any():
+                dash_path = Path(__file__).parent.parent / "data" / "dashboard_data.json"
+                if dash_path.exists():
+                    try:
+                        prev_hist = json.loads(dash_path.read_text(encoding="utf-8")).get("etfs", {}).get(ticker, {}).get("history", [])
+                        prev_map = {h["date"]: float(h["close"]) for h in prev_hist if h and h.get("date") and h.get("close") is not None and float(h["close"]) > 0}
+                        still_miss = df["close"].isna() & df["volume"].notna() & (df["volume"].astype(float) > 0)
+                        for idx_ts in df.index[still_miss]:
+                            ds = idx_ts.strftime("%Y-%m-%d")
+                            if ds in prev_map:
+                                df.loc[idx_ts, "close"] = prev_map[ds]
+                    except Exception:
+                        pass
+
             df = df.drop(columns=["adjclose"])
 
             # Drop rows with missing close or volume
