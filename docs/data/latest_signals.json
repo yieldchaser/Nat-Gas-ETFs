@@ -1,7 +1,131 @@
 {
-  "last_updated": "2026-12-17T11:57:09.823138+00:00",
-  "market_status": "pre_market",
-  "signals": [],
+  "last_updated": "2026-12-17T16:30:48.293464+00:00",
+  "market_status": "open",
+  "signals": [
+    {
+      "type": "vcvi_warning",
+      "side": "long",
+      "message": "VCVI (5d) = 71.9 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:46.280974+00:00",
+      "ticker": "BOIL"
+    },
+    {
+      "type": "cvi_critical",
+      "side": "long",
+      "message": "CVI (5d) = 100.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:46.280974+00:00",
+      "ticker": "BOIL"
+    },
+    {
+      "type": "cvi_warning",
+      "side": "long",
+      "message": "CVI (10d) = 69.1 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:46.280974+00:00",
+      "ticker": "BOIL"
+    },
+    {
+      "type": "vcvi_critical",
+      "side": "long",
+      "message": "VCVI (5d) = 82.7 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "vcvi_critical",
+      "side": "long",
+      "message": "VCVI (10d) = 73.5 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "vcvi_warning",
+      "side": "long",
+      "message": "VCVI (21d) = 63.2 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "vcvi_warning",
+      "side": "long",
+      "message": "VCVI (63d) = 65.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "vcvi_warning",
+      "side": "long",
+      "message": "VCVI (126d) = 70.6 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "vcvi_critical",
+      "side": "long",
+      "message": "VCVI (252d) = 76.2 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "cvi_critical",
+      "side": "long",
+      "message": "CVI (5d) = 100.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "cvi_critical",
+      "side": "long",
+      "message": "CVI (10d) = 88.9 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "cvi_warning",
+      "side": "long",
+      "message": "CVI (21d) = 76.5 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "cvi_warning",
+      "side": "long",
+      "message": "CVI (63d) = 78.6 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "cvi_critical",
+      "side": "long",
+      "message": "CVI (126d) = 85.4 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "cvi_critical",
+      "side": "long",
+      "message": "CVI (252d) = 92.2 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "vps_elevated",
+      "message": "VPS = 62.0 \u2014 elevated volume pressure",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "mwca_alarm",
+      "message": "Volume percentile > 90th across ALL windows simultaneously",
+      "timestamp": "2026-12-17T16:30:47.047933+00:00",
+      "ticker": "3NGL.L"
+    },
+    {
+      "type": "high_vol_regime",
+      "message": "Vol regime 80th pct \u2014 high-volatility environment; volume spikes are less anomalous",
+      "timestamp": "2026-12-17T16:30:47.415717+00:00",
+      "ticker": "KOLD"
+    }
+  ],
   "pair_status": {
     "BOIL_KOLD": "quiet",
     "HNU.TO_HND.TO": "quiet",
@@ -9,52 +133,52 @@
   },
   "etf_summary": {
     "BOIL": {
-      "price": 18.86,
-      "change_pct": -4.069,
-      "vps": 8.167416,
+      "price": 17.925,
+      "change_pct": -4.958,
+      "vps": 27.275688,
       "mwca": false,
-      "vol_regime_pct": 77.689243,
-      "hv_term_structure": 1.102819
+      "vol_regime_pct": 78.087649,
+      "hv_term_structure": 1.018923
     },
     "HNU.TO": {
-      "price": 7.82,
-      "change_pct": -1.263,
-      "vps": 22.002389,
+      "price": 6.82,
+      "change_pct": -12.788,
+      "vps": 17.274331,
       "mwca": false,
-      "vol_regime_pct": 76.89243,
-      "hv_term_structure": 1.03612
+      "vol_regime_pct": 78.884462,
+      "hv_term_structure": 1.170156
     },
     "3NGL.L": {
-      "price": 0.4674,
-      "change_pct": -6.2105,
-      "vps": 16.409161,
-      "mwca": false,
-      "vol_regime_pct": 62.948207,
-      "hv_term_structure": 0.86258
+      "price": 0.4405,
+      "change_pct": -11.6083,
+      "vps": 61.979445,
+      "mwca": true,
+      "vol_regime_pct": 67.330677,
+      "hv_term_structure": 0.976904
     },
     "KOLD": {
-      "price": 25.78,
-      "change_pct": 4.162,
-      "vps": 19.358672,
+      "price": 27.09,
+      "change_pct": 5.081,
+      "vps": 6.750717,
       "mwca": false,
-      "vol_regime_pct": 78.486056,
-      "hv_term_structure": 1.117476
+      "vol_regime_pct": 80.079681,
+      "hv_term_structure": 1.039032
     },
     "HND.TO": {
-      "price": 20.41,
-      "change_pct": 1.14,
-      "vps": 12.331571,
+      "price": 23.07,
+      "change_pct": 13.039,
+      "vps": 22.562949,
       "mwca": false,
-      "vol_regime_pct": 77.290837,
-      "hv_term_structure": 1.06996
+      "vol_regime_pct": 78.087649,
+      "hv_term_structure": 1.15972
     },
     "3NGS.L": {
-      "price": 18.34,
-      "change_pct": 6.073,
-      "vps": 12.210813,
+      "price": 19.39,
+      "change_pct": 12.146,
+      "vps": 55.690989,
       "mwca": false,
-      "vol_regime_pct": 63.74502,
-      "hv_term_structure": 0.824816
+      "vol_regime_pct": 66.533865,
+      "hv_term_structure": 0.93246
     }
   }
 }
