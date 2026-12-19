@@ -810,19 +810,34 @@ const Signals = {
                 yearSel.innerHTML = years.slice().reverse().map(y => '<option value="' + y + '">' + y + '</option>').join('');
                 yearSel._heatYears = key;
             }
-            const mid = visibleSlice.length ? visibleSlice[Math.floor(visibleSlice.length / 2)].date : null;
-            if (mid) yearSel.value = mid.slice(0, 4);
+            const jump = (window.App && window.App._heatJump && window.App._heatJump.offset === offset)
+                ? window.App._heatJump
+                : null;
+            let dispYear = null;
+            let dispMonth = null;
+            if (jump && jump.y && jump.mo && years.indexOf(jump.y) !== -1) {
+                dispYear = jump.y;
+                dispMonth = jump.mo;
+            } else if (visibleSlice.length) {
+                const anchor = offset === 0
+                    ? visibleSlice[visibleSlice.length - 1].date
+                    : (offset === maxShift
+                        ? visibleSlice[0].date
+                        : visibleSlice[Math.floor(visibleSlice.length / 2)].date);
+                dispYear = anchor.slice(0, 4);
+                dispMonth = anchor.slice(5, 7);
+            }
+            if (dispYear) yearSel.value = dispYear;
             const monthSel = document.getElementById('heat-month');
-            if (monthSel && mid) {
+            if (monthSel && dispYear && dispMonth) {
                 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                const y = mid.slice(0, 4);
-                const months = Array.from(new Set(series.filter(r => r.date.slice(0, 4) === y).map(r => r.date.slice(5, 7)))).sort();
-                const mkey = y + ':' + months.join(',');
+                const months = Array.from(new Set(series.filter(r => r.date.slice(0, 4) === dispYear).map(r => r.date.slice(5, 7)))).sort();
+                const mkey = dispYear + ':' + months.join(',');
                 if (monthSel._heatMonths !== mkey) {
                     monthSel.innerHTML = months.map(m => '<option value="' + m + '">' + MON[parseInt(m, 10) - 1] + '</option>').join('');
                     monthSel._heatMonths = mkey;
                 }
-                monthSel.value = mid.slice(5, 7);
+                monthSel.value = months.indexOf(dispMonth) !== -1 ? dispMonth : months[months.length - 1];
             }
         }
 

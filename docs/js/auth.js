@@ -297,11 +297,11 @@
                 'js/cards.js?v=20261207a',
                 'js/cycle-engine.js?v=20261116a',
                 'js/alert-engine.js?v=20261207a',
-                'js/signals.js?v=20261129g',
+                'js/signals.js?v=20261219a',
                 'js/volume-studies.js?v=20261117a',
                 'js/volume-profile.js?v=20261030a',
                 'js/tail-risk.js?v=20261031a',
-                'js/app.js?v=20261216b'
+                'js/app.js?v=20261219a'
             ];
 
             function loadNextScript(idx) {

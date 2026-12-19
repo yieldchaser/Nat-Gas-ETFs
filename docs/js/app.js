@@ -67,8 +67,8 @@ const App = {
         
         const hp = document.getElementById('heat-prev');
         const hn = document.getElementById('heat-next');
-        if (hp) hp.addEventListener('click', () => { this.heatOffset += (this.heatDays || 90); this.renderHeatCalendarOnly(); });
-        if (hn) hn.addEventListener('click', () => { this.heatOffset = Math.max(0, this.heatOffset - (this.heatDays || 90)); this.renderHeatCalendarOnly(); });
+        if (hp) hp.addEventListener('click', () => { this._heatJump = null; this.heatOffset += (this.heatDays || 90); this.renderHeatCalendarOnly(); });
+        if (hn) hn.addEventListener('click', () => { this._heatJump = null; this.heatOffset = Math.max(0, this.heatOffset - (this.heatDays || 90)); this.renderHeatCalendarOnly(); });
 
         // Heat Map Side Selector
         const sideGroup = document.getElementById('heat-side-group');
@@ -103,8 +103,10 @@ const App = {
             const mo = byMonth[want] ? want : months.reduce((best, m) => Math.abs(+m - +want) < Math.abs(+best - +want) ? m : best, months[0]);
             const idx = byMonth[mo];
             const target = idx[Math.floor(idx.length / 2)];
-            // End the window so the chosen month sits in its middle (clamped at both ends)
+            // End the window so the chosen month sits in its middle (clamped at both ends).
+            // Remember the user's explicit selection so clamped edge months (e.g. Nov/Dec) do not snap back to the midpoint.
             this.heatOffset = Math.min(Math.max(0, L - d), Math.max(0, L - 1 - (target + Math.floor(d / 2))));
+            this._heatJump = { y, mo, offset: this.heatOffset };
             this.renderHeatCalendarOnly();
         };
         if (yearSel) yearSel.addEventListener('change', jumpTo);
@@ -120,6 +122,7 @@ const App = {
                 btn.classList.add('active');
                 this.heatDays = parseInt(btn.getAttribute('data-days'), 10) || 90;
                 this.heatOffset = 0;
+                this._heatJump = null;
                 this.renderHeatCalendarOnly();
             });
         }
