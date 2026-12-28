@@ -1,10 +1,10 @@
 {
-  "last_updated": "2026-12-28T20:48:48.300254+00:00",
-  "market_status": "open",
+  "last_updated": "2026-12-28T23:17:59.284160+00:00",
+  "market_status": "after_hours",
   "ng_price_context": {
-    "price": 2.75,
-    "seasonal_zscore": -0.78,
-    "percentile_2yr": 6.7,
+    "price": 2.766,
+    "seasonal_zscore": -0.75,
+    "percentile_2yr": 7.3,
     "tier": "seasonal_mid",
     "gate_short": false,
     "gate_long": false,
@@ -12,8 +12,8 @@
     "seasonal_note": "vs 227 winter-month obs (gMean=$3.40, std_log=0.272)",
     "season": "winter",
     "month": 12,
-    "ng_hv_21d": 97.474927,
-    "ng_hv_pct": 91.7,
+    "ng_hv_21d": 95.856414,
+    "ng_hv_pct": 90.1,
     "regime": "extreme"
   },
   "etfs": {
@@ -22,34 +22,34 @@
       "pair": "KOLD",
       "name": "ProShares Ultra Bloomberg Natural Gas",
       "current": {
-        "price": 15.612,
-        "volume": 17057857,
-        "change_pct": -11.844,
-        "dollar_volume": 266307263.484,
-        "extended_price": null,
-        "extended_change_pct": null,
-        "extended_session": null
+        "price": 15.71,
+        "volume": 17575766,
+        "change_pct": -11.293,
+        "dollar_volume": 276115283.86,
+        "extended_price": 15.72,
+        "extended_change_pct": 0.0637,
+        "extended_session": "after_hours"
       },
       "rvol": {
-        "5d": 2.736608,
-        "10d": 3.127859,
-        "21d": 2.719398,
-        "63d": 2.583021,
-        "126d": 2.919739,
-        "252d": 2.893594
+        "5d": 2.773606,
+        "10d": 3.192508,
+        "21d": 2.79099,
+        "63d": 2.658138,
+        "126d": 3.006273,
+        "252d": 2.98041
       },
       "z_score": {
-        "5d": 1.756554,
-        "10d": 2.666383,
-        "21d": 3.043534,
-        "63d": 4.181794,
-        "126d": 4.220728,
-        "252d": 3.960902
+        "5d": 1.758833,
+        "10d": 2.678816,
+        "21d": 3.112701,
+        "63d": 4.324218,
+        "126d": 4.384666,
+        "252d": 4.131702
       },
       "vroc": {
-        "5d": 231.490866,
-        "10d": 288.543962,
-        "21d": 142.657577
+        "5d": 241.55556,
+        "10d": 300.340896,
+        "21d": 150.025122
       },
       "vol_percentile": {
         "5d": 100.0,
@@ -76,24 +76,24 @@
         "252d": 99.601594
       },
       "vcvi": {
-        "5d": 78.286853,
-        "10d": 78.286853,
-        "21d": 78.286853,
-        "63d": 78.286853,
-        "126d": 77.660558,
-        "252d": 77.974953
+        "5d": 79.482072,
+        "10d": 79.482072,
+        "21d": 79.482072,
+        "63d": 79.482072,
+        "126d": 78.846215,
+        "252d": 79.165411
       },
       "volatility": {
         "hv": {
-          "10d": 78.598903,
-          "21d": 97.898547,
-          "63d": 86.842718,
-          "252d": 116.659158
+          "10d": 76.480066,
+          "21d": 96.976203,
+          "63d": 86.496094,
+          "252d": 116.595304
         },
-        "vol_regime_pct": 71.713147,
-        "hv_term_structure": 0.905072,
-        "atr14_pct": 7.992937,
-        "vov21": 22.041071
+        "vol_regime_pct": 70.517928,
+        "hv_term_structure": 0.884203,
+        "atr14_pct": 7.943077,
+        "vov21": 22.17264
       },
       "historical_echoes": {
         "count": 183,
@@ -142,7 +142,7 @@
           },
           "126d": {
             "median": -30.830819,
-            "mean": -20.718667,
+            "mean": -20.716537,
             "win_rate": 21.264368,
             "best": 200.0,
             "worst": -94.631547,
@@ -203,7 +203,7 @@
               },
               "126d": {
                 "median": -29.594008,
-                "mean": -15.314721,
+                "mean": -15.311996,
                 "win_rate": 22.794118,
                 "best": 200.0,
                 "worst": -76.019745,
@@ -799,11 +799,11 @@
         "events": [
           {
             "date": "2026-12-28",
-            "vcvi": 78.286853,
-            "daily_move_pct": -11.846407,
-            "atr_ratio": 1.482109,
+            "vcvi": 79.482072,
+            "daily_move_pct": -11.29305,
+            "atr_ratio": 1.421747,
             "breadth_count": 6,
-            "price": 15.612,
+            "price": 15.71,
             "season": "winter",
             "seasonality_weight": 1.3,
             "fwd": {
@@ -1105,33 +1105,33 @@
       },
       "decay": {
         "annual_rate": 0.35,
-        "adj_price_pct": 0.0,
-        "adj_vcvi_21d": 78.286853,
+        "adj_price_pct": 4.761905,
+        "adj_vcvi_21d": 75.697211,
         "correction_active": true
       },
       "seasonality": {
         "month": 12,
         "season": "winter",
         "weight": 1.3,
-        "adj_vcvi_21d": 101.772909
+        "adj_vcvi_21d": 103.326694
       },
       "sharp_spike": false,
       "fast_signal": null,
-      "vps": 79.870984,
+      "vps": 81.003473,
       "mwca": true,
-      "rolling_correlation": -0.310886,
+      "rolling_correlation": -0.309339,
       "moving_averages": {
         "price": {
-          "10d": 18.0552,
-          "21d": 18.130571,
-          "50d": 18.12864,
-          "200d": 23.20241
+          "10d": 18.065,
+          "21d": 18.135238,
+          "50d": 18.1306,
+          "200d": 23.2029
         },
         "volume": {
-          "10d": 5453525.7,
-          "21d": 6272659.857143,
-          "50d": 6534689.14,
-          "200d": 5409537.285
+          "10d": 5505316.6,
+          "21d": 6297322.190476,
+          "50d": 6545047.32,
+          "200d": 5412126.83
         }
       },
       "history": [
@@ -31756,109 +31756,109 @@
           "open": 15.81,
           "high": 15.975,
           "low": 15.2,
-          "close": 15.612,
-          "volume": 17057857
+          "close": 15.71,
+          "volume": 17575766
         }
       ],
       "alerts": [
         {
           "type": "vcvi_critical",
           "side": "long",
-          "message": "VCVI (5d) = 78.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "message": "VCVI (5d) = 79.5 \u2014 long-side capitulation stress (long ETF exhaustion)",
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "vcvi_critical",
           "side": "long",
-          "message": "VCVI (10d) = 78.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "message": "VCVI (10d) = 79.5 \u2014 long-side capitulation stress (long ETF exhaustion)",
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "vcvi_critical",
           "side": "long",
-          "message": "VCVI (21d) = 78.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "message": "VCVI (21d) = 79.5 \u2014 long-side capitulation stress (long ETF exhaustion)",
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "vcvi_critical",
           "side": "long",
-          "message": "VCVI (63d) = 78.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "message": "VCVI (63d) = 79.5 \u2014 long-side capitulation stress (long ETF exhaustion)",
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "vcvi_critical",
           "side": "long",
-          "message": "VCVI (126d) = 77.7 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "message": "VCVI (126d) = 78.8 \u2014 long-side capitulation stress (long ETF exhaustion)",
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "vcvi_critical",
           "side": "long",
-          "message": "VCVI (252d) = 78.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "message": "VCVI (252d) = 79.2 \u2014 long-side capitulation stress (long ETF exhaustion)",
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "cvi_critical",
           "side": "long",
           "message": "CVI (5d) = 100.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "cvi_critical",
           "side": "long",
           "message": "CVI (10d) = 100.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "cvi_critical",
           "side": "long",
           "message": "CVI (21d) = 100.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "cvi_critical",
           "side": "long",
           "message": "CVI (63d) = 100.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "cvi_critical",
           "side": "long",
           "message": "CVI (126d) = 99.2 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "cvi_critical",
           "side": "long",
           "message": "CVI (252d) = 99.6 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
-          "type": "vps_elevated",
-          "message": "VPS = 79.9 \u2014 elevated volume pressure",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "type": "vps_critical",
+          "message": "VPS = 81.0 \u2014 extreme volume pressure",
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         },
         {
           "type": "mwca_alarm",
           "message": "Volume percentile > 90th across ALL windows simultaneously",
-          "timestamp": "2026-12-28T20:48:46.430670+00:00"
+          "timestamp": "2026-12-28T23:17:56.588755+00:00"
         }
       ],
       "dv_rvol": {
-        "5d": 2.582764,
-        "10d": 2.796267,
-        "21d": 2.383373,
-        "63d": 2.159607,
-        "126d": 2.302439,
-        "252d": 1.58922
+        "5d": 2.627892,
+        "10d": 2.869699,
+        "21d": 2.460865,
+        "63d": 2.236322,
+        "126d": 2.385632,
+        "252d": 1.647368
       },
       "dv_zscore": {
-        "5d": 1.747076,
-        "10d": 2.58183,
-        "21d": 2.702513,
-        "63d": 3.200324,
-        "126d": 2.739277,
-        "252d": 0.721155
+        "5d": 1.750702,
+        "10d": 2.603993,
+        "21d": 2.799773,
+        "63d": 3.377024,
+        "126d": 2.904514,
+        "252d": 0.792336
       },
       "dv_percentile": {
         "5d": 100.0,
@@ -31866,23 +31866,23 @@
         "21d": 100.0,
         "63d": 100.0,
         "126d": 99.2,
-        "252d": 88.844622
+        "252d": 90.039841
       },
       "dv_vroc": {
-        "5d": 196.575091,
-        "10d": 189.26794,
-        "21d": 100.336871
+        "5d": 207.497858,
+        "10d": 199.921588,
+        "21d": 107.715215
       },
       "dvcvi": {
-        "5d": 78.286853,
-        "10d": 78.286853,
-        "21d": 78.286853,
-        "63d": 78.286853,
-        "126d": 77.660558,
-        "252d": 69.553659
+        "5d": 79.482072,
+        "10d": 79.482072,
+        "21d": 79.482072,
+        "63d": 79.482072,
+        "126d": 78.846215,
+        "252d": 71.565531
       },
-      "dv_vps": 75.239617,
-      "vdds": 0.591189
+      "dv_vps": 76.900867,
+      "vdds": 0.608662
     },
     "HNU.TO": {
       "side": "long",
@@ -71278,13 +71278,13 @@
           "type": "vcvi_warning",
           "side": "long",
           "message": "VCVI (252d) = 61.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.805090+00:00"
+          "timestamp": "2026-12-28T23:17:57.153337+00:00"
         },
         {
           "type": "cvi_warning",
           "side": "long",
           "message": "CVI (252d) = 67.7 \u2014 long-side capitulation stress (long ETF exhaustion)",
-          "timestamp": "2026-12-28T20:48:46.805090+00:00"
+          "timestamp": "2026-12-28T23:17:57.153337+00:00"
         }
       ],
       "dv_rvol": {
@@ -100766,78 +100766,78 @@
       "pair": "BOIL",
       "name": "ProShares UltraShort Bloomberg Natural Gas",
       "current": {
-        "price": 30.566,
-        "volume": 2511213,
-        "change_pct": 12.622,
-        "dollar_volume": 76757736.558,
-        "extended_price": null,
-        "extended_change_pct": null,
-        "extended_session": null
+        "price": 30.32,
+        "volume": 2611155,
+        "change_pct": 11.717,
+        "dollar_volume": 79170219.6,
+        "extended_price": 30.69,
+        "extended_change_pct": 1.2203,
+        "extended_session": "after_hours"
       },
       "rvol": {
-        "5d": 1.916192,
-        "10d": 1.377599,
-        "21d": 0.951045,
-        "63d": 0.858003,
-        "126d": 0.906667,
-        "252d": 0.505789
+        "5d": 1.96252,
+        "10d": 1.424614,
+        "21d": 0.987116,
+        "63d": 0.891667,
+        "126d": 0.942481,
+        "252d": 0.525877
       },
       "z_score": {
-        "5d": 1.704672,
-        "10d": 0.741392,
-        "21d": -0.094412,
-        "63d": -0.313394,
-        "126d": -0.194331,
-        "252d": -0.39555
+        "5d": 1.714228,
+        "10d": 0.830467,
+        "21d": -0.024897,
+        "63d": -0.239306,
+        "126d": -0.119807,
+        "252d": -0.379512
       },
       "vroc": {
-        "5d": 39.473091,
-        "10d": -29.005626,
-        "21d": -41.225179
+        "5d": 45.023882,
+        "10d": -26.180171,
+        "21d": -38.886041
       },
       "vol_percentile": {
         "5d": 100.0,
         "10d": 88.888889,
         "21d": 60.0,
-        "63d": 45.16129,
-        "126d": 55.2,
-        "252d": 33.864542
+        "63d": 46.774194,
+        "126d": 57.6,
+        "252d": 35.458167
       },
       "price_percentile": {
         "5d": 100.0,
         "10d": 100.0,
         "21d": 95.0,
-        "63d": 82.258065,
-        "126d": 83.2,
-        "252d": 85.657371
+        "63d": 79.032258,
+        "126d": 80.8,
+        "252d": 84.462151
       },
       "cvi": {
         "5d": 0.0,
         "10d": 0.0,
         "21d": 3.0,
-        "63d": 8.012487,
-        "126d": 9.2736,
-        "252d": 4.857066
+        "63d": 9.807492,
+        "126d": 11.0592,
+        "252d": 5.509436
       },
       "vcvi": {
         "5d": 0.0,
         "10d": 0.0,
-        "21d": 2.324701,
-        "63d": 6.208879,
-        "126d": 7.186116,
-        "252d": 3.763742
+        "21d": 2.360558,
+        "63d": 7.71705,
+        "126d": 8.70196,
+        "252d": 4.335114
       },
       "volatility": {
         "hv": {
-          "10d": 75.620996,
-          "21d": 98.199013,
-          "63d": 87.296977,
-          "252d": 109.336695
+          "10d": 72.939178,
+          "21d": 97.064658,
+          "63d": 86.87394,
+          "252d": 109.25126
         },
-        "vol_regime_pct": 72.50996,
-        "hv_term_structure": 0.86625,
-        "atr14_pct": 5.888993,
-        "vov21": 21.357846
+        "vol_regime_pct": 71.314741,
+        "hv_term_structure": 0.839598,
+        "atr14_pct": 5.936676,
+        "vov21": 21.554629
       },
       "historical_echoes": {
         "count": 160,
@@ -100878,7 +100878,7 @@
           },
           "63d": {
             "median": -0.148601,
-            "mean": 7.020933,
+            "mean": 7.014982,
             "win_rate": 50.0,
             "best": 200.0,
             "worst": -77.414722,
@@ -100939,7 +100939,7 @@
               },
               "63d": {
                 "median": -0.799246,
-                "mean": 4.351922,
+                "mean": 4.344518,
                 "win_rate": 48.818898,
                 "best": 141.51643,
                 "worst": -77.414722,
@@ -101142,7 +101142,7 @@
               "10d": -3.79165,
               "21d": 18.919948,
               "42d": 3.140558,
-              "63d": 17.064341,
+              "63d": 16.124087,
               "126d": null,
               "252d": null
             },
@@ -101734,33 +101734,33 @@
       },
       "decay": {
         "annual_rate": 0.35,
-        "adj_price_pct": 100.0,
-        "adj_vcvi_21d": 0.0,
+        "adj_price_pct": 95.238095,
+        "adj_vcvi_21d": 2.24815,
         "correction_active": true
       },
       "seasonality": {
         "month": 12,
         "season": "winter",
         "weight": 1.3,
-        "adj_vcvi_21d": 3.022111
+        "adj_vcvi_21d": 3.068725
       },
       "sharp_spike": false,
       "fast_signal": null,
-      "vps": 34.69939,
+      "vps": 35.60505,
       "mwca": false,
-      "rolling_correlation": -0.343661,
+      "rolling_correlation": -0.34116,
       "moving_averages": {
         "price": {
-          "10d": 26.88555,
-          "21d": 27.257881,
-          "50d": 28.63831,
-          "200d": 26.497927
+          "10d": 26.861,
+          "21d": 27.24619,
+          "50d": 28.6334,
+          "200d": 26.4967
         },
         "volume": {
-          "10d": 1822891.3,
-          "21d": 2640476.809524,
-          "50d": 2644394.26,
-          "200d": 3263286.065
+          "10d": 1832885.5,
+          "21d": 2645235.952381,
+          "50d": 2646393.1,
+          "200d": 3263785.775
         }
       },
       "history": [
@@ -132385,50 +132385,50 @@
           "open": 30.24,
           "high": 31.209999,
           "low": 30.0,
-          "close": 30.5655,
-          "volume": 2511213
+          "close": 30.32,
+          "volume": 2611155
         }
       ],
       "alerts": [],
       "dv_rvol": {
-        "5d": 2.05388,
-        "10d": 1.574408,
-        "21d": 1.078782,
-        "63d": 0.953678,
-        "126d": 1.004099,
-        "252d": 0.654341
+        "5d": 2.091451,
+        "10d": 1.615918,
+        "21d": 1.110911,
+        "63d": 0.9832,
+        "126d": 1.035415,
+        "252d": 0.674863
       },
       "dv_zscore": {
-        "5d": 1.72753,
-        "10d": 1.162513,
-        "21d": 0.16124,
-        "63d": -0.117101,
-        "126d": 0.009955,
-        "252d": -0.361243
+        "5d": 1.732869,
+        "10d": 1.236183,
+        "21d": 0.227212,
+        "63d": -0.042494,
+        "126d": 0.086039,
+        "252d": -0.339834
       },
       "dv_percentile": {
         "5d": 100.0,
         "10d": 88.888889,
         "21d": 60.0,
-        "63d": 46.774194,
-        "126d": 59.2,
-        "252d": 41.832669
+        "63d": 48.387097,
+        "126d": 62.4,
+        "252d": 43.824701
       },
       "dv_vroc": {
-        "5d": 53.679338,
-        "10d": -6.987631,
-        "21d": -33.290688
+        "5d": 58.512044,
+        "10d": -4.0627,
+        "21d": -31.192901
       },
       "dvcvi": {
         "5d": 0.0,
         "10d": 0.0,
-        "21d": 2.324701,
-        "63d": 6.430625,
-        "126d": 7.706849,
-        "252d": 4.649329
+        "21d": 2.360558,
+        "63d": 7.983156,
+        "126d": 9.427124,
+        "252d": 5.358007
       },
-      "dv_vps": 37.52067,
-      "vdds": 1.224795
+      "dv_vps": 38.381573,
+      "vdds": 1.192125
     },
     "HND.TO": {
       "side": "short",
@@ -200791,9 +200791,9 @@
   },
   "pairs": {
     "BOIL_KOLD": {
-      "ipsi": 0.450719,
-      "long_rvol": 2.719398,
-      "short_rvol": 0.951045,
+      "ipsi": 0.451875,
+      "long_rvol": 2.79099,
+      "short_rvol": 0.987116,
       "status": "quiet"
     },
     "HNU.TO_HND.TO": {
@@ -200823,7 +200823,7 @@
           "spiked": true,
           "date": "2026-12-28",
           "days_ago": 0,
-          "peak_rvol": 2.719398
+          "peak_rvol": 2.79099
         },
         "HNU.TO": {
           "spiked": false,
@@ -200873,111 +200873,111 @@
     {
       "type": "vcvi_critical",
       "side": "long",
-      "message": "VCVI (5d) = 78.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "message": "VCVI (5d) = 79.5 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "vcvi_critical",
       "side": "long",
-      "message": "VCVI (10d) = 78.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "message": "VCVI (10d) = 79.5 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "vcvi_critical",
       "side": "long",
-      "message": "VCVI (21d) = 78.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "message": "VCVI (21d) = 79.5 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "vcvi_critical",
       "side": "long",
-      "message": "VCVI (63d) = 78.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "message": "VCVI (63d) = 79.5 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "vcvi_critical",
       "side": "long",
-      "message": "VCVI (126d) = 77.7 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "message": "VCVI (126d) = 78.8 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "vcvi_critical",
       "side": "long",
-      "message": "VCVI (252d) = 78.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "message": "VCVI (252d) = 79.2 \u2014 long-side capitulation stress (long ETF exhaustion)",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "cvi_critical",
       "side": "long",
       "message": "CVI (5d) = 100.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "cvi_critical",
       "side": "long",
       "message": "CVI (10d) = 100.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "cvi_critical",
       "side": "long",
       "message": "CVI (21d) = 100.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "cvi_critical",
       "side": "long",
       "message": "CVI (63d) = 100.0 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "cvi_critical",
       "side": "long",
       "message": "CVI (126d) = 99.2 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "cvi_critical",
       "side": "long",
       "message": "CVI (252d) = 99.6 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
-      "type": "vps_elevated",
-      "message": "VPS = 79.9 \u2014 elevated volume pressure",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "type": "vps_critical",
+      "message": "VPS = 81.0 \u2014 extreme volume pressure",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "mwca_alarm",
       "message": "Volume percentile > 90th across ALL windows simultaneously",
-      "timestamp": "2026-12-28T20:48:46.430670+00:00",
+      "timestamp": "2026-12-28T23:17:56.588755+00:00",
       "ticker": "BOIL"
     },
     {
       "type": "vcvi_warning",
       "side": "long",
       "message": "VCVI (252d) = 61.3 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.805090+00:00",
+      "timestamp": "2026-12-28T23:17:57.153337+00:00",
       "ticker": "HNU.TO"
     },
     {
       "type": "cvi_warning",
       "side": "long",
       "message": "CVI (252d) = 67.7 \u2014 long-side capitulation stress (long ETF exhaustion)",
-      "timestamp": "2026-12-28T20:48:46.805090+00:00",
+      "timestamp": "2026-12-28T23:17:57.153337+00:00",
       "ticker": "HNU.TO"
     }
   ]
