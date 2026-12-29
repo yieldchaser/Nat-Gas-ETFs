@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T23:19:20.617087+00:00",
+  "generated_at": "2026-12-29T03:03:25.073208+00:00",
   "description": "Historical Return Distribution & Tail Risk Engine",
   "instruments": {
     "BOIL": {
@@ -16,7 +16,7 @@
         "close": 15.71,
         "prev_close": 17.71,
         "return_pct": -11.293,
-        "volume": 17575766
+        "volume": 17624200
       },
       "regimes": {
         "trailing_252d": {
@@ -7907,7 +7907,7 @@
         "close": 30.32,
         "prev_close": 27.14,
         "return_pct": 11.717,
-        "volume": 2611155
+        "volume": 2621800
       },
       "regimes": {
         "trailing_252d": {
@@ -47354,22 +47354,22 @@
       "side": "benchmark",
       "leverage": "1x",
       "exchange": "NYMEX",
-      "total_bars": 5030,
+      "total_bars": 5031,
       "earliest_date": "2007-01-02",
-      "latest_date": "2026-12-28",
+      "latest_date": "2026-12-29",
       "latest_bar": {
-        "date": "2026-12-28",
-        "close": 2.768,
-        "prev_close": 3.444,
-        "return_pct": -19.6283,
-        "volume": 292
+        "date": "2026-12-29",
+        "close": 2.75,
+        "prev_close": 2.987,
+        "return_pct": -7.9344,
+        "volume": 2857
       },
       "regimes": {
         "trailing_252d": {
           "key": "trailing_252d",
           "label": "Trailing 252D (1 Year)",
-          "start_date": "2025-12-26",
-          "end_date": "2026-12-28",
+          "start_date": "2025-12-29",
+          "end_date": "2026-12-29",
           "bars": 252,
           "horizons": {
             "1d": {
@@ -47378,21 +47378,21 @@
               "horizon_label": "1-Day Daily Return",
               "n_observations": 251,
               "moments": {
-                "mean": 0.0035,
-                "median": 0.3058,
-                "std": 5.748,
-                "ann_volatility": 91.25,
-                "skewness": -1.6186,
-                "excess_kurtosis": 24.5252
+                "mean": -0.0321,
+                "median": 0.2975,
+                "std": 5.6778,
+                "ann_volatility": 90.13,
+                "skewness": -1.5651,
+                "excess_kurtosis": 25.4148
               },
               "risk_metrics": {
-                "var_95": -6.38,
-                "cvar_95": -13.32,
-                "var_99": -17.44,
-                "cvar_99": -30.92,
+                "var_95": -6.56,
+                "cvar_95": -12.94,
+                "var_99": -14.26,
+                "cvar_99": -29.46,
                 "max_gain": 28.91,
                 "max_drawdown": -47.48,
-                "win_rate": 53.78
+                "win_rate": 53.39
               },
               "histogram": {
                 "bin_count": 80,
@@ -47635,9 +47635,9 @@
                     "lower": -20.1792,
                     "upper": -18.9921,
                     "center": -19.5857,
-                    "count": 1,
-                    "density": 0.003984,
-                    "cumulative_pct": 1.1952,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 0.7968,
                     "is_negative": true
                   },
                   {
@@ -47647,7 +47647,7 @@
                     "center": -18.3986,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 1.1952,
+                    "cumulative_pct": 0.7968,
                     "is_negative": true
                   },
                   {
@@ -47657,7 +47657,7 @@
                     "center": -17.2116,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 1.1952,
+                    "cumulative_pct": 0.7968,
                     "is_negative": true
                   },
                   {
@@ -47667,7 +47667,7 @@
                     "center": -16.0246,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 1.1952,
+                    "cumulative_pct": 0.7968,
                     "is_negative": true
                   },
                   {
@@ -47677,7 +47677,7 @@
                     "center": -14.8376,
                     "count": 1,
                     "density": 0.003984,
-                    "cumulative_pct": 1.5936,
+                    "cumulative_pct": 1.1952,
                     "is_negative": true
                   },
                   {
@@ -47685,8 +47685,8 @@
                     "lower": -14.2441,
                     "upper": -13.0571,
                     "center": -13.6506,
-                    "count": 0,
-                    "density": 0.0,
+                    "count": 1,
+                    "density": 0.003984,
                     "cumulative_pct": 1.5936,
                     "is_negative": true
                   },
@@ -47735,9 +47735,9 @@
                     "lower": -8.3091,
                     "upper": -7.1221,
                     "center": -7.7156,
-                    "count": 3,
-                    "density": 0.011952,
-                    "cumulative_pct": 3.1873,
+                    "count": 4,
+                    "density": 0.015936,
+                    "cumulative_pct": 3.5857,
                     "is_negative": true
                   },
                   {
@@ -47747,7 +47747,7 @@
                     "center": -6.5286,
                     "count": 7,
                     "density": 0.027888,
-                    "cumulative_pct": 5.9761,
+                    "cumulative_pct": 6.3745,
                     "is_negative": true
                   },
                   {
@@ -47757,7 +47757,7 @@
                     "center": -5.3415,
                     "count": 5,
                     "density": 0.01992,
-                    "cumulative_pct": 7.9681,
+                    "cumulative_pct": 8.3665,
                     "is_negative": true
                   },
                   {
@@ -47767,7 +47767,7 @@
                     "center": -4.1545,
                     "count": 6,
                     "density": 0.023904,
-                    "cumulative_pct": 10.3586,
+                    "cumulative_pct": 10.757,
                     "is_negative": true
                   },
                   {
@@ -47777,7 +47777,7 @@
                     "center": -2.9675,
                     "count": 32,
                     "density": 0.12749,
-                    "cumulative_pct": 23.1076,
+                    "cumulative_pct": 23.506,
                     "is_negative": true
                   },
                   {
@@ -47787,7 +47787,7 @@
                     "center": -1.7805,
                     "count": 30,
                     "density": 0.119522,
-                    "cumulative_pct": 35.0598,
+                    "cumulative_pct": 35.4582,
                     "is_negative": true
                   },
                   {
@@ -47797,7 +47797,7 @@
                     "center": -0.5935,
                     "count": 28,
                     "density": 0.111554,
-                    "cumulative_pct": 46.2151,
+                    "cumulative_pct": 46.6135,
                     "is_negative": true
                   },
                   {
@@ -47807,7 +47807,7 @@
                     "center": 0.5935,
                     "count": 42,
                     "density": 0.167331,
-                    "cumulative_pct": 62.9482,
+                    "cumulative_pct": 63.3466,
                     "is_negative": false
                   },
                   {
@@ -47817,7 +47817,7 @@
                     "center": 1.7805,
                     "count": 41,
                     "density": 0.163347,
-                    "cumulative_pct": 79.2829,
+                    "cumulative_pct": 79.6813,
                     "is_negative": false
                   },
                   {
@@ -47827,7 +47827,7 @@
                     "center": 2.9675,
                     "count": 19,
                     "density": 0.075697,
-                    "cumulative_pct": 86.8526,
+                    "cumulative_pct": 87.251,
                     "is_negative": false
                   },
                   {
@@ -47837,7 +47837,7 @@
                     "center": 4.1545,
                     "count": 13,
                     "density": 0.051793,
-                    "cumulative_pct": 92.0319,
+                    "cumulative_pct": 92.4303,
                     "is_negative": false
                   },
                   {
@@ -47847,7 +47847,7 @@
                     "center": 5.3415,
                     "count": 6,
                     "density": 0.023904,
-                    "cumulative_pct": 94.4223,
+                    "cumulative_pct": 94.8207,
                     "is_negative": false
                   },
                   {
@@ -47857,7 +47857,7 @@
                     "center": 6.5286,
                     "count": 3,
                     "density": 0.011952,
-                    "cumulative_pct": 95.6175,
+                    "cumulative_pct": 96.0159,
                     "is_negative": false
                   },
                   {
@@ -47865,8 +47865,8 @@
                     "lower": 7.1221,
                     "upper": 8.3091,
                     "center": 7.7156,
-                    "count": 5,
-                    "density": 0.01992,
+                    "count": 4,
+                    "density": 0.015936,
                     "cumulative_pct": 97.6096,
                     "is_negative": false
                   },
@@ -48209,16 +48209,16 @@
               "horizon_label": "5-Day Swing Cycle",
               "n_observations": 247,
               "moments": {
-                "mean": 0.5736,
+                "mean": 0.5899,
                 "median": -0.1561,
-                "std": 14.7044,
-                "ann_volatility": 104.39,
-                "skewness": 3.0316,
-                "excess_kurtosis": 24.2824
+                "std": 14.6827,
+                "ann_volatility": 104.24,
+                "skewness": 3.0478,
+                "excess_kurtosis": 24.4201
               },
               "risk_metrics": {
                 "var_95": -12.65,
-                "cvar_95": -26.65,
+                "cvar_95": -26.34,
                 "var_99": -41.41,
                 "cvar_99": -52.78,
                 "max_gain": 119.14,
@@ -48566,9 +48566,9 @@
                     "lower": -20.8502,
                     "upper": -17.8716,
                     "center": -19.3609,
-                    "count": 1,
-                    "density": 0.004049,
-                    "cumulative_pct": 3.2389,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 2.834,
                     "is_negative": true
                   },
                   {
@@ -48576,8 +48576,8 @@
                     "lower": -17.8716,
                     "upper": -14.893,
                     "center": -16.3823,
-                    "count": 3,
-                    "density": 0.012146,
+                    "count": 4,
+                    "density": 0.016194,
                     "cumulative_pct": 4.4534,
                     "is_negative": true
                   },
@@ -49040,123 +49040,123 @@
               "horizon_label": "21-Day Monthly Cycle",
               "n_observations": 231,
               "moments": {
-                "mean": 0.2986,
-                "median": 1.0021,
-                "std": 14.8014,
-                "ann_volatility": 51.27,
-                "skewness": -0.5171,
-                "excess_kurtosis": 4.5402
+                "mean": -0.071,
+                "median": 0.9794,
+                "std": 14.0923,
+                "ann_volatility": 48.82,
+                "skewness": -1.0812,
+                "excess_kurtosis": 3.2774
               },
               "risk_metrics": {
-                "var_95": -18.2,
-                "cvar_95": -36.28,
+                "var_95": -18.66,
+                "cvar_95": -36.5,
                 "var_99": -52.86,
                 "cvar_99": -59.12,
-                "max_gain": 70.87,
+                "max_gain": 28.37,
                 "max_drawdown": -61.68,
-                "win_rate": 52.81
+                "win_rate": 52.38
               },
               "histogram": {
                 "bin_count": 80,
-                "range_min": -70.8665,
-                "range_max": 70.8665,
-                "step": 1.7717,
+                "range_min": -61.6762,
+                "range_max": 61.6762,
+                "step": 1.5419,
                 "bins": [
                   {
                     "bin_index": 0,
-                    "lower": -70.8665,
-                    "upper": -69.0948,
-                    "center": -69.9807,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 0.0,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 1,
-                    "lower": -69.0948,
-                    "upper": -67.3232,
-                    "center": -68.209,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 0.0,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 2,
-                    "lower": -67.3232,
-                    "upper": -65.5515,
-                    "center": -66.4373,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 0.0,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 3,
-                    "lower": -65.5515,
-                    "upper": -63.7798,
-                    "center": -64.6657,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 0.0,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 4,
-                    "lower": -63.7798,
-                    "upper": -62.0082,
-                    "center": -62.894,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 0.0,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 5,
-                    "lower": -62.0082,
-                    "upper": -60.2365,
-                    "center": -61.1223,
+                    "lower": -61.6762,
+                    "upper": -60.1343,
+                    "center": -60.9053,
                     "count": 1,
                     "density": 0.004329,
                     "cumulative_pct": 0.4329,
                     "is_negative": true
                   },
                   {
-                    "bin_index": 6,
-                    "lower": -60.2365,
-                    "upper": -58.4649,
-                    "center": -59.3507,
+                    "bin_index": 1,
+                    "lower": -60.1343,
+                    "upper": -58.5924,
+                    "center": -59.3634,
                     "count": 1,
                     "density": 0.004329,
                     "cumulative_pct": 0.8658,
                     "is_negative": true
                   },
                   {
-                    "bin_index": 7,
-                    "lower": -58.4649,
-                    "upper": -56.6932,
-                    "center": -57.579,
+                    "bin_index": 2,
+                    "lower": -58.5924,
+                    "upper": -57.0505,
+                    "center": -57.8215,
                     "count": 0,
                     "density": 0.0,
                     "cumulative_pct": 0.8658,
                     "is_negative": true
                   },
                   {
-                    "bin_index": 8,
-                    "lower": -56.6932,
-                    "upper": -54.9215,
-                    "center": -55.8074,
+                    "bin_index": 3,
+                    "lower": -57.0505,
+                    "upper": -55.5086,
+                    "center": -56.2796,
                     "count": 1,
                     "density": 0.004329,
                     "cumulative_pct": 1.2987,
                     "is_negative": true
                   },
                   {
+                    "bin_index": 4,
+                    "lower": -55.5086,
+                    "upper": -53.9667,
+                    "center": -54.7376,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 1.2987,
+                    "is_negative": true
+                  },
+                  {
+                    "bin_index": 5,
+                    "lower": -53.9667,
+                    "upper": -52.4248,
+                    "center": -53.1957,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 1.2987,
+                    "is_negative": true
+                  },
+                  {
+                    "bin_index": 6,
+                    "lower": -52.4248,
+                    "upper": -50.8829,
+                    "center": -51.6538,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 1.2987,
+                    "is_negative": true
+                  },
+                  {
+                    "bin_index": 7,
+                    "lower": -50.8829,
+                    "upper": -49.341,
+                    "center": -50.1119,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 1.2987,
+                    "is_negative": true
+                  },
+                  {
+                    "bin_index": 8,
+                    "lower": -49.341,
+                    "upper": -47.7991,
+                    "center": -48.57,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 1.2987,
+                    "is_negative": true
+                  },
+                  {
                     "bin_index": 9,
-                    "lower": -54.9215,
-                    "upper": -53.1499,
-                    "center": -54.0357,
+                    "lower": -47.7991,
+                    "upper": -46.2572,
+                    "center": -47.0281,
                     "count": 0,
                     "density": 0.0,
                     "cumulative_pct": 1.2987,
@@ -49164,99 +49164,99 @@
                   },
                   {
                     "bin_index": 10,
-                    "lower": -53.1499,
-                    "upper": -51.3782,
-                    "center": -52.264,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 1.2987,
+                    "lower": -46.2572,
+                    "upper": -44.7153,
+                    "center": -45.4862,
+                    "count": 1,
+                    "density": 0.004329,
+                    "cumulative_pct": 1.7316,
                     "is_negative": true
                   },
                   {
                     "bin_index": 11,
-                    "lower": -51.3782,
-                    "upper": -49.6065,
-                    "center": -50.4924,
+                    "lower": -44.7153,
+                    "upper": -43.1734,
+                    "center": -43.9443,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 1.2987,
+                    "cumulative_pct": 1.7316,
                     "is_negative": true
                   },
                   {
                     "bin_index": 12,
-                    "lower": -49.6065,
-                    "upper": -47.8349,
-                    "center": -48.7207,
+                    "lower": -43.1734,
+                    "upper": -41.6314,
+                    "center": -42.4024,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 1.2987,
+                    "cumulative_pct": 1.7316,
                     "is_negative": true
                   },
                   {
                     "bin_index": 13,
-                    "lower": -47.8349,
-                    "upper": -46.0632,
-                    "center": -46.949,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 1.2987,
+                    "lower": -41.6314,
+                    "upper": -40.0895,
+                    "center": -40.8605,
+                    "count": 1,
+                    "density": 0.004329,
+                    "cumulative_pct": 2.1645,
                     "is_negative": true
                   },
                   {
                     "bin_index": 14,
-                    "lower": -46.0632,
-                    "upper": -44.2916,
-                    "center": -45.1774,
-                    "count": 1,
-                    "density": 0.004329,
-                    "cumulative_pct": 1.7316,
+                    "lower": -40.0895,
+                    "upper": -38.5476,
+                    "center": -39.3186,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 2.1645,
                     "is_negative": true
                   },
                   {
                     "bin_index": 15,
-                    "lower": -44.2916,
-                    "upper": -42.5199,
-                    "center": -43.4057,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 1.7316,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 16,
-                    "lower": -42.5199,
-                    "upper": -40.7482,
-                    "center": -41.6341,
-                    "count": 1,
-                    "density": 0.004329,
-                    "cumulative_pct": 2.1645,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 17,
-                    "lower": -40.7482,
-                    "upper": -38.9766,
-                    "center": -39.8624,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 2.1645,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 18,
-                    "lower": -38.9766,
-                    "upper": -37.2049,
-                    "center": -38.0907,
+                    "lower": -38.5476,
+                    "upper": -37.0057,
+                    "center": -37.7767,
                     "count": 1,
                     "density": 0.004329,
                     "cumulative_pct": 2.5974,
                     "is_negative": true
                   },
                   {
+                    "bin_index": 16,
+                    "lower": -37.0057,
+                    "upper": -35.4638,
+                    "center": -36.2348,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 2.5974,
+                    "is_negative": true
+                  },
+                  {
+                    "bin_index": 17,
+                    "lower": -35.4638,
+                    "upper": -33.9219,
+                    "center": -34.6929,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 2.5974,
+                    "is_negative": true
+                  },
+                  {
+                    "bin_index": 18,
+                    "lower": -33.9219,
+                    "upper": -32.38,
+                    "center": -33.151,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 2.5974,
+                    "is_negative": true
+                  },
+                  {
                     "bin_index": 19,
-                    "lower": -37.2049,
-                    "upper": -35.4332,
-                    "center": -36.3191,
+                    "lower": -32.38,
+                    "upper": -30.8381,
+                    "center": -31.6091,
                     "count": 0,
                     "density": 0.0,
                     "cumulative_pct": 2.5974,
@@ -49264,601 +49264,601 @@
                   },
                   {
                     "bin_index": 20,
-                    "lower": -35.4332,
-                    "upper": -33.6616,
-                    "center": -34.5474,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 2.5974,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 21,
-                    "lower": -33.6616,
-                    "upper": -31.8899,
-                    "center": -32.7758,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 2.5974,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 22,
-                    "lower": -31.8899,
-                    "upper": -30.1183,
-                    "center": -31.0041,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 2.5974,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 23,
-                    "lower": -30.1183,
-                    "upper": -28.3466,
-                    "center": -29.2324,
+                    "lower": -30.8381,
+                    "upper": -29.2962,
+                    "center": -30.0672,
                     "count": 1,
                     "density": 0.004329,
                     "cumulative_pct": 3.0303,
                     "is_negative": true
                   },
                   {
+                    "bin_index": 21,
+                    "lower": -29.2962,
+                    "upper": -27.7543,
+                    "center": -28.5253,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 3.0303,
+                    "is_negative": true
+                  },
+                  {
+                    "bin_index": 22,
+                    "lower": -27.7543,
+                    "upper": -26.2124,
+                    "center": -26.9833,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 3.0303,
+                    "is_negative": true
+                  },
+                  {
+                    "bin_index": 23,
+                    "lower": -26.2124,
+                    "upper": -24.6705,
+                    "center": -25.4414,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 3.0303,
+                    "is_negative": true
+                  },
+                  {
                     "bin_index": 24,
-                    "lower": -28.3466,
-                    "upper": -26.5749,
-                    "center": -27.4608,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 3.0303,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 25,
-                    "lower": -26.5749,
-                    "upper": -24.8033,
-                    "center": -25.6891,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 3.0303,
-                    "is_negative": true
-                  },
-                  {
-                    "bin_index": 26,
-                    "lower": -24.8033,
-                    "upper": -23.0316,
-                    "center": -23.9174,
+                    "lower": -24.6705,
+                    "upper": -23.1286,
+                    "center": -23.8995,
                     "count": 2,
                     "density": 0.008658,
                     "cumulative_pct": 3.8961,
                     "is_negative": true
                   },
                   {
-                    "bin_index": 27,
-                    "lower": -23.0316,
-                    "upper": -21.2599,
-                    "center": -22.1458,
+                    "bin_index": 25,
+                    "lower": -23.1286,
+                    "upper": -21.5867,
+                    "center": -22.3576,
                     "count": 0,
                     "density": 0.0,
                     "cumulative_pct": 3.8961,
                     "is_negative": true
                   },
                   {
-                    "bin_index": 28,
-                    "lower": -21.2599,
-                    "upper": -19.4883,
-                    "center": -20.3741,
+                    "bin_index": 26,
+                    "lower": -21.5867,
+                    "upper": -20.0448,
+                    "center": -20.8157,
                     "count": 1,
                     "density": 0.004329,
                     "cumulative_pct": 4.329,
                     "is_negative": true
                   },
                   {
-                    "bin_index": 29,
-                    "lower": -19.4883,
-                    "upper": -17.7166,
-                    "center": -18.6025,
+                    "bin_index": 27,
+                    "lower": -20.0448,
+                    "upper": -18.5029,
+                    "center": -19.2738,
                     "count": 3,
                     "density": 0.012987,
                     "cumulative_pct": 5.6277,
                     "is_negative": true
                   },
                   {
-                    "bin_index": 30,
-                    "lower": -17.7166,
-                    "upper": -15.945,
-                    "center": -16.8308,
+                    "bin_index": 28,
+                    "lower": -18.5029,
+                    "upper": -16.961,
+                    "center": -17.7319,
                     "count": 8,
                     "density": 0.034632,
                     "cumulative_pct": 9.0909,
                     "is_negative": true
                   },
                   {
-                    "bin_index": 31,
-                    "lower": -15.945,
-                    "upper": -14.1733,
-                    "center": -15.0591,
-                    "count": 7,
-                    "density": 0.030303,
+                    "bin_index": 29,
+                    "lower": -16.961,
+                    "upper": -15.4191,
+                    "center": -16.19,
+                    "count": 2,
+                    "density": 0.008658,
+                    "cumulative_pct": 9.9567,
+                    "is_negative": true
+                  },
+                  {
+                    "bin_index": 30,
+                    "lower": -15.4191,
+                    "upper": -13.8771,
+                    "center": -14.6481,
+                    "count": 5,
+                    "density": 0.021645,
                     "cumulative_pct": 12.1212,
                     "is_negative": true
                   },
                   {
-                    "bin_index": 32,
-                    "lower": -14.1733,
-                    "upper": -12.4016,
-                    "center": -13.2875,
+                    "bin_index": 31,
+                    "lower": -13.8771,
+                    "upper": -12.3352,
+                    "center": -13.1062,
                     "count": 6,
                     "density": 0.025974,
                     "cumulative_pct": 14.7186,
                     "is_negative": true
                   },
                   {
-                    "bin_index": 33,
-                    "lower": -12.4016,
-                    "upper": -10.63,
-                    "center": -11.5158,
+                    "bin_index": 32,
+                    "lower": -12.3352,
+                    "upper": -10.7933,
+                    "center": -11.5643,
                     "count": 8,
                     "density": 0.034632,
                     "cumulative_pct": 18.1818,
                     "is_negative": true
                   },
                   {
+                    "bin_index": 33,
+                    "lower": -10.7933,
+                    "upper": -9.2514,
+                    "center": -10.0224,
+                    "count": 6,
+                    "density": 0.025974,
+                    "cumulative_pct": 20.7792,
+                    "is_negative": true
+                  },
+                  {
                     "bin_index": 34,
-                    "lower": -10.63,
-                    "upper": -8.8583,
-                    "center": -9.7441,
+                    "lower": -9.2514,
+                    "upper": -7.7095,
+                    "center": -8.4805,
                     "count": 9,
                     "density": 0.038961,
-                    "cumulative_pct": 22.0779,
+                    "cumulative_pct": 24.6753,
                     "is_negative": true
                   },
                   {
                     "bin_index": 35,
-                    "lower": -8.8583,
-                    "upper": -7.0866,
-                    "center": -7.9725,
-                    "count": 10,
-                    "density": 0.04329,
-                    "cumulative_pct": 26.4069,
+                    "lower": -7.7095,
+                    "upper": -6.1676,
+                    "center": -6.9386,
+                    "count": 12,
+                    "density": 0.051948,
+                    "cumulative_pct": 29.8701,
                     "is_negative": true
                   },
                   {
                     "bin_index": 36,
-                    "lower": -7.0866,
-                    "upper": -5.315,
-                    "center": -6.2008,
-                    "count": 15,
-                    "density": 0.064935,
-                    "cumulative_pct": 32.9004,
+                    "lower": -6.1676,
+                    "upper": -4.6257,
+                    "center": -5.3967,
+                    "count": 13,
+                    "density": 0.056277,
+                    "cumulative_pct": 35.4978,
                     "is_negative": true
                   },
                   {
                     "bin_index": 37,
-                    "lower": -5.315,
-                    "upper": -3.5433,
-                    "center": -4.4292,
-                    "count": 10,
-                    "density": 0.04329,
-                    "cumulative_pct": 37.2294,
+                    "lower": -4.6257,
+                    "upper": -3.0838,
+                    "center": -3.8548,
+                    "count": 9,
+                    "density": 0.038961,
+                    "cumulative_pct": 39.3939,
                     "is_negative": true
                   },
                   {
                     "bin_index": 38,
-                    "lower": -3.5433,
-                    "upper": -1.7717,
-                    "center": -2.6575,
-                    "count": 13,
-                    "density": 0.056277,
-                    "cumulative_pct": 42.8571,
+                    "lower": -3.0838,
+                    "upper": -1.5419,
+                    "center": -2.3129,
+                    "count": 11,
+                    "density": 0.047619,
+                    "cumulative_pct": 44.1558,
                     "is_negative": true
                   },
                   {
                     "bin_index": 39,
-                    "lower": -1.7717,
+                    "lower": -1.5419,
                     "upper": 0.0,
-                    "center": -0.8858,
-                    "count": 10,
-                    "density": 0.04329,
-                    "cumulative_pct": 47.1861,
+                    "center": -0.771,
+                    "count": 8,
+                    "density": 0.034632,
+                    "cumulative_pct": 47.619,
                     "is_negative": true
                   },
                   {
                     "bin_index": 40,
                     "lower": 0.0,
-                    "upper": 1.7717,
-                    "center": 0.8858,
-                    "count": 12,
-                    "density": 0.051948,
+                    "upper": 1.5419,
+                    "center": 0.771,
+                    "count": 11,
+                    "density": 0.047619,
                     "cumulative_pct": 52.381,
                     "is_negative": false
                   },
                   {
                     "bin_index": 41,
-                    "lower": 1.7717,
-                    "upper": 3.5433,
-                    "center": 2.6575,
-                    "count": 10,
-                    "density": 0.04329,
-                    "cumulative_pct": 56.71,
+                    "lower": 1.5419,
+                    "upper": 3.0838,
+                    "center": 2.3129,
+                    "count": 6,
+                    "density": 0.025974,
+                    "cumulative_pct": 54.9784,
                     "is_negative": false
                   },
                   {
                     "bin_index": 42,
-                    "lower": 3.5433,
-                    "upper": 5.315,
-                    "center": 4.4292,
-                    "count": 21,
-                    "density": 0.090909,
-                    "cumulative_pct": 65.8009,
+                    "lower": 3.0838,
+                    "upper": 4.6257,
+                    "center": 3.8548,
+                    "count": 18,
+                    "density": 0.077922,
+                    "cumulative_pct": 62.7706,
                     "is_negative": false
                   },
                   {
                     "bin_index": 43,
-                    "lower": 5.315,
-                    "upper": 7.0866,
-                    "center": 6.2008,
+                    "lower": 4.6257,
+                    "upper": 6.1676,
+                    "center": 5.3967,
                     "count": 9,
                     "density": 0.038961,
-                    "cumulative_pct": 69.697,
+                    "cumulative_pct": 66.6667,
                     "is_negative": false
                   },
                   {
                     "bin_index": 44,
-                    "lower": 7.0866,
-                    "upper": 8.8583,
-                    "center": 7.9725,
-                    "count": 8,
-                    "density": 0.034632,
-                    "cumulative_pct": 73.1602,
+                    "lower": 6.1676,
+                    "upper": 7.7095,
+                    "center": 6.9386,
+                    "count": 10,
+                    "density": 0.04329,
+                    "cumulative_pct": 70.9957,
                     "is_negative": false
                   },
                   {
                     "bin_index": 45,
-                    "lower": 8.8583,
-                    "upper": 10.63,
-                    "center": 9.7441,
-                    "count": 11,
-                    "density": 0.047619,
-                    "cumulative_pct": 77.9221,
+                    "lower": 7.7095,
+                    "upper": 9.2514,
+                    "center": 8.4805,
+                    "count": 7,
+                    "density": 0.030303,
+                    "cumulative_pct": 74.026,
                     "is_negative": false
                   },
                   {
                     "bin_index": 46,
-                    "lower": 10.63,
-                    "upper": 12.4016,
-                    "center": 11.5158,
-                    "count": 11,
-                    "density": 0.047619,
-                    "cumulative_pct": 82.684,
+                    "lower": 9.2514,
+                    "upper": 10.7933,
+                    "center": 10.0224,
+                    "count": 10,
+                    "density": 0.04329,
+                    "cumulative_pct": 78.355,
                     "is_negative": false
                   },
                   {
                     "bin_index": 47,
-                    "lower": 12.4016,
-                    "upper": 14.1733,
-                    "center": 13.2875,
+                    "lower": 10.7933,
+                    "upper": 12.3352,
+                    "center": 11.5643,
                     "count": 11,
                     "density": 0.047619,
-                    "cumulative_pct": 87.4459,
+                    "cumulative_pct": 83.1169,
                     "is_negative": false
                   },
                   {
                     "bin_index": 48,
-                    "lower": 14.1733,
-                    "upper": 15.945,
-                    "center": 15.0591,
-                    "count": 5,
-                    "density": 0.021645,
-                    "cumulative_pct": 89.6104,
+                    "lower": 12.3352,
+                    "upper": 13.8771,
+                    "center": 13.1062,
+                    "count": 9,
+                    "density": 0.038961,
+                    "cumulative_pct": 87.013,
                     "is_negative": false
                   },
                   {
                     "bin_index": 49,
-                    "lower": 15.945,
-                    "upper": 17.7166,
-                    "center": 16.8308,
-                    "count": 1,
-                    "density": 0.004329,
-                    "cumulative_pct": 90.0433,
+                    "lower": 13.8771,
+                    "upper": 15.4191,
+                    "center": 14.6481,
+                    "count": 5,
+                    "density": 0.021645,
+                    "cumulative_pct": 89.1775,
                     "is_negative": false
                   },
                   {
                     "bin_index": 50,
-                    "lower": 17.7166,
-                    "upper": 19.4883,
-                    "center": 18.6025,
-                    "count": 6,
-                    "density": 0.025974,
-                    "cumulative_pct": 92.6407,
+                    "lower": 15.4191,
+                    "upper": 16.961,
+                    "center": 16.19,
+                    "count": 2,
+                    "density": 0.008658,
+                    "cumulative_pct": 90.0433,
                     "is_negative": false
                   },
                   {
                     "bin_index": 51,
-                    "lower": 19.4883,
-                    "upper": 21.2599,
-                    "center": 20.3741,
-                    "count": 7,
-                    "density": 0.030303,
-                    "cumulative_pct": 95.671,
+                    "lower": 16.961,
+                    "upper": 18.5029,
+                    "center": 17.7319,
+                    "count": 4,
+                    "density": 0.017316,
+                    "cumulative_pct": 91.7749,
                     "is_negative": false
                   },
                   {
                     "bin_index": 52,
-                    "lower": 21.2599,
-                    "upper": 23.0316,
-                    "center": 22.1458,
-                    "count": 1,
-                    "density": 0.004329,
-                    "cumulative_pct": 96.1039,
+                    "lower": 18.5029,
+                    "upper": 20.0448,
+                    "center": 19.2738,
+                    "count": 4,
+                    "density": 0.017316,
+                    "cumulative_pct": 93.5065,
                     "is_negative": false
                   },
                   {
                     "bin_index": 53,
-                    "lower": 23.0316,
-                    "upper": 24.8033,
-                    "center": 23.9174,
-                    "count": 4,
-                    "density": 0.017316,
-                    "cumulative_pct": 97.8355,
+                    "lower": 20.0448,
+                    "upper": 21.5867,
+                    "center": 20.8157,
+                    "count": 6,
+                    "density": 0.025974,
+                    "cumulative_pct": 96.1039,
                     "is_negative": false
                   },
                   {
                     "bin_index": 54,
-                    "lower": 24.8033,
-                    "upper": 26.5749,
-                    "center": 25.6891,
-                    "count": 2,
-                    "density": 0.008658,
-                    "cumulative_pct": 98.7013,
+                    "lower": 21.5867,
+                    "upper": 23.1286,
+                    "center": 22.3576,
+                    "count": 1,
+                    "density": 0.004329,
+                    "cumulative_pct": 96.5368,
                     "is_negative": false
                   },
                   {
                     "bin_index": 55,
-                    "lower": 26.5749,
-                    "upper": 28.3466,
-                    "center": 27.4608,
-                    "count": 1,
-                    "density": 0.004329,
-                    "cumulative_pct": 99.1342,
+                    "lower": 23.1286,
+                    "upper": 24.6705,
+                    "center": 23.8995,
+                    "count": 4,
+                    "density": 0.017316,
+                    "cumulative_pct": 98.2684,
                     "is_negative": false
                   },
                   {
                     "bin_index": 56,
-                    "lower": 28.3466,
-                    "upper": 30.1183,
-                    "center": 29.2324,
+                    "lower": 24.6705,
+                    "upper": 26.2124,
+                    "center": 25.4414,
                     "count": 1,
                     "density": 0.004329,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 98.7013,
                     "is_negative": false
                   },
                   {
                     "bin_index": 57,
-                    "lower": 30.1183,
-                    "upper": 31.8899,
-                    "center": 31.0041,
-                    "count": 0,
-                    "density": 0.0,
+                    "lower": 26.2124,
+                    "upper": 27.7543,
+                    "center": 26.9833,
+                    "count": 2,
+                    "density": 0.008658,
                     "cumulative_pct": 99.5671,
                     "is_negative": false
                   },
                   {
                     "bin_index": 58,
-                    "lower": 31.8899,
-                    "upper": 33.6616,
-                    "center": 32.7758,
-                    "count": 0,
-                    "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "lower": 27.7543,
+                    "upper": 29.2962,
+                    "center": 28.5253,
+                    "count": 1,
+                    "density": 0.004329,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 59,
-                    "lower": 33.6616,
-                    "upper": 35.4332,
-                    "center": 34.5474,
+                    "lower": 29.2962,
+                    "upper": 30.8381,
+                    "center": 30.0672,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 60,
-                    "lower": 35.4332,
-                    "upper": 37.2049,
-                    "center": 36.3191,
+                    "lower": 30.8381,
+                    "upper": 32.38,
+                    "center": 31.6091,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 61,
-                    "lower": 37.2049,
-                    "upper": 38.9766,
-                    "center": 38.0907,
+                    "lower": 32.38,
+                    "upper": 33.9219,
+                    "center": 33.151,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 62,
-                    "lower": 38.9766,
-                    "upper": 40.7482,
-                    "center": 39.8624,
+                    "lower": 33.9219,
+                    "upper": 35.4638,
+                    "center": 34.6929,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 63,
-                    "lower": 40.7482,
-                    "upper": 42.5199,
-                    "center": 41.6341,
+                    "lower": 35.4638,
+                    "upper": 37.0057,
+                    "center": 36.2348,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 64,
-                    "lower": 42.5199,
-                    "upper": 44.2916,
-                    "center": 43.4057,
+                    "lower": 37.0057,
+                    "upper": 38.5476,
+                    "center": 37.7767,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 65,
-                    "lower": 44.2916,
-                    "upper": 46.0632,
-                    "center": 45.1774,
+                    "lower": 38.5476,
+                    "upper": 40.0895,
+                    "center": 39.3186,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 66,
-                    "lower": 46.0632,
-                    "upper": 47.8349,
-                    "center": 46.949,
+                    "lower": 40.0895,
+                    "upper": 41.6314,
+                    "center": 40.8605,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 67,
-                    "lower": 47.8349,
-                    "upper": 49.6065,
-                    "center": 48.7207,
+                    "lower": 41.6314,
+                    "upper": 43.1734,
+                    "center": 42.4024,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 68,
-                    "lower": 49.6065,
-                    "upper": 51.3782,
-                    "center": 50.4924,
+                    "lower": 43.1734,
+                    "upper": 44.7153,
+                    "center": 43.9443,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 69,
-                    "lower": 51.3782,
-                    "upper": 53.1499,
-                    "center": 52.264,
+                    "lower": 44.7153,
+                    "upper": 46.2572,
+                    "center": 45.4862,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 70,
-                    "lower": 53.1499,
-                    "upper": 54.9215,
-                    "center": 54.0357,
+                    "lower": 46.2572,
+                    "upper": 47.7991,
+                    "center": 47.0281,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 71,
-                    "lower": 54.9215,
-                    "upper": 56.6932,
-                    "center": 55.8074,
+                    "lower": 47.7991,
+                    "upper": 49.341,
+                    "center": 48.57,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 72,
-                    "lower": 56.6932,
-                    "upper": 58.4649,
-                    "center": 57.579,
+                    "lower": 49.341,
+                    "upper": 50.8829,
+                    "center": 50.1119,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 73,
-                    "lower": 58.4649,
-                    "upper": 60.2365,
-                    "center": 59.3507,
+                    "lower": 50.8829,
+                    "upper": 52.4248,
+                    "center": 51.6538,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 74,
-                    "lower": 60.2365,
-                    "upper": 62.0082,
-                    "center": 61.1223,
+                    "lower": 52.4248,
+                    "upper": 53.9667,
+                    "center": 53.1957,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 75,
-                    "lower": 62.0082,
-                    "upper": 63.7798,
-                    "center": 62.894,
+                    "lower": 53.9667,
+                    "upper": 55.5086,
+                    "center": 54.7376,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 76,
-                    "lower": 63.7798,
-                    "upper": 65.5515,
-                    "center": 64.6657,
+                    "lower": 55.5086,
+                    "upper": 57.0505,
+                    "center": 56.2796,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 77,
-                    "lower": 65.5515,
-                    "upper": 67.3232,
-                    "center": 66.4373,
+                    "lower": 57.0505,
+                    "upper": 58.5924,
+                    "center": 57.8215,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 78,
-                    "lower": 67.3232,
-                    "upper": 69.0948,
-                    "center": 68.209,
+                    "lower": 58.5924,
+                    "upper": 60.1343,
+                    "center": 59.3634,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5671,
+                    "cumulative_pct": 100.0,
                     "is_negative": false
                   },
                   {
                     "bin_index": 79,
-                    "lower": 69.0948,
-                    "upper": 70.8665,
-                    "center": 69.9807,
-                    "count": 1,
-                    "density": 0.004329,
+                    "lower": 60.1343,
+                    "upper": 61.6762,
+                    "center": 60.9053,
+                    "count": 0,
+                    "density": 0.0,
                     "cumulative_pct": 100.0,
                     "is_negative": false
                   }
@@ -49969,19 +49969,19 @@
               "definition": "|Z| < 1.5\u03c3 (Normal)",
               "count": 195,
               "fwd_1d": {
-                "mean": -0.34,
+                "mean": -0.11,
                 "median": 0.33,
                 "win_rate": 53.8,
                 "edge": "Neutral / Mean Reverting"
               },
               "fwd_5d": {
-                "mean": -0.02,
+                "mean": 0.19,
                 "median": 0.0,
                 "win_rate": 48.7,
                 "edge": "Neutral / Mean Reverting"
               },
               "fwd_10d": {
-                "mean": 0.09,
+                "mean": 0.26,
                 "median": 0.74,
                 "win_rate": 53.8,
                 "edge": "Neutral / Mean Reverting"
@@ -49993,30 +49993,30 @@
           "key": "lng_era",
           "label": "Modern LNG Era (2023 - Present)",
           "start_date": "2023-01-03",
-          "end_date": "2026-12-28",
-          "bars": 1003,
+          "end_date": "2026-12-29",
+          "bars": 1004,
           "horizons": {
             "1d": {
               "horizon_key": "1d",
               "horizon_days": 1,
               "horizon_label": "1-Day Daily Return",
-              "n_observations": 1002,
+              "n_observations": 1003,
               "moments": {
-                "mean": 0.0866,
-                "median": 0.0807,
-                "std": 4.8792,
-                "ann_volatility": 77.46,
-                "skewness": -0.3204,
-                "excess_kurtosis": 13.131
+                "mean": 0.0849,
+                "median": 0.0758,
+                "std": 4.8618,
+                "ann_volatility": 77.18,
+                "skewness": -0.281,
+                "excess_kurtosis": 13.1396
               },
               "risk_metrics": {
-                "var_95": -6.62,
-                "cvar_95": -9.76,
-                "var_99": -9.8,
-                "cvar_99": -18.18,
+                "var_95": -6.63,
+                "cvar_95": -9.66,
+                "var_99": -9.79,
+                "cvar_99": -17.6,
                 "max_gain": 28.91,
                 "max_drawdown": -47.48,
-                "win_rate": 50.4
+                "win_rate": 50.35
               },
               "histogram": {
                 "bin_count": 80,
@@ -50030,8 +50030,8 @@
                     "upper": -46.2934,
                     "center": -46.8869,
                     "count": 1,
-                    "density": 0.000998,
-                    "cumulative_pct": 0.0998,
+                    "density": 0.000997,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50041,7 +50041,7 @@
                     "center": -45.6999,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50051,7 +50051,7 @@
                     "center": -44.5128,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50061,7 +50061,7 @@
                     "center": -43.3258,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50071,7 +50071,7 @@
                     "center": -42.1388,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50081,7 +50081,7 @@
                     "center": -40.9518,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50091,7 +50091,7 @@
                     "center": -39.7648,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50101,7 +50101,7 @@
                     "center": -38.5778,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50111,7 +50111,7 @@
                     "center": -37.3908,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50121,7 +50121,7 @@
                     "center": -36.2038,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50131,7 +50131,7 @@
                     "center": -35.0168,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50141,7 +50141,7 @@
                     "center": -33.8298,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50151,7 +50151,7 @@
                     "center": -32.6428,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50161,7 +50161,7 @@
                     "center": -31.4557,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50171,7 +50171,7 @@
                     "center": -30.2687,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50181,7 +50181,7 @@
                     "center": -29.0817,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50191,7 +50191,7 @@
                     "center": -27.8947,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50201,7 +50201,7 @@
                     "center": -26.7077,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0998,
+                    "cumulative_pct": 0.0997,
                     "is_negative": true
                   },
                   {
@@ -50210,8 +50210,8 @@
                     "upper": -24.9272,
                     "center": -25.5207,
                     "count": 1,
-                    "density": 0.000998,
-                    "cumulative_pct": 0.1996,
+                    "density": 0.000997,
+                    "cumulative_pct": 0.1994,
                     "is_negative": true
                   },
                   {
@@ -50221,7 +50221,7 @@
                     "center": -24.3337,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.1996,
+                    "cumulative_pct": 0.1994,
                     "is_negative": true
                   },
                   {
@@ -50231,7 +50231,7 @@
                     "center": -23.1467,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.1996,
+                    "cumulative_pct": 0.1994,
                     "is_negative": true
                   },
                   {
@@ -50241,7 +50241,7 @@
                     "center": -21.9597,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.1996,
+                    "cumulative_pct": 0.1994,
                     "is_negative": true
                   },
                   {
@@ -50251,7 +50251,7 @@
                     "center": -20.7727,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.1996,
+                    "cumulative_pct": 0.1994,
                     "is_negative": true
                   },
                   {
@@ -50259,9 +50259,9 @@
                     "lower": -20.1792,
                     "upper": -18.9921,
                     "center": -19.5857,
-                    "count": 1,
-                    "density": 0.000998,
-                    "cumulative_pct": 0.2994,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 0.1994,
                     "is_negative": true
                   },
                   {
@@ -50271,7 +50271,7 @@
                     "center": -18.3986,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.2994,
+                    "cumulative_pct": 0.1994,
                     "is_negative": true
                   },
                   {
@@ -50281,7 +50281,7 @@
                     "center": -17.2116,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.2994,
+                    "cumulative_pct": 0.1994,
                     "is_negative": true
                   },
                   {
@@ -50290,8 +50290,8 @@
                     "upper": -15.4311,
                     "center": -16.0246,
                     "count": 1,
-                    "density": 0.000998,
-                    "cumulative_pct": 0.3992,
+                    "density": 0.000997,
+                    "cumulative_pct": 0.2991,
                     "is_negative": true
                   },
                   {
@@ -50300,8 +50300,8 @@
                     "upper": -14.2441,
                     "center": -14.8376,
                     "count": 2,
-                    "density": 0.001996,
-                    "cumulative_pct": 0.5988,
+                    "density": 0.001994,
+                    "cumulative_pct": 0.4985,
                     "is_negative": true
                   },
                   {
@@ -50309,9 +50309,9 @@
                     "lower": -14.2441,
                     "upper": -13.0571,
                     "center": -13.6506,
-                    "count": 2,
-                    "density": 0.001996,
-                    "cumulative_pct": 0.7984,
+                    "count": 3,
+                    "density": 0.002991,
+                    "cumulative_pct": 0.7976,
                     "is_negative": true
                   },
                   {
@@ -50320,8 +50320,8 @@
                     "upper": -11.8701,
                     "center": -12.4636,
                     "count": 1,
-                    "density": 0.000998,
-                    "cumulative_pct": 0.8982,
+                    "density": 0.000997,
+                    "cumulative_pct": 0.8973,
                     "is_negative": true
                   },
                   {
@@ -50330,8 +50330,8 @@
                     "upper": -10.6831,
                     "center": -11.2766,
                     "count": 1,
-                    "density": 0.000998,
-                    "cumulative_pct": 0.998,
+                    "density": 0.000997,
+                    "cumulative_pct": 0.997,
                     "is_negative": true
                   },
                   {
@@ -50340,8 +50340,8 @@
                     "upper": -9.4961,
                     "center": -10.0896,
                     "count": 1,
-                    "density": 0.000998,
-                    "cumulative_pct": 1.0978,
+                    "density": 0.000997,
+                    "cumulative_pct": 1.0967,
                     "is_negative": true
                   },
                   {
@@ -50350,8 +50350,8 @@
                     "upper": -8.3091,
                     "center": -8.9026,
                     "count": 4,
-                    "density": 0.003992,
-                    "cumulative_pct": 1.497,
+                    "density": 0.003988,
+                    "cumulative_pct": 1.4955,
                     "is_negative": true
                   },
                   {
@@ -50359,9 +50359,9 @@
                     "lower": -8.3091,
                     "upper": -7.1221,
                     "center": -7.7156,
-                    "count": 22,
-                    "density": 0.021956,
-                    "cumulative_pct": 3.6926,
+                    "count": 23,
+                    "density": 0.022931,
+                    "cumulative_pct": 3.7886,
                     "is_negative": true
                   },
                   {
@@ -50370,8 +50370,8 @@
                     "upper": -5.935,
                     "center": -6.5286,
                     "count": 32,
-                    "density": 0.031936,
-                    "cumulative_pct": 6.8862,
+                    "density": 0.031904,
+                    "cumulative_pct": 6.9791,
                     "is_negative": true
                   },
                   {
@@ -50380,8 +50380,8 @@
                     "upper": -4.748,
                     "center": -5.3415,
                     "count": 44,
-                    "density": 0.043912,
-                    "cumulative_pct": 11.2774,
+                    "density": 0.043868,
+                    "cumulative_pct": 11.3659,
                     "is_negative": true
                   },
                   {
@@ -50390,8 +50390,8 @@
                     "upper": -3.561,
                     "center": -4.1545,
                     "count": 60,
-                    "density": 0.05988,
-                    "cumulative_pct": 17.2655,
+                    "density": 0.059821,
+                    "cumulative_pct": 17.348,
                     "is_negative": true
                   },
                   {
@@ -50400,8 +50400,8 @@
                     "upper": -2.374,
                     "center": -2.9675,
                     "count": 112,
-                    "density": 0.111776,
-                    "cumulative_pct": 28.4431,
+                    "density": 0.111665,
+                    "cumulative_pct": 28.5145,
                     "is_negative": true
                   },
                   {
@@ -50410,8 +50410,8 @@
                     "upper": -1.187,
                     "center": -1.7805,
                     "count": 97,
-                    "density": 0.096806,
-                    "cumulative_pct": 38.1238,
+                    "density": 0.09671,
+                    "cumulative_pct": 38.1854,
                     "is_negative": true
                   },
                   {
@@ -50420,8 +50420,8 @@
                     "upper": 0.0,
                     "center": -0.5935,
                     "count": 115,
-                    "density": 0.11477,
-                    "cumulative_pct": 49.6008,
+                    "density": 0.114656,
+                    "cumulative_pct": 49.651,
                     "is_negative": true
                   },
                   {
@@ -50430,8 +50430,8 @@
                     "upper": 1.187,
                     "center": 0.5935,
                     "count": 126,
-                    "density": 0.125749,
-                    "cumulative_pct": 62.1756,
+                    "density": 0.125623,
+                    "cumulative_pct": 62.2134,
                     "is_negative": false
                   },
                   {
@@ -50440,8 +50440,8 @@
                     "upper": 2.374,
                     "center": 1.7805,
                     "count": 116,
-                    "density": 0.115768,
-                    "cumulative_pct": 73.7525,
+                    "density": 0.115653,
+                    "cumulative_pct": 73.7787,
                     "is_negative": false
                   },
                   {
@@ -50450,8 +50450,8 @@
                     "upper": 3.561,
                     "center": 2.9675,
                     "count": 86,
-                    "density": 0.085828,
-                    "cumulative_pct": 82.3353,
+                    "density": 0.085743,
+                    "cumulative_pct": 82.3529,
                     "is_negative": false
                   },
                   {
@@ -50460,8 +50460,8 @@
                     "upper": 4.748,
                     "center": 4.1545,
                     "count": 55,
-                    "density": 0.05489,
-                    "cumulative_pct": 87.8244,
+                    "density": 0.054835,
+                    "cumulative_pct": 87.8365,
                     "is_negative": false
                   },
                   {
@@ -50470,8 +50470,8 @@
                     "upper": 5.935,
                     "center": 5.3415,
                     "count": 47,
-                    "density": 0.046906,
-                    "cumulative_pct": 92.515,
+                    "density": 0.046859,
+                    "cumulative_pct": 92.5224,
                     "is_negative": false
                   },
                   {
@@ -50480,8 +50480,8 @@
                     "upper": 7.1221,
                     "center": 6.5286,
                     "count": 23,
-                    "density": 0.022954,
-                    "cumulative_pct": 94.8104,
+                    "density": 0.022931,
+                    "cumulative_pct": 94.8156,
                     "is_negative": false
                   },
                   {
@@ -50490,8 +50490,8 @@
                     "upper": 8.3091,
                     "center": 7.7156,
                     "count": 20,
-                    "density": 0.01996,
-                    "cumulative_pct": 96.8064,
+                    "density": 0.01994,
+                    "cumulative_pct": 96.8096,
                     "is_negative": false
                   },
                   {
@@ -50500,8 +50500,8 @@
                     "upper": 9.4961,
                     "center": 8.9026,
                     "count": 8,
-                    "density": 0.007984,
-                    "cumulative_pct": 97.6048,
+                    "density": 0.007976,
+                    "cumulative_pct": 97.6072,
                     "is_negative": false
                   },
                   {
@@ -50510,8 +50510,8 @@
                     "upper": 10.6831,
                     "center": 10.0896,
                     "count": 5,
-                    "density": 0.00499,
-                    "cumulative_pct": 98.1038,
+                    "density": 0.004985,
+                    "cumulative_pct": 98.1057,
                     "is_negative": false
                   },
                   {
@@ -50520,8 +50520,8 @@
                     "upper": 11.8701,
                     "center": 11.2766,
                     "count": 6,
-                    "density": 0.005988,
-                    "cumulative_pct": 98.7026,
+                    "density": 0.005982,
+                    "cumulative_pct": 98.7039,
                     "is_negative": false
                   },
                   {
@@ -50530,8 +50530,8 @@
                     "upper": 13.0571,
                     "center": 12.4636,
                     "count": 4,
-                    "density": 0.003992,
-                    "cumulative_pct": 99.1018,
+                    "density": 0.003988,
+                    "cumulative_pct": 99.1027,
                     "is_negative": false
                   },
                   {
@@ -50541,7 +50541,7 @@
                     "center": 13.6506,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.1018,
+                    "cumulative_pct": 99.1027,
                     "is_negative": false
                   },
                   {
@@ -50550,8 +50550,8 @@
                     "upper": 15.4311,
                     "center": 14.8376,
                     "count": 2,
-                    "density": 0.001996,
-                    "cumulative_pct": 99.3014,
+                    "density": 0.001994,
+                    "cumulative_pct": 99.3021,
                     "is_negative": false
                   },
                   {
@@ -50561,7 +50561,7 @@
                     "center": 16.0246,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.3014,
+                    "cumulative_pct": 99.3021,
                     "is_negative": false
                   },
                   {
@@ -50570,8 +50570,8 @@
                     "upper": 17.8051,
                     "center": 17.2116,
                     "count": 2,
-                    "density": 0.001996,
-                    "cumulative_pct": 99.501,
+                    "density": 0.001994,
+                    "cumulative_pct": 99.5015,
                     "is_negative": false
                   },
                   {
@@ -50581,7 +50581,7 @@
                     "center": 18.3986,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.501,
+                    "cumulative_pct": 99.5015,
                     "is_negative": false
                   },
                   {
@@ -50591,7 +50591,7 @@
                     "center": 19.5857,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.501,
+                    "cumulative_pct": 99.5015,
                     "is_negative": false
                   },
                   {
@@ -50600,8 +50600,8 @@
                     "upper": 21.3662,
                     "center": 20.7727,
                     "count": 1,
-                    "density": 0.000998,
-                    "cumulative_pct": 99.6008,
+                    "density": 0.000997,
+                    "cumulative_pct": 99.6012,
                     "is_negative": false
                   },
                   {
@@ -50611,7 +50611,7 @@
                     "center": 21.9597,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.6008,
+                    "cumulative_pct": 99.6012,
                     "is_negative": false
                   },
                   {
@@ -50621,7 +50621,7 @@
                     "center": 23.1467,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.6008,
+                    "cumulative_pct": 99.6012,
                     "is_negative": false
                   },
                   {
@@ -50630,8 +50630,8 @@
                     "upper": 24.9272,
                     "center": 24.3337,
                     "count": 1,
-                    "density": 0.000998,
-                    "cumulative_pct": 99.7006,
+                    "density": 0.000997,
+                    "cumulative_pct": 99.7009,
                     "is_negative": false
                   },
                   {
@@ -50640,8 +50640,8 @@
                     "upper": 26.1142,
                     "center": 25.5207,
                     "count": 2,
-                    "density": 0.001996,
-                    "cumulative_pct": 99.9002,
+                    "density": 0.001994,
+                    "cumulative_pct": 99.9003,
                     "is_negative": false
                   },
                   {
@@ -50651,7 +50651,7 @@
                     "center": 26.7077,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.9002,
+                    "cumulative_pct": 99.9003,
                     "is_negative": false
                   },
                   {
@@ -50661,7 +50661,7 @@
                     "center": 27.8947,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.9002,
+                    "cumulative_pct": 99.9003,
                     "is_negative": false
                   },
                   {
@@ -50670,7 +50670,7 @@
                     "upper": 29.6752,
                     "center": 29.0817,
                     "count": 1,
-                    "density": 0.000998,
+                    "density": 0.000997,
                     "cumulative_pct": 100.0,
                     "is_negative": false
                   },
@@ -50831,23 +50831,23 @@
               "horizon_key": "5d",
               "horizon_days": 5,
               "horizon_label": "5-Day Swing Cycle",
-              "n_observations": 998,
+              "n_observations": 999,
               "moments": {
-                "mean": 0.4965,
-                "median": -0.1761,
-                "std": 11.0126,
-                "ann_volatility": 78.18,
-                "skewness": 1.9065,
-                "excess_kurtosis": 19.3631
+                "mean": 0.4807,
+                "median": -0.1829,
+                "std": 11.0178,
+                "ann_volatility": 78.22,
+                "skewness": 1.9038,
+                "excess_kurtosis": 19.3117
               },
               "risk_metrics": {
-                "var_95": -14.04,
-                "cvar_95": -20.13,
+                "var_95": -14.05,
+                "cvar_95": -20.15,
                 "var_99": -22.34,
-                "cvar_99": -32.93,
+                "cvar_99": -32.92,
                 "max_gain": 119.14,
                 "max_drawdown": -53.55,
-                "win_rate": 48.4
+                "win_rate": 48.35
               },
               "histogram": {
                 "bin_count": 80,
@@ -51081,8 +51081,8 @@
                     "upper": -50.6362,
                     "center": -52.1255,
                     "count": 3,
-                    "density": 0.003006,
-                    "cumulative_pct": 0.3006,
+                    "density": 0.003003,
+                    "cumulative_pct": 0.3003,
                     "is_negative": true
                   },
                   {
@@ -51092,7 +51092,7 @@
                     "center": -49.1469,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.3006,
+                    "cumulative_pct": 0.3003,
                     "is_negative": true
                   },
                   {
@@ -51102,7 +51102,7 @@
                     "center": -46.1683,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.3006,
+                    "cumulative_pct": 0.3003,
                     "is_negative": true
                   },
                   {
@@ -51112,7 +51112,7 @@
                     "center": -43.1897,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.3006,
+                    "cumulative_pct": 0.3003,
                     "is_negative": true
                   },
                   {
@@ -51122,7 +51122,7 @@
                     "center": -40.2111,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.3006,
+                    "cumulative_pct": 0.3003,
                     "is_negative": true
                   },
                   {
@@ -51132,7 +51132,7 @@
                     "center": -37.2325,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.3006,
+                    "cumulative_pct": 0.3003,
                     "is_negative": true
                   },
                   {
@@ -51142,7 +51142,7 @@
                     "center": -34.2539,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.3006,
+                    "cumulative_pct": 0.3003,
                     "is_negative": true
                   },
                   {
@@ -51152,7 +51152,7 @@
                     "center": -31.2753,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.3006,
+                    "cumulative_pct": 0.3003,
                     "is_negative": true
                   },
                   {
@@ -51161,8 +51161,8 @@
                     "upper": -26.8074,
                     "center": -28.2967,
                     "count": 2,
-                    "density": 0.002004,
-                    "cumulative_pct": 0.501,
+                    "density": 0.002002,
+                    "cumulative_pct": 0.5005,
                     "is_negative": true
                   },
                   {
@@ -51171,8 +51171,8 @@
                     "upper": -23.8288,
                     "center": -25.3181,
                     "count": 1,
-                    "density": 0.001002,
-                    "cumulative_pct": 0.6012,
+                    "density": 0.001001,
+                    "cumulative_pct": 0.6006,
                     "is_negative": true
                   },
                   {
@@ -51181,8 +51181,8 @@
                     "upper": -20.8502,
                     "center": -22.3395,
                     "count": 8,
-                    "density": 0.008016,
-                    "cumulative_pct": 1.4028,
+                    "density": 0.008008,
+                    "cumulative_pct": 1.4014,
                     "is_negative": true
                   },
                   {
@@ -51191,8 +51191,8 @@
                     "upper": -17.8716,
                     "center": -19.3609,
                     "count": 9,
-                    "density": 0.009018,
-                    "cumulative_pct": 2.3046,
+                    "density": 0.009009,
+                    "cumulative_pct": 2.3023,
                     "is_negative": true
                   },
                   {
@@ -51200,9 +51200,9 @@
                     "lower": -17.8716,
                     "upper": -14.893,
                     "center": -16.3823,
-                    "count": 18,
-                    "density": 0.018036,
-                    "cumulative_pct": 4.1082,
+                    "count": 19,
+                    "density": 0.019019,
+                    "cumulative_pct": 4.2042,
                     "is_negative": true
                   },
                   {
@@ -51211,8 +51211,8 @@
                     "upper": -11.9144,
                     "center": -13.4037,
                     "count": 35,
-                    "density": 0.03507,
-                    "cumulative_pct": 7.6152,
+                    "density": 0.035035,
+                    "cumulative_pct": 7.7077,
                     "is_negative": true
                   },
                   {
@@ -51221,8 +51221,8 @@
                     "upper": -8.9358,
                     "center": -10.4251,
                     "count": 72,
-                    "density": 0.072144,
-                    "cumulative_pct": 14.8297,
+                    "density": 0.072072,
+                    "cumulative_pct": 14.9149,
                     "is_negative": true
                   },
                   {
@@ -51231,8 +51231,8 @@
                     "upper": -5.9572,
                     "center": -7.4465,
                     "count": 89,
-                    "density": 0.089178,
-                    "cumulative_pct": 23.7475,
+                    "density": 0.089089,
+                    "cumulative_pct": 23.8238,
                     "is_negative": true
                   },
                   {
@@ -51241,8 +51241,8 @@
                     "upper": -2.9786,
                     "center": -4.4679,
                     "count": 134,
-                    "density": 0.134269,
-                    "cumulative_pct": 37.1743,
+                    "density": 0.134134,
+                    "cumulative_pct": 37.2372,
                     "is_negative": true
                   },
                   {
@@ -51251,8 +51251,8 @@
                     "upper": 0.0,
                     "center": -1.4893,
                     "count": 139,
-                    "density": 0.139279,
-                    "cumulative_pct": 51.1022,
+                    "density": 0.139139,
+                    "cumulative_pct": 51.1512,
                     "is_negative": true
                   },
                   {
@@ -51261,8 +51261,8 @@
                     "upper": 2.9786,
                     "center": 1.4893,
                     "count": 122,
-                    "density": 0.122244,
-                    "cumulative_pct": 63.3267,
+                    "density": 0.122122,
+                    "cumulative_pct": 63.3634,
                     "is_negative": false
                   },
                   {
@@ -51271,8 +51271,8 @@
                     "upper": 5.9572,
                     "center": 4.4679,
                     "count": 120,
-                    "density": 0.12024,
-                    "cumulative_pct": 75.3507,
+                    "density": 0.12012,
+                    "cumulative_pct": 75.3754,
                     "is_negative": false
                   },
                   {
@@ -51281,8 +51281,8 @@
                     "upper": 8.9358,
                     "center": 7.4465,
                     "count": 76,
-                    "density": 0.076152,
-                    "cumulative_pct": 82.9659,
+                    "density": 0.076076,
+                    "cumulative_pct": 82.983,
                     "is_negative": false
                   },
                   {
@@ -51291,8 +51291,8 @@
                     "upper": 11.9144,
                     "center": 10.4251,
                     "count": 63,
-                    "density": 0.063126,
-                    "cumulative_pct": 89.2786,
+                    "density": 0.063063,
+                    "cumulative_pct": 89.2893,
                     "is_negative": false
                   },
                   {
@@ -51301,8 +51301,8 @@
                     "upper": 14.893,
                     "center": 13.4037,
                     "count": 48,
-                    "density": 0.048096,
-                    "cumulative_pct": 94.0882,
+                    "density": 0.048048,
+                    "cumulative_pct": 94.0941,
                     "is_negative": false
                   },
                   {
@@ -51311,8 +51311,8 @@
                     "upper": 17.8716,
                     "center": 16.3823,
                     "count": 22,
-                    "density": 0.022044,
-                    "cumulative_pct": 96.2926,
+                    "density": 0.022022,
+                    "cumulative_pct": 96.2963,
                     "is_negative": false
                   },
                   {
@@ -51321,8 +51321,8 @@
                     "upper": 20.8502,
                     "center": 19.3609,
                     "count": 15,
-                    "density": 0.01503,
-                    "cumulative_pct": 97.7956,
+                    "density": 0.015015,
+                    "cumulative_pct": 97.7978,
                     "is_negative": false
                   },
                   {
@@ -51331,8 +51331,8 @@
                     "upper": 23.8288,
                     "center": 22.3395,
                     "count": 7,
-                    "density": 0.007014,
-                    "cumulative_pct": 98.497,
+                    "density": 0.007007,
+                    "cumulative_pct": 98.4985,
                     "is_negative": false
                   },
                   {
@@ -51341,8 +51341,8 @@
                     "upper": 26.8074,
                     "center": 25.3181,
                     "count": 5,
-                    "density": 0.00501,
-                    "cumulative_pct": 98.998,
+                    "density": 0.005005,
+                    "cumulative_pct": 98.999,
                     "is_negative": false
                   },
                   {
@@ -51351,8 +51351,8 @@
                     "upper": 29.786,
                     "center": 28.2967,
                     "count": 1,
-                    "density": 0.001002,
-                    "cumulative_pct": 99.0982,
+                    "density": 0.001001,
+                    "cumulative_pct": 99.0991,
                     "is_negative": false
                   },
                   {
@@ -51361,8 +51361,8 @@
                     "upper": 32.7646,
                     "center": 31.2753,
                     "count": 3,
-                    "density": 0.003006,
-                    "cumulative_pct": 99.3988,
+                    "density": 0.003003,
+                    "cumulative_pct": 99.3994,
                     "is_negative": false
                   },
                   {
@@ -51372,7 +51372,7 @@
                     "center": 34.2539,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.3988,
+                    "cumulative_pct": 99.3994,
                     "is_negative": false
                   },
                   {
@@ -51382,7 +51382,7 @@
                     "center": 37.2325,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.3988,
+                    "cumulative_pct": 99.3994,
                     "is_negative": false
                   },
                   {
@@ -51392,7 +51392,7 @@
                     "center": 40.2111,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.3988,
+                    "cumulative_pct": 99.3994,
                     "is_negative": false
                   },
                   {
@@ -51401,8 +51401,8 @@
                     "upper": 44.679,
                     "center": 43.1897,
                     "count": 1,
-                    "density": 0.001002,
-                    "cumulative_pct": 99.499,
+                    "density": 0.001001,
+                    "cumulative_pct": 99.4995,
                     "is_negative": false
                   },
                   {
@@ -51412,7 +51412,7 @@
                     "center": 46.1683,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.499,
+                    "cumulative_pct": 99.4995,
                     "is_negative": false
                   },
                   {
@@ -51422,7 +51422,7 @@
                     "center": 49.1469,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.499,
+                    "cumulative_pct": 99.4995,
                     "is_negative": false
                   },
                   {
@@ -51431,8 +51431,8 @@
                     "upper": 53.6148,
                     "center": 52.1255,
                     "count": 1,
-                    "density": 0.001002,
-                    "cumulative_pct": 99.5992,
+                    "density": 0.001001,
+                    "cumulative_pct": 99.5996,
                     "is_negative": false
                   },
                   {
@@ -51442,7 +51442,7 @@
                     "center": 55.1041,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5992,
+                    "cumulative_pct": 99.5996,
                     "is_negative": false
                   },
                   {
@@ -51452,7 +51452,7 @@
                     "center": 58.0827,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5992,
+                    "cumulative_pct": 99.5996,
                     "is_negative": false
                   },
                   {
@@ -51461,8 +51461,8 @@
                     "upper": 62.5506,
                     "center": 61.0613,
                     "count": 1,
-                    "density": 0.001002,
-                    "cumulative_pct": 99.6994,
+                    "density": 0.001001,
+                    "cumulative_pct": 99.6997,
                     "is_negative": false
                   },
                   {
@@ -51472,7 +51472,7 @@
                     "center": 64.0399,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.6994,
+                    "cumulative_pct": 99.6997,
                     "is_negative": false
                   },
                   {
@@ -51482,7 +51482,7 @@
                     "center": 67.0185,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.6994,
+                    "cumulative_pct": 99.6997,
                     "is_negative": false
                   },
                   {
@@ -51491,8 +51491,8 @@
                     "upper": 71.4864,
                     "center": 69.9971,
                     "count": 1,
-                    "density": 0.001002,
-                    "cumulative_pct": 99.7996,
+                    "density": 0.001001,
+                    "cumulative_pct": 99.7998,
                     "is_negative": false
                   },
                   {
@@ -51502,7 +51502,7 @@
                     "center": 72.9757,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.7996,
+                    "cumulative_pct": 99.7998,
                     "is_negative": false
                   },
                   {
@@ -51512,7 +51512,7 @@
                     "center": 75.9543,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.7996,
+                    "cumulative_pct": 99.7998,
                     "is_negative": false
                   },
                   {
@@ -51521,8 +51521,8 @@
                     "upper": 80.4222,
                     "center": 78.9329,
                     "count": 1,
-                    "density": 0.001002,
-                    "cumulative_pct": 99.8998,
+                    "density": 0.001001,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51532,7 +51532,7 @@
                     "center": 81.9115,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51542,7 +51542,7 @@
                     "center": 84.8901,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51552,7 +51552,7 @@
                     "center": 87.8687,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51562,7 +51562,7 @@
                     "center": 90.8473,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51572,7 +51572,7 @@
                     "center": 93.8259,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51582,7 +51582,7 @@
                     "center": 96.8045,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51592,7 +51592,7 @@
                     "center": 99.7831,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51602,7 +51602,7 @@
                     "center": 102.7617,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51612,7 +51612,7 @@
                     "center": 105.7403,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51622,7 +51622,7 @@
                     "center": 108.7189,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51632,7 +51632,7 @@
                     "center": 111.6975,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51642,7 +51642,7 @@
                     "center": 114.6761,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8998,
+                    "cumulative_pct": 99.8999,
                     "is_negative": false
                   },
                   {
@@ -51651,7 +51651,7 @@
                     "upper": 119.144,
                     "center": 117.6547,
                     "count": 1,
-                    "density": 0.001002,
+                    "density": 0.001001,
                     "cumulative_pct": 100.0,
                     "is_negative": false
                   }
@@ -51662,23 +51662,23 @@
               "horizon_key": "21d",
               "horizon_days": 21,
               "horizon_label": "21-Day Monthly Cycle",
-              "n_observations": 982,
+              "n_observations": 983,
               "moments": {
-                "mean": 1.7288,
-                "median": 1.7474,
-                "std": 17.6296,
+                "mean": 1.7122,
+                "median": 1.652,
+                "std": 17.6305,
                 "ann_volatility": 61.07,
-                "skewness": 0.1943,
-                "excess_kurtosis": 1.1158
+                "skewness": 0.1953,
+                "excess_kurtosis": 1.1136
               },
               "risk_metrics": {
-                "var_95": -26.05,
+                "var_95": -26.04,
                 "cvar_95": -35.76,
                 "var_99": -40.52,
                 "cvar_99": -48.65,
                 "max_gain": 70.87,
                 "max_drawdown": -61.68,
-                "win_rate": 54.38
+                "win_rate": 54.32
               },
               "histogram": {
                 "bin_count": 80,
@@ -51742,8 +51742,8 @@
                     "upper": -60.2365,
                     "center": -61.1223,
                     "count": 1,
-                    "density": 0.001018,
-                    "cumulative_pct": 0.1018,
+                    "density": 0.001017,
+                    "cumulative_pct": 0.1017,
                     "is_negative": true
                   },
                   {
@@ -51752,8 +51752,8 @@
                     "upper": -58.4649,
                     "center": -59.3507,
                     "count": 1,
-                    "density": 0.001018,
-                    "cumulative_pct": 0.2037,
+                    "density": 0.001017,
+                    "cumulative_pct": 0.2035,
                     "is_negative": true
                   },
                   {
@@ -51763,7 +51763,7 @@
                     "center": -57.579,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.2037,
+                    "cumulative_pct": 0.2035,
                     "is_negative": true
                   },
                   {
@@ -51772,8 +51772,8 @@
                     "upper": -54.9215,
                     "center": -55.8074,
                     "count": 1,
-                    "density": 0.001018,
-                    "cumulative_pct": 0.3055,
+                    "density": 0.001017,
+                    "cumulative_pct": 0.3052,
                     "is_negative": true
                   },
                   {
@@ -51783,7 +51783,7 @@
                     "center": -54.0357,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.3055,
+                    "cumulative_pct": 0.3052,
                     "is_negative": true
                   },
                   {
@@ -51793,7 +51793,7 @@
                     "center": -52.264,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.3055,
+                    "cumulative_pct": 0.3052,
                     "is_negative": true
                   },
                   {
@@ -51803,7 +51803,7 @@
                     "center": -50.4924,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.3055,
+                    "cumulative_pct": 0.3052,
                     "is_negative": true
                   },
                   {
@@ -51812,8 +51812,8 @@
                     "upper": -47.8349,
                     "center": -48.7207,
                     "count": 1,
-                    "density": 0.001018,
-                    "cumulative_pct": 0.4073,
+                    "density": 0.001017,
+                    "cumulative_pct": 0.4069,
                     "is_negative": true
                   },
                   {
@@ -51823,7 +51823,7 @@
                     "center": -46.949,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.4073,
+                    "cumulative_pct": 0.4069,
                     "is_negative": true
                   },
                   {
@@ -51832,8 +51832,8 @@
                     "upper": -44.2916,
                     "center": -45.1774,
                     "count": 3,
-                    "density": 0.003055,
-                    "cumulative_pct": 0.7128,
+                    "density": 0.003052,
+                    "cumulative_pct": 0.7121,
                     "is_negative": true
                   },
                   {
@@ -51842,8 +51842,8 @@
                     "upper": -42.5199,
                     "center": -43.4057,
                     "count": 1,
-                    "density": 0.001018,
-                    "cumulative_pct": 0.8147,
+                    "density": 0.001017,
+                    "cumulative_pct": 0.8138,
                     "is_negative": true
                   },
                   {
@@ -51852,8 +51852,8 @@
                     "upper": -40.7482,
                     "center": -41.6341,
                     "count": 2,
-                    "density": 0.002037,
-                    "cumulative_pct": 1.0183,
+                    "density": 0.002035,
+                    "cumulative_pct": 1.0173,
                     "is_negative": true
                   },
                   {
@@ -51862,8 +51862,8 @@
                     "upper": -38.9766,
                     "center": -39.8624,
                     "count": 5,
-                    "density": 0.005092,
-                    "cumulative_pct": 1.5275,
+                    "density": 0.005086,
+                    "cumulative_pct": 1.5259,
                     "is_negative": true
                   },
                   {
@@ -51872,8 +51872,8 @@
                     "upper": -37.2049,
                     "center": -38.0907,
                     "count": 4,
-                    "density": 0.004073,
-                    "cumulative_pct": 1.9348,
+                    "density": 0.004069,
+                    "cumulative_pct": 1.9329,
                     "is_negative": true
                   },
                   {
@@ -51882,8 +51882,8 @@
                     "upper": -35.4332,
                     "center": -36.3191,
                     "count": 2,
-                    "density": 0.002037,
-                    "cumulative_pct": 2.1385,
+                    "density": 0.002035,
+                    "cumulative_pct": 2.1363,
                     "is_negative": true
                   },
                   {
@@ -51892,8 +51892,8 @@
                     "upper": -33.6616,
                     "center": -34.5474,
                     "count": 5,
-                    "density": 0.005092,
-                    "cumulative_pct": 2.6477,
+                    "density": 0.005086,
+                    "cumulative_pct": 2.645,
                     "is_negative": true
                   },
                   {
@@ -51902,8 +51902,8 @@
                     "upper": -31.8899,
                     "center": -32.7758,
                     "count": 2,
-                    "density": 0.002037,
-                    "cumulative_pct": 2.8513,
+                    "density": 0.002035,
+                    "cumulative_pct": 2.8484,
                     "is_negative": true
                   },
                   {
@@ -51912,8 +51912,8 @@
                     "upper": -30.1183,
                     "center": -31.0041,
                     "count": 8,
-                    "density": 0.008147,
-                    "cumulative_pct": 3.666,
+                    "density": 0.008138,
+                    "cumulative_pct": 3.6623,
                     "is_negative": true
                   },
                   {
@@ -51922,8 +51922,8 @@
                     "upper": -28.3466,
                     "center": -29.2324,
                     "count": 7,
-                    "density": 0.007128,
-                    "cumulative_pct": 4.3788,
+                    "density": 0.007121,
+                    "cumulative_pct": 4.3744,
                     "is_negative": true
                   },
                   {
@@ -51932,8 +51932,8 @@
                     "upper": -26.5749,
                     "center": -27.4608,
                     "count": 5,
-                    "density": 0.005092,
-                    "cumulative_pct": 4.888,
+                    "density": 0.005086,
+                    "cumulative_pct": 4.883,
                     "is_negative": true
                   },
                   {
@@ -51942,8 +51942,8 @@
                     "upper": -24.8033,
                     "center": -25.6891,
                     "count": 12,
-                    "density": 0.01222,
-                    "cumulative_pct": 6.11,
+                    "density": 0.012208,
+                    "cumulative_pct": 6.1038,
                     "is_negative": true
                   },
                   {
@@ -51952,8 +51952,8 @@
                     "upper": -23.0316,
                     "center": -23.9174,
                     "count": 13,
-                    "density": 0.013238,
-                    "cumulative_pct": 7.4338,
+                    "density": 0.013225,
+                    "cumulative_pct": 7.4262,
                     "is_negative": true
                   },
                   {
@@ -51962,8 +51962,8 @@
                     "upper": -21.2599,
                     "center": -22.1458,
                     "count": 8,
-                    "density": 0.008147,
-                    "cumulative_pct": 8.2485,
+                    "density": 0.008138,
+                    "cumulative_pct": 8.2401,
                     "is_negative": true
                   },
                   {
@@ -51971,9 +51971,9 @@
                     "lower": -21.2599,
                     "upper": -19.4883,
                     "center": -20.3741,
-                    "count": 18,
-                    "density": 0.01833,
-                    "cumulative_pct": 10.0815,
+                    "count": 19,
+                    "density": 0.019329,
+                    "cumulative_pct": 10.1729,
                     "is_negative": true
                   },
                   {
@@ -51982,8 +51982,8 @@
                     "upper": -17.7166,
                     "center": -18.6025,
                     "count": 21,
-                    "density": 0.021385,
-                    "cumulative_pct": 12.22,
+                    "density": 0.021363,
+                    "cumulative_pct": 12.3093,
                     "is_negative": true
                   },
                   {
@@ -51992,8 +51992,8 @@
                     "upper": -15.945,
                     "center": -16.8308,
                     "count": 19,
-                    "density": 0.019348,
-                    "cumulative_pct": 14.1548,
+                    "density": 0.019329,
+                    "cumulative_pct": 14.2421,
                     "is_negative": true
                   },
                   {
@@ -52001,9 +52001,9 @@
                     "lower": -15.945,
                     "upper": -14.1733,
                     "center": -15.0591,
-                    "count": 18,
-                    "density": 0.01833,
-                    "cumulative_pct": 15.9878,
+                    "count": 17,
+                    "density": 0.017294,
+                    "cumulative_pct": 15.9715,
                     "is_negative": true
                   },
                   {
@@ -52012,8 +52012,8 @@
                     "upper": -12.4016,
                     "center": -13.2875,
                     "count": 18,
-                    "density": 0.01833,
-                    "cumulative_pct": 17.8208,
+                    "density": 0.018311,
+                    "cumulative_pct": 17.8026,
                     "is_negative": true
                   },
                   {
@@ -52022,8 +52022,8 @@
                     "upper": -10.63,
                     "center": -11.5158,
                     "count": 29,
-                    "density": 0.029532,
-                    "cumulative_pct": 20.7739,
+                    "density": 0.029502,
+                    "cumulative_pct": 20.7528,
                     "is_negative": true
                   },
                   {
@@ -52032,8 +52032,8 @@
                     "upper": -8.8583,
                     "center": -9.7441,
                     "count": 33,
-                    "density": 0.033605,
-                    "cumulative_pct": 24.1344,
+                    "density": 0.033571,
+                    "cumulative_pct": 24.1099,
                     "is_negative": true
                   },
                   {
@@ -52041,9 +52041,9 @@
                     "lower": -8.8583,
                     "upper": -7.0866,
                     "center": -7.9725,
-                    "count": 42,
-                    "density": 0.04277,
-                    "cumulative_pct": 28.4114,
+                    "count": 43,
+                    "density": 0.043744,
+                    "cumulative_pct": 28.4842,
                     "is_negative": true
                   },
                   {
@@ -52052,8 +52052,8 @@
                     "upper": -5.315,
                     "center": -6.2008,
                     "count": 43,
-                    "density": 0.043788,
-                    "cumulative_pct": 32.7902,
+                    "density": 0.043744,
+                    "cumulative_pct": 32.8586,
                     "is_negative": true
                   },
                   {
@@ -52062,8 +52062,8 @@
                     "upper": -3.5433,
                     "center": -4.4292,
                     "count": 38,
-                    "density": 0.038697,
-                    "cumulative_pct": 36.6599,
+                    "density": 0.038657,
+                    "cumulative_pct": 36.7243,
                     "is_negative": true
                   },
                   {
@@ -52072,8 +52072,8 @@
                     "upper": -1.7717,
                     "center": -2.6575,
                     "count": 40,
-                    "density": 0.040733,
-                    "cumulative_pct": 40.7332,
+                    "density": 0.040692,
+                    "cumulative_pct": 40.7935,
                     "is_negative": true
                   },
                   {
@@ -52082,8 +52082,8 @@
                     "upper": 0.0,
                     "center": -0.8858,
                     "count": 48,
-                    "density": 0.04888,
-                    "cumulative_pct": 45.6212,
+                    "density": 0.04883,
+                    "cumulative_pct": 45.6765,
                     "is_negative": true
                   },
                   {
@@ -52092,8 +52092,8 @@
                     "upper": 1.7717,
                     "center": 0.8858,
                     "count": 43,
-                    "density": 0.043788,
-                    "cumulative_pct": 50.0,
+                    "density": 0.043744,
+                    "cumulative_pct": 50.0509,
                     "is_negative": false
                   },
                   {
@@ -52102,8 +52102,8 @@
                     "upper": 3.5433,
                     "center": 2.6575,
                     "count": 49,
-                    "density": 0.049898,
-                    "cumulative_pct": 54.9898,
+                    "density": 0.049847,
+                    "cumulative_pct": 55.0356,
                     "is_negative": false
                   },
                   {
@@ -52112,8 +52112,8 @@
                     "upper": 5.315,
                     "center": 4.4292,
                     "count": 70,
-                    "density": 0.071283,
-                    "cumulative_pct": 62.1181,
+                    "density": 0.071211,
+                    "cumulative_pct": 62.1567,
                     "is_negative": false
                   },
                   {
@@ -52122,8 +52122,8 @@
                     "upper": 7.0866,
                     "center": 6.2008,
                     "count": 38,
-                    "density": 0.038697,
-                    "cumulative_pct": 65.9878,
+                    "density": 0.038657,
+                    "cumulative_pct": 66.0224,
                     "is_negative": false
                   },
                   {
@@ -52132,8 +52132,8 @@
                     "upper": 8.8583,
                     "center": 7.9725,
                     "count": 42,
-                    "density": 0.04277,
-                    "cumulative_pct": 70.2648,
+                    "density": 0.042726,
+                    "cumulative_pct": 70.295,
                     "is_negative": false
                   },
                   {
@@ -52142,8 +52142,8 @@
                     "upper": 10.63,
                     "center": 9.7441,
                     "count": 31,
-                    "density": 0.031568,
-                    "cumulative_pct": 73.4216,
+                    "density": 0.031536,
+                    "cumulative_pct": 73.4486,
                     "is_negative": false
                   },
                   {
@@ -52152,8 +52152,8 @@
                     "upper": 12.4016,
                     "center": 11.5158,
                     "count": 38,
-                    "density": 0.038697,
-                    "cumulative_pct": 77.2912,
+                    "density": 0.038657,
+                    "cumulative_pct": 77.3143,
                     "is_negative": false
                   },
                   {
@@ -52162,8 +52162,8 @@
                     "upper": 14.1733,
                     "center": 13.2875,
                     "count": 25,
-                    "density": 0.025458,
-                    "cumulative_pct": 79.8371,
+                    "density": 0.025432,
+                    "cumulative_pct": 79.8576,
                     "is_negative": false
                   },
                   {
@@ -52172,8 +52172,8 @@
                     "upper": 15.945,
                     "center": 15.0591,
                     "count": 20,
-                    "density": 0.020367,
-                    "cumulative_pct": 81.8737,
+                    "density": 0.020346,
+                    "cumulative_pct": 81.8922,
                     "is_negative": false
                   },
                   {
@@ -52182,8 +52182,8 @@
                     "upper": 17.7166,
                     "center": 16.8308,
                     "count": 27,
-                    "density": 0.027495,
-                    "cumulative_pct": 84.6232,
+                    "density": 0.027467,
+                    "cumulative_pct": 84.6389,
                     "is_negative": false
                   },
                   {
@@ -52192,8 +52192,8 @@
                     "upper": 19.4883,
                     "center": 18.6025,
                     "count": 21,
-                    "density": 0.021385,
-                    "cumulative_pct": 86.7617,
+                    "density": 0.021363,
+                    "cumulative_pct": 86.7752,
                     "is_negative": false
                   },
                   {
@@ -52202,8 +52202,8 @@
                     "upper": 21.2599,
                     "center": 20.3741,
                     "count": 21,
-                    "density": 0.021385,
-                    "cumulative_pct": 88.9002,
+                    "density": 0.021363,
+                    "cumulative_pct": 88.9115,
                     "is_negative": false
                   },
                   {
@@ -52212,8 +52212,8 @@
                     "upper": 23.0316,
                     "center": 22.1458,
                     "count": 8,
-                    "density": 0.008147,
-                    "cumulative_pct": 89.7149,
+                    "density": 0.008138,
+                    "cumulative_pct": 89.7253,
                     "is_negative": false
                   },
                   {
@@ -52222,8 +52222,8 @@
                     "upper": 24.8033,
                     "center": 23.9174,
                     "count": 14,
-                    "density": 0.014257,
-                    "cumulative_pct": 91.1405,
+                    "density": 0.014242,
+                    "cumulative_pct": 91.1495,
                     "is_negative": false
                   },
                   {
@@ -52232,8 +52232,8 @@
                     "upper": 26.5749,
                     "center": 25.6891,
                     "count": 13,
-                    "density": 0.013238,
-                    "cumulative_pct": 92.4644,
+                    "density": 0.013225,
+                    "cumulative_pct": 92.472,
                     "is_negative": false
                   },
                   {
@@ -52242,8 +52242,8 @@
                     "upper": 28.3466,
                     "center": 27.4608,
                     "count": 10,
-                    "density": 0.010183,
-                    "cumulative_pct": 93.4827,
+                    "density": 0.010173,
+                    "cumulative_pct": 93.4893,
                     "is_negative": false
                   },
                   {
@@ -52252,8 +52252,8 @@
                     "upper": 30.1183,
                     "center": 29.2324,
                     "count": 10,
-                    "density": 0.010183,
-                    "cumulative_pct": 94.501,
+                    "density": 0.010173,
+                    "cumulative_pct": 94.5066,
                     "is_negative": false
                   },
                   {
@@ -52262,8 +52262,8 @@
                     "upper": 31.8899,
                     "center": 31.0041,
                     "count": 7,
-                    "density": 0.007128,
-                    "cumulative_pct": 95.2138,
+                    "density": 0.007121,
+                    "cumulative_pct": 95.2187,
                     "is_negative": false
                   },
                   {
@@ -52272,8 +52272,8 @@
                     "upper": 33.6616,
                     "center": 32.7758,
                     "count": 6,
-                    "density": 0.00611,
-                    "cumulative_pct": 95.8248,
+                    "density": 0.006104,
+                    "cumulative_pct": 95.8291,
                     "is_negative": false
                   },
                   {
@@ -52282,8 +52282,8 @@
                     "upper": 35.4332,
                     "center": 34.5474,
                     "count": 6,
-                    "density": 0.00611,
-                    "cumulative_pct": 96.4358,
+                    "density": 0.006104,
+                    "cumulative_pct": 96.4395,
                     "is_negative": false
                   },
                   {
@@ -52292,8 +52292,8 @@
                     "upper": 37.2049,
                     "center": 36.3191,
                     "count": 6,
-                    "density": 0.00611,
-                    "cumulative_pct": 97.0468,
+                    "density": 0.006104,
+                    "cumulative_pct": 97.0498,
                     "is_negative": false
                   },
                   {
@@ -52302,8 +52302,8 @@
                     "upper": 38.9766,
                     "center": 38.0907,
                     "count": 5,
-                    "density": 0.005092,
-                    "cumulative_pct": 97.556,
+                    "density": 0.005086,
+                    "cumulative_pct": 97.5585,
                     "is_negative": false
                   },
                   {
@@ -52312,8 +52312,8 @@
                     "upper": 40.7482,
                     "center": 39.8624,
                     "count": 2,
-                    "density": 0.002037,
-                    "cumulative_pct": 97.7597,
+                    "density": 0.002035,
+                    "cumulative_pct": 97.762,
                     "is_negative": false
                   },
                   {
@@ -52323,7 +52323,7 @@
                     "center": 41.6341,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 97.7597,
+                    "cumulative_pct": 97.762,
                     "is_negative": false
                   },
                   {
@@ -52332,8 +52332,8 @@
                     "upper": 44.2916,
                     "center": 43.4057,
                     "count": 4,
-                    "density": 0.004073,
-                    "cumulative_pct": 98.167,
+                    "density": 0.004069,
+                    "cumulative_pct": 98.1689,
                     "is_negative": false
                   },
                   {
@@ -52342,8 +52342,8 @@
                     "upper": 46.0632,
                     "center": 45.1774,
                     "count": 2,
-                    "density": 0.002037,
-                    "cumulative_pct": 98.3707,
+                    "density": 0.002035,
+                    "cumulative_pct": 98.3723,
                     "is_negative": false
                   },
                   {
@@ -52352,8 +52352,8 @@
                     "upper": 47.8349,
                     "center": 46.949,
                     "count": 1,
-                    "density": 0.001018,
-                    "cumulative_pct": 98.4725,
+                    "density": 0.001017,
+                    "cumulative_pct": 98.4741,
                     "is_negative": false
                   },
                   {
@@ -52362,8 +52362,8 @@
                     "upper": 49.6065,
                     "center": 48.7207,
                     "count": 3,
-                    "density": 0.003055,
-                    "cumulative_pct": 98.778,
+                    "density": 0.003052,
+                    "cumulative_pct": 98.7792,
                     "is_negative": false
                   },
                   {
@@ -52372,8 +52372,8 @@
                     "upper": 51.3782,
                     "center": 50.4924,
                     "count": 2,
-                    "density": 0.002037,
-                    "cumulative_pct": 98.9817,
+                    "density": 0.002035,
+                    "cumulative_pct": 98.9827,
                     "is_negative": false
                   },
                   {
@@ -52383,7 +52383,7 @@
                     "center": 52.264,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 98.9817,
+                    "cumulative_pct": 98.9827,
                     "is_negative": false
                   },
                   {
@@ -52392,8 +52392,8 @@
                     "upper": 54.9215,
                     "center": 54.0357,
                     "count": 3,
-                    "density": 0.003055,
-                    "cumulative_pct": 99.2872,
+                    "density": 0.003052,
+                    "cumulative_pct": 99.2879,
                     "is_negative": false
                   },
                   {
@@ -52402,8 +52402,8 @@
                     "upper": 56.6932,
                     "center": 55.8074,
                     "count": 1,
-                    "density": 0.001018,
-                    "cumulative_pct": 99.389,
+                    "density": 0.001017,
+                    "cumulative_pct": 99.3896,
                     "is_negative": false
                   },
                   {
@@ -52412,8 +52412,8 @@
                     "upper": 58.4649,
                     "center": 57.579,
                     "count": 2,
-                    "density": 0.002037,
-                    "cumulative_pct": 99.5927,
+                    "density": 0.002035,
+                    "cumulative_pct": 99.5931,
                     "is_negative": false
                   },
                   {
@@ -52423,7 +52423,7 @@
                     "center": 59.3507,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.5927,
+                    "cumulative_pct": 99.5931,
                     "is_negative": false
                   },
                   {
@@ -52432,8 +52432,8 @@
                     "upper": 62.0082,
                     "center": 61.1223,
                     "count": 2,
-                    "density": 0.002037,
-                    "cumulative_pct": 99.7963,
+                    "density": 0.002035,
+                    "cumulative_pct": 99.7965,
                     "is_negative": false
                   },
                   {
@@ -52443,7 +52443,7 @@
                     "center": 62.894,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.7963,
+                    "cumulative_pct": 99.7965,
                     "is_negative": false
                   },
                   {
@@ -52452,8 +52452,8 @@
                     "upper": 65.5515,
                     "center": 64.6657,
                     "count": 1,
-                    "density": 0.001018,
-                    "cumulative_pct": 99.8982,
+                    "density": 0.001017,
+                    "cumulative_pct": 99.8983,
                     "is_negative": false
                   },
                   {
@@ -52463,7 +52463,7 @@
                     "center": 66.4373,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8982,
+                    "cumulative_pct": 99.8983,
                     "is_negative": false
                   },
                   {
@@ -52473,7 +52473,7 @@
                     "center": 68.209,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8982,
+                    "cumulative_pct": 99.8983,
                     "is_negative": false
                   },
                   {
@@ -52482,7 +52482,7 @@
                     "upper": 70.8665,
                     "center": 69.9807,
                     "count": 1,
-                    "density": 0.001018,
+                    "density": 0.001017,
                     "cumulative_pct": 100.0,
                     "is_negative": false
                   }
@@ -52591,23 +52591,23 @@
               "condition_key": "stationary_range",
               "label": "Stationary Range",
               "definition": "|Z| < 1.5\u03c3 (Normal)",
-              "count": 864,
+              "count": 865,
               "fwd_1d": {
-                "mean": 0.14,
+                "mean": 0.13,
                 "median": 0.12,
-                "win_rate": 50.7,
+                "win_rate": 50.6,
                 "edge": "Neutral / Mean Reverting"
               },
               "fwd_5d": {
-                "mean": 0.87,
+                "mean": 0.85,
                 "median": 0.0,
                 "win_rate": 49.5,
                 "edge": "Neutral / Mean Reverting"
               },
               "fwd_10d": {
-                "mean": 1.66,
+                "mean": 1.63,
                 "median": 1.15,
-                "win_rate": 53.5,
+                "win_rate": 53.4,
                 "edge": "Neutral / Mean Reverting"
               }
             }
@@ -52617,30 +52617,30 @@
           "key": "full_inception",
           "label": "Full Inception History",
           "start_date": "2007-01-02",
-          "end_date": "2026-12-28",
-          "bars": 5030,
+          "end_date": "2026-12-29",
+          "bars": 5031,
           "horizons": {
             "1d": {
               "horizon_key": "1d",
               "horizon_days": 1,
               "horizon_label": "1-Day Daily Return",
-              "n_observations": 5029,
+              "n_observations": 5030,
               "moments": {
-                "mean": 0.0556,
-                "median": -0.0162,
-                "std": 3.792,
-                "ann_volatility": 60.2,
-                "skewness": 0.4675,
-                "excess_kurtosis": 14.5617
+                "mean": 0.0553,
+                "median": -0.0192,
+                "std": 3.7878,
+                "ann_volatility": 60.13,
+                "skewness": 0.4866,
+                "excess_kurtosis": 14.5258
               },
               "risk_metrics": {
-                "var_95": -5.41,
-                "cvar_95": -7.95,
+                "var_95": -5.43,
+                "cvar_95": -7.94,
                 "var_99": -8.88,
-                "cvar_99": -12.81,
+                "cvar_99": -12.68,
                 "max_gain": 46.48,
                 "max_drawdown": -47.48,
-                "win_rate": 49.51
+                "win_rate": 49.5
               },
               "histogram": {
                 "bin_count": 80,
@@ -52835,7 +52835,7 @@
                     "center": -25.5207,
                     "count": 2,
                     "density": 0.000398,
-                    "cumulative_pct": 0.0597,
+                    "cumulative_pct": 0.0596,
                     "is_negative": true
                   },
                   {
@@ -52845,7 +52845,7 @@
                     "center": -24.3337,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0597,
+                    "cumulative_pct": 0.0596,
                     "is_negative": true
                   },
                   {
@@ -52855,7 +52855,7 @@
                     "center": -23.1467,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0597,
+                    "cumulative_pct": 0.0596,
                     "is_negative": true
                   },
                   {
@@ -52865,7 +52865,7 @@
                     "center": -21.9597,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0597,
+                    "cumulative_pct": 0.0596,
                     "is_negative": true
                   },
                   {
@@ -52875,7 +52875,7 @@
                     "center": -20.7727,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0597,
+                    "cumulative_pct": 0.0596,
                     "is_negative": true
                   },
                   {
@@ -52883,9 +52883,9 @@
                     "lower": -20.1792,
                     "upper": -18.9921,
                     "center": -19.5857,
-                    "count": 1,
-                    "density": 0.000199,
-                    "cumulative_pct": 0.0795,
+                    "count": 0,
+                    "density": 0.0,
+                    "cumulative_pct": 0.0596,
                     "is_negative": true
                   },
                   {
@@ -52895,7 +52895,7 @@
                     "center": -18.3986,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0795,
+                    "cumulative_pct": 0.0596,
                     "is_negative": true
                   },
                   {
@@ -52905,7 +52905,7 @@
                     "center": -17.2116,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 0.0795,
+                    "cumulative_pct": 0.0596,
                     "is_negative": true
                   },
                   {
@@ -52915,7 +52915,7 @@
                     "center": -16.0246,
                     "count": 4,
                     "density": 0.000795,
-                    "cumulative_pct": 0.1591,
+                    "cumulative_pct": 0.1392,
                     "is_negative": true
                   },
                   {
@@ -52925,7 +52925,7 @@
                     "center": -14.8376,
                     "count": 2,
                     "density": 0.000398,
-                    "cumulative_pct": 0.1988,
+                    "cumulative_pct": 0.1789,
                     "is_negative": true
                   },
                   {
@@ -52933,9 +52933,9 @@
                     "lower": -14.2441,
                     "upper": -13.0571,
                     "center": -13.6506,
-                    "count": 3,
-                    "density": 0.000597,
-                    "cumulative_pct": 0.2585,
+                    "count": 4,
+                    "density": 0.000795,
+                    "cumulative_pct": 0.2584,
                     "is_negative": true
                   },
                   {
@@ -52955,7 +52955,7 @@
                     "center": -11.2766,
                     "count": 12,
                     "density": 0.002386,
-                    "cumulative_pct": 0.5965,
+                    "cumulative_pct": 0.5964,
                     "is_negative": true
                   },
                   {
@@ -52965,7 +52965,7 @@
                     "center": -10.0896,
                     "count": 11,
                     "density": 0.002187,
-                    "cumulative_pct": 0.8153,
+                    "cumulative_pct": 0.8151,
                     "is_negative": true
                   },
                   {
@@ -52974,8 +52974,8 @@
                     "upper": -8.3091,
                     "center": -8.9026,
                     "count": 22,
-                    "density": 0.004375,
-                    "cumulative_pct": 1.2527,
+                    "density": 0.004374,
+                    "cumulative_pct": 1.2525,
                     "is_negative": true
                   },
                   {
@@ -52983,9 +52983,9 @@
                     "lower": -8.3091,
                     "upper": -7.1221,
                     "center": -7.7156,
-                    "count": 49,
-                    "density": 0.009743,
-                    "cumulative_pct": 2.2271,
+                    "count": 50,
+                    "density": 0.00994,
+                    "cumulative_pct": 2.2465,
                     "is_negative": true
                   },
                   {
@@ -52994,8 +52994,8 @@
                     "upper": -5.935,
                     "center": -6.5286,
                     "count": 92,
-                    "density": 0.018294,
-                    "cumulative_pct": 4.0565,
+                    "density": 0.01829,
+                    "cumulative_pct": 4.0755,
                     "is_negative": true
                   },
                   {
@@ -53004,8 +53004,8 @@
                     "upper": -4.748,
                     "center": -5.3415,
                     "count": 133,
-                    "density": 0.026447,
-                    "cumulative_pct": 6.7011,
+                    "density": 0.026441,
+                    "cumulative_pct": 6.7197,
                     "is_negative": true
                   },
                   {
@@ -53014,8 +53014,8 @@
                     "upper": -3.561,
                     "center": -4.1545,
                     "count": 263,
-                    "density": 0.052297,
-                    "cumulative_pct": 11.9308,
+                    "density": 0.052286,
+                    "cumulative_pct": 11.9483,
                     "is_negative": true
                   },
                   {
@@ -53024,8 +53024,8 @@
                     "upper": -2.374,
                     "center": -2.9675,
                     "count": 457,
-                    "density": 0.090873,
-                    "cumulative_pct": 21.0181,
+                    "density": 0.090855,
+                    "cumulative_pct": 21.0338,
                     "is_negative": true
                   },
                   {
@@ -53034,8 +53034,8 @@
                     "upper": -1.187,
                     "center": -1.7805,
                     "count": 653,
-                    "density": 0.129847,
-                    "cumulative_pct": 34.0028,
+                    "density": 0.129821,
+                    "cumulative_pct": 34.0159,
                     "is_negative": true
                   },
                   {
@@ -53044,8 +53044,8 @@
                     "upper": 0.0,
                     "center": -0.5935,
                     "count": 805,
-                    "density": 0.160072,
-                    "cumulative_pct": 50.0099,
+                    "density": 0.16004,
+                    "cumulative_pct": 50.0199,
                     "is_negative": true
                   },
                   {
@@ -53054,8 +53054,8 @@
                     "upper": 1.187,
                     "center": 0.5935,
                     "count": 824,
-                    "density": 0.16385,
-                    "cumulative_pct": 66.3949,
+                    "density": 0.163817,
+                    "cumulative_pct": 66.4016,
                     "is_negative": false
                   },
                   {
@@ -53064,8 +53064,8 @@
                     "upper": 2.374,
                     "center": 1.7805,
                     "count": 687,
-                    "density": 0.136608,
-                    "cumulative_pct": 80.0557,
+                    "density": 0.136581,
+                    "cumulative_pct": 80.0596,
                     "is_negative": false
                   },
                   {
@@ -53074,8 +53074,8 @@
                     "upper": 3.561,
                     "center": 2.9675,
                     "count": 379,
-                    "density": 0.075363,
-                    "cumulative_pct": 87.592,
+                    "density": 0.075348,
+                    "cumulative_pct": 87.5944,
                     "is_negative": false
                   },
                   {
@@ -53084,8 +53084,8 @@
                     "upper": 4.748,
                     "center": 4.1545,
                     "count": 238,
-                    "density": 0.047326,
-                    "cumulative_pct": 92.3245,
+                    "density": 0.047316,
+                    "cumulative_pct": 92.326,
                     "is_negative": false
                   },
                   {
@@ -53094,8 +53094,8 @@
                     "upper": 5.935,
                     "center": 5.3415,
                     "count": 156,
-                    "density": 0.03102,
-                    "cumulative_pct": 95.4265,
+                    "density": 0.031014,
+                    "cumulative_pct": 95.4274,
                     "is_negative": false
                   },
                   {
@@ -53104,8 +53104,8 @@
                     "upper": 7.1221,
                     "center": 6.5286,
                     "count": 76,
-                    "density": 0.015112,
-                    "cumulative_pct": 96.9378,
+                    "density": 0.015109,
+                    "cumulative_pct": 96.9384,
                     "is_negative": false
                   },
                   {
@@ -53114,8 +53114,8 @@
                     "upper": 8.3091,
                     "center": 7.7156,
                     "count": 51,
-                    "density": 0.010141,
-                    "cumulative_pct": 97.9519,
+                    "density": 0.010139,
+                    "cumulative_pct": 97.9523,
                     "is_negative": false
                   },
                   {
@@ -53124,8 +53124,8 @@
                     "upper": 9.4961,
                     "center": 8.9026,
                     "count": 30,
-                    "density": 0.005965,
-                    "cumulative_pct": 98.5484,
+                    "density": 0.005964,
+                    "cumulative_pct": 98.5487,
                     "is_negative": false
                   },
                   {
@@ -53134,8 +53134,8 @@
                     "upper": 10.6831,
                     "center": 10.0896,
                     "count": 22,
-                    "density": 0.004375,
-                    "cumulative_pct": 98.9859,
+                    "density": 0.004374,
+                    "cumulative_pct": 98.9861,
                     "is_negative": false
                   },
                   {
@@ -53145,7 +53145,7 @@
                     "center": 11.2766,
                     "count": 18,
                     "density": 0.003579,
-                    "cumulative_pct": 99.3438,
+                    "cumulative_pct": 99.3439,
                     "is_negative": false
                   },
                   {
@@ -53155,7 +53155,7 @@
                     "center": 12.4636,
                     "count": 6,
                     "density": 0.001193,
-                    "cumulative_pct": 99.4631,
+                    "cumulative_pct": 99.4632,
                     "is_negative": false
                   },
                   {
@@ -53164,8 +53164,8 @@
                     "upper": 14.2441,
                     "center": 13.6506,
                     "count": 3,
-                    "density": 0.000597,
-                    "cumulative_pct": 99.5228,
+                    "density": 0.000596,
+                    "cumulative_pct": 99.5229,
                     "is_negative": false
                   },
                   {
@@ -53184,8 +53184,8 @@
                     "upper": 16.6181,
                     "center": 16.0246,
                     "count": 3,
-                    "density": 0.000597,
-                    "cumulative_pct": 99.7216,
+                    "density": 0.000596,
+                    "cumulative_pct": 99.7217,
                     "is_negative": false
                   },
                   {
@@ -53194,7 +53194,7 @@
                     "upper": 17.8051,
                     "center": 17.2116,
                     "count": 3,
-                    "density": 0.000597,
+                    "density": 0.000596,
                     "cumulative_pct": 99.7813,
                     "is_negative": false
                   },
@@ -53204,8 +53204,8 @@
                     "upper": 18.9921,
                     "center": 18.3986,
                     "count": 3,
-                    "density": 0.000597,
-                    "cumulative_pct": 99.8409,
+                    "density": 0.000596,
+                    "cumulative_pct": 99.841,
                     "is_negative": false
                   },
                   {
@@ -53215,7 +53215,7 @@
                     "center": 19.5857,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.8409,
+                    "cumulative_pct": 99.841,
                     "is_negative": false
                   },
                   {
@@ -53265,7 +53265,7 @@
                     "center": 25.5207,
                     "count": 2,
                     "density": 0.000398,
-                    "cumulative_pct": 99.9403,
+                    "cumulative_pct": 99.9404,
                     "is_negative": false
                   },
                   {
@@ -53275,7 +53275,7 @@
                     "center": 26.7077,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.9403,
+                    "cumulative_pct": 99.9404,
                     "is_negative": false
                   },
                   {
@@ -53285,7 +53285,7 @@
                     "center": 27.8947,
                     "count": 0,
                     "density": 0.0,
-                    "cumulative_pct": 99.9403,
+                    "cumulative_pct": 99.9404,
                     "is_negative": false
                   },
                   {
@@ -53455,23 +53455,23 @@
               "horizon_key": "5d",
               "horizon_days": 5,
               "horizon_label": "5-Day Swing Cycle",
-              "n_observations": 5025,
+              "n_observations": 5026,
               "moments": {
-                "mean": 0.2575,
-                "median": -0.0863,
-                "std": 8.1082,
-                "ann_volatility": 57.56,
-                "skewness": 1.2373,
-                "excess_kurtosis": 15.2476
+                "mean": 0.2545,
+                "median": -0.0871,
+                "std": 8.1101,
+                "ann_volatility": 57.58,
+                "skewness": 1.2362,
+                "excess_kurtosis": 15.2293
               },
               "risk_metrics": {
-                "var_95": -11.73,
-                "cvar_95": -16.17,
+                "var_95": -11.77,
+                "cvar_95": -16.18,
                 "var_99": -18.72,
-                "cvar_99": -24.07,
+                "cvar_99": -24.04,
                 "max_gain": 119.14,
                 "max_drawdown": -53.55,
-                "win_rate": 49.35
+                "win_rate": 49.34
               },
               "histogram": {
                 "bin_count": 80,
@@ -53805,8 +53805,8 @@
                     "upper": -20.8502,
                     "center": -22.3395,
                     "count": 24,
-                    "density": 0.004776,
-                    "cumulative_pct": 0.7562,
+                    "density": 0.004775,
+                    "cumulative_pct": 0.7561,
                     "is_negative": true
                   },
                   {
@@ -53815,8 +53815,8 @@
                     "upper": -17.8716,
                     "center": -19.3609,
                     "count": 20,
-                    "density": 0.00398,
-                    "cumulative_pct": 1.1542,
+                    "density": 0.003979,
+                    "cumulative_pct": 1.154,
                     "is_negative": true
                   },
                   {
@@ -53824,9 +53824,9 @@
                     "lower": -17.8716,
                     "upper": -14.893,
                     "center": -16.3823,
-                    "count": 55,
-                    "density": 0.010945,
-                    "cumulative_pct": 2.2488,
+                    "count": 56,
+                    "density": 0.011142,
+                    "cumulative_pct": 2.2682,
                     "is_negative": true
                   },
                   {
@@ -53835,8 +53835,8 @@
                     "upper": -11.9144,
                     "center": -13.4037,
                     "count": 131,
-                    "density": 0.02607,
-                    "cumulative_pct": 4.8557,
+                    "density": 0.026064,
+                    "cumulative_pct": 4.8747,
                     "is_negative": true
                   },
                   {
@@ -53845,8 +53845,8 @@
                     "upper": -8.9358,
                     "center": -10.4251,
                     "count": 220,
-                    "density": 0.043781,
-                    "cumulative_pct": 9.2338,
+                    "density": 0.043772,
+                    "cumulative_pct": 9.2519,
                     "is_negative": true
                   },
                   {
@@ -53855,8 +53855,8 @@
                     "upper": -5.9572,
                     "center": -7.4465,
                     "count": 425,
-                    "density": 0.084577,
-                    "cumulative_pct": 17.6915,
+                    "density": 0.08456,
+                    "cumulative_pct": 17.7079,
                     "is_negative": true
                   },
                   {
@@ -53865,8 +53865,8 @@
                     "upper": -2.9786,
                     "center": -4.4679,
                     "count": 740,
-                    "density": 0.147264,
-                    "cumulative_pct": 32.4179,
+                    "density": 0.147234,
+                    "cumulative_pct": 32.4314,
                     "is_negative": true
                   },
                   {
@@ -53875,8 +53875,8 @@
                     "upper": 0.0,
                     "center": -1.4893,
                     "count": 903,
-                    "density": 0.179701,
-                    "cumulative_pct": 50.3881,
+                    "density": 0.179666,
+                    "cumulative_pct": 50.3979,
                     "is_negative": true
                   },
                   {
@@ -53885,8 +53885,8 @@
                     "upper": 2.9786,
                     "center": 1.4893,
                     "count": 890,
-                    "density": 0.177114,
-                    "cumulative_pct": 68.0995,
+                    "density": 0.177079,
+                    "cumulative_pct": 68.1058,
                     "is_negative": false
                   },
                   {
@@ -53895,8 +53895,8 @@
                     "upper": 5.9572,
                     "center": 4.4679,
                     "count": 662,
-                    "density": 0.131741,
-                    "cumulative_pct": 81.2736,
+                    "density": 0.131715,
+                    "cumulative_pct": 81.2774,
                     "is_negative": false
                   },
                   {
@@ -53905,8 +53905,8 @@
                     "upper": 8.9358,
                     "center": 7.4465,
                     "count": 395,
-                    "density": 0.078607,
-                    "cumulative_pct": 89.1343,
+                    "density": 0.078591,
+                    "cumulative_pct": 89.1365,
                     "is_negative": false
                   },
                   {
@@ -53915,8 +53915,8 @@
                     "upper": 11.9144,
                     "center": 10.4251,
                     "count": 212,
-                    "density": 0.042189,
-                    "cumulative_pct": 93.3532,
+                    "density": 0.042181,
+                    "cumulative_pct": 93.3546,
                     "is_negative": false
                   },
                   {
@@ -53925,8 +53925,8 @@
                     "upper": 14.893,
                     "center": 13.4037,
                     "count": 152,
-                    "density": 0.030249,
-                    "cumulative_pct": 96.3781,
+                    "density": 0.030243,
+                    "cumulative_pct": 96.3788,
                     "is_negative": false
                   },
                   {
@@ -53935,8 +53935,8 @@
                     "upper": 17.8716,
                     "center": 16.3823,
                     "count": 69,
-                    "density": 0.013731,
-                    "cumulative_pct": 97.7512,
+                    "density": 0.013729,
+                    "cumulative_pct": 97.7517,
                     "is_negative": false
                   },
                   {
@@ -53945,8 +53945,8 @@
                     "upper": 20.8502,
                     "center": 19.3609,
                     "count": 51,
-                    "density": 0.010149,
-                    "cumulative_pct": 98.7662,
+                    "density": 0.010147,
+                    "cumulative_pct": 98.7664,
                     "is_negative": false
                   },
                   {
@@ -53955,8 +53955,8 @@
                     "upper": 23.8288,
                     "center": 22.3395,
                     "count": 27,
-                    "density": 0.005373,
-                    "cumulative_pct": 99.3035,
+                    "density": 0.005372,
+                    "cumulative_pct": 99.3036,
                     "is_negative": false
                   },
                   {
@@ -53965,8 +53965,8 @@
                     "upper": 26.8074,
                     "center": 25.3181,
                     "count": 15,
-                    "density": 0.002985,
-                    "cumulative_pct": 99.602,
+                    "density": 0.002984,
+                    "cumulative_pct": 99.6021,
                     "is_negative": false
                   },
                   {
@@ -53976,7 +53976,7 @@
                     "center": 28.2967,
                     "count": 5,
                     "density": 0.000995,
-                    "cumulative_pct": 99.7015,
+                    "cumulative_pct": 99.7016,
                     "is_negative": false
                   },
                   {
@@ -54286,14 +54286,14 @@
               "horizon_key": "21d",
               "horizon_days": 21,
               "horizon_label": "21-Day Monthly Cycle",
-              "n_observations": 5009,
+              "n_observations": 5010,
               "moments": {
-                "mean": 0.849,
-                "median": -0.1449,
-                "std": 15.0304,
+                "mean": 0.846,
+                "median": -0.1501,
+                "std": 15.031,
                 "ann_volatility": 52.07,
                 "skewness": 0.513,
-                "excess_kurtosis": 1.9898
+                "excess_kurtosis": 1.9891
               },
               "risk_metrics": {
                 "var_95": -21.56,
@@ -54302,7 +54302,7 @@
                 "cvar_99": -41.39,
                 "max_gain": 98.84,
                 "max_drawdown": -61.68,
-                "win_rate": 49.41
+                "win_rate": 49.4
               },
               "histogram": {
                 "bin_count": 80,
@@ -54497,7 +54497,7 @@
                     "center": -53.129,
                     "count": 1,
                     "density": 0.0002,
-                    "cumulative_pct": 0.0799,
+                    "cumulative_pct": 0.0798,
                     "is_negative": true
                   },
                   {
@@ -54527,7 +54527,7 @@
                     "center": -45.7157,
                     "count": 5,
                     "density": 0.000998,
-                    "cumulative_pct": 0.2396,
+                    "cumulative_pct": 0.2395,
                     "is_negative": true
                   },
                   {
@@ -54537,7 +54537,7 @@
                     "center": -43.2446,
                     "count": 6,
                     "density": 0.001198,
-                    "cumulative_pct": 0.3594,
+                    "cumulative_pct": 0.3593,
                     "is_negative": true
                   },
                   {
@@ -54547,7 +54547,7 @@
                     "center": -40.7734,
                     "count": 8,
                     "density": 0.001597,
-                    "cumulative_pct": 0.5191,
+                    "cumulative_pct": 0.519,
                     "is_negative": true
                   },
                   {
@@ -54557,7 +54557,7 @@
                     "center": -38.3023,
                     "count": 11,
                     "density": 0.002196,
-                    "cumulative_pct": 0.7387,
+                    "cumulative_pct": 0.7385,
                     "is_negative": true
                   },
                   {
@@ -54566,8 +54566,8 @@
                     "upper": -34.5956,
                     "center": -35.8312,
                     "count": 15,
-                    "density": 0.002995,
-                    "cumulative_pct": 1.0381,
+                    "density": 0.002994,
+                    "cumulative_pct": 1.0379,
                     "is_negative": true
                   },
                   {
@@ -54576,8 +54576,8 @@
                     "upper": -32.1245,
                     "center": -33.3601,
                     "count": 18,
-                    "density": 0.003594,
-                    "cumulative_pct": 1.3975,
+                    "density": 0.003593,
+                    "cumulative_pct": 1.3972,
                     "is_negative": true
                   },
                   {
@@ -54586,8 +54586,8 @@
                     "upper": -29.6534,
                     "center": -30.889,
                     "count": 31,
-                    "density": 0.006189,
-                    "cumulative_pct": 2.0164,
+                    "density": 0.006188,
+                    "cumulative_pct": 2.016,
                     "is_negative": true
                   },
                   {
@@ -54596,8 +54596,8 @@
                     "upper": -27.1823,
                     "center": -28.4178,
                     "count": 24,
-                    "density": 0.004791,
-                    "cumulative_pct": 2.4955,
+                    "density": 0.00479,
+                    "cumulative_pct": 2.495,
                     "is_negative": true
                   },
                   {
@@ -54606,8 +54606,8 @@
                     "upper": -24.7112,
                     "center": -25.9467,
                     "count": 47,
-                    "density": 0.009383,
-                    "cumulative_pct": 3.4338,
+                    "density": 0.009381,
+                    "cumulative_pct": 3.4331,
                     "is_negative": true
                   },
                   {
@@ -54616,8 +54616,8 @@
                     "upper": -22.2401,
                     "center": -23.4756,
                     "count": 63,
-                    "density": 0.012577,
-                    "cumulative_pct": 4.6916,
+                    "density": 0.012575,
+                    "cumulative_pct": 4.6906,
                     "is_negative": true
                   },
                   {
@@ -54625,9 +54625,9 @@
                     "lower": -22.2401,
                     "upper": -19.7689,
                     "center": -21.0045,
-                    "count": 63,
-                    "density": 0.012577,
-                    "cumulative_pct": 5.9493,
+                    "count": 64,
+                    "density": 0.012774,
+                    "cumulative_pct": 5.9681,
                     "is_negative": true
                   },
                   {
@@ -54636,8 +54636,8 @@
                     "upper": -17.2978,
                     "center": -18.5334,
                     "count": 136,
-                    "density": 0.027151,
-                    "cumulative_pct": 8.6644,
+                    "density": 0.027146,
+                    "cumulative_pct": 8.6826,
                     "is_negative": true
                   },
                   {
@@ -54645,9 +54645,9 @@
                     "lower": -17.2978,
                     "upper": -14.8267,
                     "center": -16.0623,
-                    "count": 145,
-                    "density": 0.028948,
-                    "cumulative_pct": 11.5592,
+                    "count": 144,
+                    "density": 0.028743,
+                    "cumulative_pct": 11.5569,
                     "is_negative": true
                   },
                   {
@@ -54656,8 +54656,8 @@
                     "upper": -12.3556,
                     "center": -13.5911,
                     "count": 219,
-                    "density": 0.043721,
-                    "cumulative_pct": 15.9313,
+                    "density": 0.043713,
+                    "cumulative_pct": 15.9281,
                     "is_negative": true
                   },
                   {
@@ -54666,8 +54666,8 @@
                     "upper": -9.8845,
                     "center": -11.12,
                     "count": 256,
-                    "density": 0.051108,
-                    "cumulative_pct": 21.0421,
+                    "density": 0.051098,
+                    "cumulative_pct": 21.0379,
                     "is_negative": true
                   },
                   {
@@ -54675,9 +54675,9 @@
                     "lower": -9.8845,
                     "upper": -7.4134,
                     "center": -8.6489,
-                    "count": 314,
-                    "density": 0.062687,
-                    "cumulative_pct": 27.3108,
+                    "count": 315,
+                    "density": 0.062874,
+                    "cumulative_pct": 27.3253,
                     "is_negative": true
                   },
                   {
@@ -54686,8 +54686,8 @@
                     "upper": -4.9422,
                     "center": -6.1778,
                     "count": 384,
-                    "density": 0.076662,
-                    "cumulative_pct": 34.977,
+                    "density": 0.076647,
+                    "cumulative_pct": 34.99,
                     "is_negative": true
                   },
                   {
@@ -54696,8 +54696,8 @@
                     "upper": -2.4711,
                     "center": -3.7067,
                     "count": 427,
-                    "density": 0.085247,
-                    "cumulative_pct": 43.5017,
+                    "density": 0.08523,
+                    "cumulative_pct": 43.513,
                     "is_negative": true
                   },
                   {
@@ -54706,8 +54706,8 @@
                     "upper": 0.0,
                     "center": -1.2356,
                     "count": 349,
-                    "density": 0.069675,
-                    "cumulative_pct": 50.4692,
+                    "density": 0.069661,
+                    "cumulative_pct": 50.479,
                     "is_negative": true
                   },
                   {
@@ -54716,8 +54716,8 @@
                     "upper": 2.4711,
                     "center": 1.2356,
                     "count": 364,
-                    "density": 0.072669,
-                    "cumulative_pct": 57.7361,
+                    "density": 0.072655,
+                    "cumulative_pct": 57.7445,
                     "is_negative": false
                   },
                   {
@@ -54726,8 +54726,8 @@
                     "upper": 4.9422,
                     "center": 3.7067,
                     "count": 391,
-                    "density": 0.078059,
-                    "cumulative_pct": 65.542,
+                    "density": 0.078044,
+                    "cumulative_pct": 65.5489,
                     "is_negative": false
                   },
                   {
@@ -54736,8 +54736,8 @@
                     "upper": 7.4134,
                     "center": 6.1778,
                     "count": 318,
-                    "density": 0.063486,
-                    "cumulative_pct": 71.8906,
+                    "density": 0.063473,
+                    "cumulative_pct": 71.8962,
                     "is_negative": false
                   },
                   {
@@ -54746,8 +54746,8 @@
                     "upper": 9.8845,
                     "center": 8.6489,
                     "count": 250,
-                    "density": 0.04991,
-                    "cumulative_pct": 76.8816,
+                    "density": 0.0499,
+                    "cumulative_pct": 76.8862,
                     "is_negative": false
                   },
                   {
@@ -54756,8 +54756,8 @@
                     "upper": 12.3556,
                     "center": 11.12,
                     "count": 210,
-                    "density": 0.041925,
-                    "cumulative_pct": 81.0741,
+                    "density": 0.041916,
+                    "cumulative_pct": 81.0778,
                     "is_negative": false
                   },
                   {
@@ -54766,8 +54766,8 @@
                     "upper": 14.8267,
                     "center": 13.5911,
                     "count": 183,
-                    "density": 0.036534,
-                    "cumulative_pct": 84.7275,
+                    "density": 0.036527,
+                    "cumulative_pct": 84.7305,
                     "is_negative": false
                   },
                   {
@@ -54776,8 +54776,8 @@
                     "upper": 17.2978,
                     "center": 16.0623,
                     "count": 165,
-                    "density": 0.032941,
-                    "cumulative_pct": 88.0216,
+                    "density": 0.032934,
+                    "cumulative_pct": 88.024,
                     "is_negative": false
                   },
                   {
@@ -54786,8 +54786,8 @@
                     "upper": 19.7689,
                     "center": 18.5334,
                     "count": 137,
-                    "density": 0.027351,
-                    "cumulative_pct": 90.7566,
+                    "density": 0.027345,
+                    "cumulative_pct": 90.7585,
                     "is_negative": false
                   },
                   {
@@ -54796,8 +54796,8 @@
                     "upper": 22.2401,
                     "center": 21.0045,
                     "count": 104,
-                    "density": 0.020763,
-                    "cumulative_pct": 92.8329,
+                    "density": 0.020758,
+                    "cumulative_pct": 92.8343,
                     "is_negative": false
                   },
                   {
@@ -54806,8 +54806,8 @@
                     "upper": 24.7112,
                     "center": 23.4756,
                     "count": 59,
-                    "density": 0.011779,
-                    "cumulative_pct": 94.0108,
+                    "density": 0.011776,
+                    "cumulative_pct": 94.012,
                     "is_negative": false
                   },
                   {
@@ -54816,8 +54816,8 @@
                     "upper": 27.1823,
                     "center": 25.9467,
                     "count": 58,
-                    "density": 0.011579,
-                    "cumulative_pct": 95.1687,
+                    "density": 0.011577,
+                    "cumulative_pct": 95.1697,
                     "is_negative": false
                   },
                   {
@@ -54826,8 +54826,8 @@
                     "upper": 29.6534,
                     "center": 28.4178,
                     "count": 44,
-                    "density": 0.008784,
-                    "cumulative_pct": 96.0471,
+                    "density": 0.008782,
+                    "cumulative_pct": 96.0479,
                     "is_negative": false
                   },
                   {
@@ -54836,8 +54836,8 @@
                     "upper": 32.1245,
                     "center": 30.889,
                     "count": 39,
-                    "density": 0.007786,
-                    "cumulative_pct": 96.8257,
+                    "density": 0.007784,
+                    "cumulative_pct": 96.8263,
                     "is_negative": false
                   },
                   {
@@ -54846,8 +54846,8 @@
                     "upper": 34.5956,
                     "center": 33.3601,
                     "count": 39,
-                    "density": 0.007786,
-                    "cumulative_pct": 97.6043,
+                    "density": 0.007784,
+                    "cumulative_pct": 97.6048,
                     "is_negative": false
                   },
                   {
@@ -54856,8 +54856,8 @@
                     "upper": 37.0668,
                     "center": 35.8312,
                     "count": 30,
-                    "density": 0.005989,
-                    "cumulative_pct": 98.2032,
+                    "density": 0.005988,
+                    "cumulative_pct": 98.2036,
                     "is_negative": false
                   },
                   {
@@ -54866,8 +54866,8 @@
                     "upper": 39.5379,
                     "center": 38.3023,
                     "count": 18,
-                    "density": 0.003594,
-                    "cumulative_pct": 98.5626,
+                    "density": 0.003593,
+                    "cumulative_pct": 98.5629,
                     "is_negative": false
                   },
                   {
@@ -54877,7 +54877,7 @@
                     "center": 40.7734,
                     "count": 10,
                     "density": 0.001996,
-                    "cumulative_pct": 98.7622,
+                    "cumulative_pct": 98.7625,
                     "is_negative": false
                   },
                   {
@@ -54887,7 +54887,7 @@
                     "center": 43.2446,
                     "count": 13,
                     "density": 0.002595,
-                    "cumulative_pct": 99.0218,
+                    "cumulative_pct": 99.022,
                     "is_negative": false
                   },
                   {
@@ -54897,7 +54897,7 @@
                     "center": 45.7157,
                     "count": 11,
                     "density": 0.002196,
-                    "cumulative_pct": 99.2414,
+                    "cumulative_pct": 99.2415,
                     "is_negative": false
                   },
                   {
@@ -54907,7 +54907,7 @@
                     "center": 48.1868,
                     "count": 8,
                     "density": 0.001597,
-                    "cumulative_pct": 99.4011,
+                    "cumulative_pct": 99.4012,
                     "is_negative": false
                   },
                   {
@@ -54916,8 +54916,8 @@
                     "upper": 51.8935,
                     "center": 50.6579,
                     "count": 4,
-                    "density": 0.000799,
-                    "cumulative_pct": 99.4809,
+                    "density": 0.000798,
+                    "cumulative_pct": 99.481,
                     "is_negative": false
                   },
                   {
@@ -54927,7 +54927,7 @@
                     "center": 53.129,
                     "count": 6,
                     "density": 0.001198,
-                    "cumulative_pct": 99.6007,
+                    "cumulative_pct": 99.6008,
                     "is_negative": false
                   },
                   {
@@ -54937,7 +54937,7 @@
                     "center": 55.6001,
                     "count": 3,
                     "density": 0.000599,
-                    "cumulative_pct": 99.6606,
+                    "cumulative_pct": 99.6607,
                     "is_negative": false
                   },
                   {
@@ -54946,7 +54946,7 @@
                     "upper": 59.3068,
                     "center": 58.0713,
                     "count": 4,
-                    "density": 0.000799,
+                    "density": 0.000798,
                     "cumulative_pct": 99.7405,
                     "is_negative": false
                   },
@@ -55007,7 +55007,7 @@
                     "center": 72.898,
                     "count": 1,
                     "density": 0.0002,
-                    "cumulative_pct": 99.9201,
+                    "cumulative_pct": 99.9202,
                     "is_negative": false
                   },
                   {
@@ -55215,7 +55215,7 @@
               "condition_key": "stationary_range",
               "label": "Stationary Range",
               "definition": "|Z| < 1.5\u03c3 (Normal)",
-              "count": 4408,
+              "count": 4409,
               "fwd_1d": {
                 "mean": 0.09,
                 "median": 0.0,
@@ -55229,7 +55229,7 @@
                 "edge": "Neutral / Mean Reverting"
               },
               "fwd_10d": {
-                "mean": 0.47,
+                "mean": 0.46,
                 "median": -0.04,
                 "win_rate": 49.7,
                 "edge": "Neutral / Mean Reverting"
